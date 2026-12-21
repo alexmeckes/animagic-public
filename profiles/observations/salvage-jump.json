@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "video": {
+    "path": "../../experiments/out/salvage_jump/reference.mp4",
+    "sha256": "8167eae27db90c59d7ca7ff3b61bc9f91af07bc90aad207a9b0678287521d3c9"
+  },
+  "frames": 120,
+  "fps": 24,
+  "native_resolution": [
+    1280,
+    720
+  ],
+  "seeds": [
+    {
+      "frame": 0,
+      "point": "crown",
+      "uv": [
+        664,
+        104
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 0,
+      "point": "nose",
+      "uv": [
+        598,
+        210
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 0,
+      "point": "L_palm",
+      "uv": [
+        630,
+        470
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 0,
+      "point": "L_toe_surface",
+      "uv": [
+        604,
+        574
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "crown",
+      "uv": [
+        602,
+        50
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "nose",
+      "uv": [
+        550,
+        162
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "L_palm",
+      "uv": [
+        536,
+        232
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "R_palm",
+      "uv": [
+        432,
+        204
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "L_toe_surface",
+      "uv": [
+        650,
+        538
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 34,
+      "point": "R_toe_surface",
+      "uv": [
+        578,
+        492
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "crown",
+      "uv": [
+        630,
+        82
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "nose",
+      "uv": [
+        620,
+        198
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "L_palm",
+      "uv": [
+        760,
+        432
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "R_palm",
+      "uv": [
+        496,
+        430
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "L_toe_surface",
+      "uv": [
+        684,
+        580
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 76,
+      "point": "R_toe_surface",
+      "uv": [
+        570,
+        582
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "crown",
+      "uv": [
+        634,
+        74
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "nose",
+      "uv": [
+        628,
+        204
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "L_palm",
+      "uv": [
+        760,
+        414
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "R_palm",
+      "uv": [
+        502,
+        414
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "L_toe_surface",
+      "uv": [
+        676,
+        596
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    },
+    {
+      "frame": 119,
+      "point": "R_toe_surface",
+      "uv": [
+        572,
+        600
+      ],
+      "sigma_px": 32,
+      "split": "fit",
+      "evidence": "Manual visible surface proxy; side inferred from initial L-near and subsequent quarter-turn, not measured bone center"
+    }
+  ],
+  "reserved_frames": [
+    24,
+    38,
+    60,
+    96
+  ],
+  "phase_mode": "plain-background-jump",
+  "assumptions": [
+    "Saved manually identified surface proxies at frames0,34,76,119 seed optical flow; other manual coordinates excluded.",
+    "One character on a bright neutral background, camera assumed fixed. Beginning and ending assumed grounded.",
+    "Left/right identity supplied by seed reviewer, not inferred by optical flow. Silhouette extrema and palm centers are approximate material correspondences."
+  ]
+}

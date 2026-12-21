@@ -1,0 +1,41 @@
+[project]
+name = "animagic"
+version = "0.1.0"
+description = "Experimental animation workflows: direct 3D action retargeting and video-driven motion reconstruction"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "trimesh>=4.4",
+  "httpx>=0.27",
+  "fal-client>=0.5",
+  "modal>=0.64",
+  "runpod>=1.7",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+observations = ["opencv-python>=4"]  # optional local landmark/phase proposals
+dev = ["pytest>=8"]
+mocap = ["Pillow>=10"]  # model dependencies live in the explicitly configured upstream environment
+recovery = ["torch>=2", "opencv-python>=4", "Pillow>=10"]  # optional local root/support recovery
+
+[project.scripts]
+animagic = "animagic.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["animagic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+animagic = ["*.cpp"]

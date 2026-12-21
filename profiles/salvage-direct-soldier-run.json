@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "bones": {
+    "Hip": "mixamorig:Hips",
+    "Waist": "mixamorig:Spine",
+    "Spine01": "mixamorig:Spine1",
+    "Spine02": "mixamorig:Spine2",
+    "Neck": "mixamorig:Neck",
+    "Head": "mixamorig:Head",
+    "L_Clavicle": "mixamorig:LeftShoulder",
+    "L_Foot": "mixamorig:LeftFoot",
+    "L_Toe": "mixamorig:LeftToeBase",
+    "L_Hand": "mixamorig:LeftHand",
+    "R_Clavicle": "mixamorig:RightShoulder",
+    "R_Foot": "mixamorig:RightFoot",
+    "R_Toe": "mixamorig:RightToeBase",
+    "R_Hand": "mixamorig:RightHand"
+  },
+  "segments": [
+    [
+      "L_Thigh",
+      "L_Calf",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg"
+    ],
+    [
+      "L_Calf",
+      "L_Foot",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot"
+    ],
+    [
+      "R_Thigh",
+      "R_Calf",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg"
+    ],
+    [
+      "R_Calf",
+      "R_Foot",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot"
+    ],
+    [
+      "L_Upperarm",
+      "L_Forearm",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm"
+    ],
+    [
+      "L_Forearm",
+      "L_Hand",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    [
+      "R_Upperarm",
+      "R_Forearm",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm"
+    ],
+    [
+      "R_Forearm",
+      "R_Hand",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ]
+  ],
+  "left_hips": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg"
+  ],
+  "sole_max_z": 0.06
+}

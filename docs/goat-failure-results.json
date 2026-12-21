@@ -1,0 +1,388 @@
+{
+  "status": "diagnosis_complete_repair_not_accepted",
+  "cloud_requests": 0,
+  "tests": "62 passed",
+  "hard_track_rejections_default": false,
+  "ablations": [
+    {
+      "policy": "all_invisible",
+      "case": "goat",
+      "source": "experiments/out/visibility_repair/goat/result.json",
+      "input_hashes": {
+        "runs/goat-fresh/rig/rig_data.npz": "e6855b00b0510dfafe3fcad0d6c1652a4626301c1a8193c33ed0f44e192044bd",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/track/clip_00/tracks.npz": "154390d4b59d1b9a64ade46dfb1f01ac2715be1da200a6a4cf4835c745525614",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/ik/all_clips.bvh": "653ec898b3612d7a06c3dd7d692ccf1b0b0b77ae220cfac739b77f636a6cc24a",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/fit/anim.bvh": "54ff842e784cba098d214c7c4f82b264d77804f6fa4aa3cae7e916a4014440f1"
+      },
+      "seconds": 262.50890700001037,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 2.1384601976642617,
+        "stop_peak_vertex_speed_pct_diag_per_second": 40.93547224125339,
+        "leg_edge_strain_pct": {
+          "bone_16": 425.2867447558104,
+          "bone_21": 253.1513587984641,
+          "bone_28": 84.4334060409758,
+          "bone_33": 41.41145967729989
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.852630959396833,
+        "stop_peak_vertex_speed_pct_diag_per_second": 41.680397802083505,
+        "leg_edge_strain_pct": {
+          "bone_16": 467.7529981224607,
+          "bone_21": 262.4093219054135,
+          "bone_28": 90.2632983117044,
+          "bone_33": 41.39099055439341
+        }
+      },
+      "gt_error_pct_diag": null
+    },
+    {
+      "policy": "all_invisible",
+      "case": "walk",
+      "source": "experiments/out/visibility_repair/walk/result.json",
+      "input_hashes": {
+        "runs/fox/rig/rig_data.npz": "0eb89a22be0817aa25e06d16b101c48dbbab3dd8e79172e9c6e9f23adf9143b8",
+        "runs/fox/validate/walk_side_high_tracking_shared/track/tracks.npz": "cee982cb5b9c0b9c1eca4ee673045483862abf2d2b37c5b204686ee1069367d7",
+        "runs/fox/validate/walk_side_high_tracking_shared/ik_tracked.bvh": "e07b359531ba4232c15b36b78bfe1024c521164f2f9f3e7572cb5a0b6cc2360f",
+        "runs/fox/validate/walk_side_high_tracking_shared/ik_cleanup.bvh": "a52a1d04233e13d71ce892c4540cef3e917c4cb0536dec03fe26a52fe0ab88c8"
+      },
+      "seconds": 34.47517275001155,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.2766934791004994,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 12.634290254036706,
+          "b_RightFoot02_022": 20.930000099887902,
+          "b_LeftHand_011": 38.01492198322983,
+          "b_RightHand_08": 42.830025187394114
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.4105888741873236,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 12.157100512870267,
+          "b_RightFoot02_022": 25.46416723696272,
+          "b_LeftHand_011": 38.89374484832043,
+          "b_RightHand_08": 45.07441933927632
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 2.088578666390164,
+        "candidate": 2.1418993296466087
+      }
+    },
+    {
+      "policy": "all_invisible",
+      "case": "run",
+      "source": "experiments/out/visibility_repair/run/result.json",
+      "input_hashes": {
+        "runs/fox/rig/rig_data.npz": "0eb89a22be0817aa25e06d16b101c48dbbab3dd8e79172e9c6e9f23adf9143b8",
+        "runs/fox/validate/run_side_high_tracking_shared/track/tracks.npz": "7d360a97d6427e6eef2e98dc37348c0f8644e2667b31bb4299c8d308dca4232d",
+        "runs/fox/validate/run_side_high_tracking_shared/ik_tracked.bvh": "2301697e531340255d22766e1829592312f5127205f3daf72f3fcda40bca78f4",
+        "runs/fox/validate/run_side_high_tracking_shared/ik_cleanup.bvh": "8ac1f48a3aae1891b7213a9f7fe23411ca216d9b4260198783dc01dee9a1755c"
+      },
+      "seconds": 35.14143812499242,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 4.151818198080295,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 22.779730465178638,
+          "b_RightFoot02_022": 29.22269946438545,
+          "b_LeftHand_011": 75.97236986841108,
+          "b_RightHand_08": 55.75533847037237
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 3.773584955201624,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 22.191914362542377,
+          "b_RightFoot02_022": 44.4846230365344,
+          "b_LeftHand_011": 74.95722454260428,
+          "b_RightHand_08": 55.93536451663166
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 3.9254344727544197,
+        "candidate": 3.984342172404274
+      }
+    },
+    {
+      "policy": "all_invisible",
+      "case": "biped",
+      "source": "experiments/out/visibility_repair/biped/result.json",
+      "input_hashes": {
+        "runs/pear/rig/rig_data.npz": "b24d4810dc3f2ca551b871a9c7cef70013dae577236813cfef39c4a375c762e0",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/track/tracks.npz": "d7f32f40608273d25a50305c7ae290dea2ad2a6985a5588cc317ca6f8c54da0c",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/ik_tracked.bvh": "ed4e0a660c9cc6fbd984f5205e1aabb76c6cb8e9b3fc0f5e6c3adfc8b54fdeb0",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/ik_cleanup.bvh": "1b4a7b75e40e33fe6b0386309325ec410835c3405424baf4a1efa43c0b8745ed"
+      },
+      "seconds": 80.58770937501686,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.2554275387626361,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "L_CalfTwist02": 104.93999570472737,
+          "R_CalfTwist02": 134.2241664568673
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.0829240623392673,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "L_CalfTwist02": 115.4339701416803,
+          "R_CalfTwist02": 79.65805624343163
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 5.9870917384978535,
+        "candidate": 5.622129675515658
+      }
+    },
+    {
+      "policy": "rejected_only",
+      "case": "goat",
+      "source": "experiments/out/rejection_mask_repair/goat/result.json",
+      "input_hashes": {
+        "runs/goat-fresh/rig/rig_data.npz": "e6855b00b0510dfafe3fcad0d6c1652a4626301c1a8193c33ed0f44e192044bd",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/track/clip_00/tracks.npz": "154390d4b59d1b9a64ade46dfb1f01ac2715be1da200a6a4cf4835c745525614",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/ik/all_clips.bvh": "653ec898b3612d7a06c3dd7d692ccf1b0b0b77ae220cfac739b77f636a6cc24a",
+        "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/fit/anim.bvh": "54ff842e784cba098d214c7c4f82b264d77804f6fa4aa3cae7e916a4014440f1"
+      },
+      "seconds": 249.92300933401566,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 2.1384601976642617,
+        "stop_peak_vertex_speed_pct_diag_per_second": 40.93547224125339,
+        "leg_edge_strain_pct": {
+          "bone_16": 425.2867447558104,
+          "bone_21": 253.1513587984641,
+          "bone_28": 84.4334060409758,
+          "bone_33": 41.41145967729989
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.865130804950019,
+        "stop_peak_vertex_speed_pct_diag_per_second": 41.091758873177376,
+        "leg_edge_strain_pct": {
+          "bone_16": 404.4103049622925,
+          "bone_21": 248.69395007000125,
+          "bone_28": 85.79612789548783,
+          "bone_33": 41.58348896358866
+        }
+      },
+      "gt_error_pct_diag": null
+    },
+    {
+      "policy": "rejected_only",
+      "case": "walk",
+      "source": "experiments/out/rejection_mask_repair/walk/result.json",
+      "input_hashes": {
+        "runs/fox/rig/rig_data.npz": "0eb89a22be0817aa25e06d16b101c48dbbab3dd8e79172e9c6e9f23adf9143b8",
+        "runs/fox/validate/walk_side_high_tracking_shared/track/tracks.npz": "cee982cb5b9c0b9c1eca4ee673045483862abf2d2b37c5b204686ee1069367d7",
+        "runs/fox/validate/walk_side_high_tracking_shared/ik_tracked.bvh": "e07b359531ba4232c15b36b78bfe1024c521164f2f9f3e7572cb5a0b6cc2360f",
+        "runs/fox/validate/walk_side_high_tracking_shared/ik_cleanup.bvh": "a52a1d04233e13d71ce892c4540cef3e917c4cb0536dec03fe26a52fe0ab88c8"
+      },
+      "seconds": 31.471875459013972,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.2766934791004994,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 12.634290254036706,
+          "b_RightFoot02_022": 20.930000099887902,
+          "b_LeftHand_011": 38.01492198322983,
+          "b_RightHand_08": 42.830025187394114
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.1630343919266024,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 13.375970209016552,
+          "b_RightFoot02_022": 21.919078674778426,
+          "b_LeftHand_011": 38.066961620505815,
+          "b_RightHand_08": 44.44299433699079
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 2.088578666390164,
+        "candidate": 2.124296039134585
+      }
+    },
+    {
+      "policy": "rejected_only",
+      "case": "run",
+      "source": "experiments/out/rejection_mask_repair/run/result.json",
+      "input_hashes": {
+        "runs/fox/rig/rig_data.npz": "0eb89a22be0817aa25e06d16b101c48dbbab3dd8e79172e9c6e9f23adf9143b8",
+        "runs/fox/validate/run_side_high_tracking_shared/track/tracks.npz": "7d360a97d6427e6eef2e98dc37348c0f8644e2667b31bb4299c8d308dca4232d",
+        "runs/fox/validate/run_side_high_tracking_shared/ik_tracked.bvh": "2301697e531340255d22766e1829592312f5127205f3daf72f3fcda40bca78f4",
+        "runs/fox/validate/run_side_high_tracking_shared/ik_cleanup.bvh": "8ac1f48a3aae1891b7213a9f7fe23411ca216d9b4260198783dc01dee9a1755c"
+      },
+      "seconds": 32.4643895420013,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 4.151818198080295,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 22.779730465178638,
+          "b_RightFoot02_022": 29.22269946438545,
+          "b_LeftHand_011": 75.97236986841108,
+          "b_RightHand_08": 55.75533847037237
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 3.4637556719575318,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "b_LeftFoot02_018": 23.938686255958142,
+          "b_RightFoot02_022": 42.75039149622544,
+          "b_LeftHand_011": 75.91085307026641,
+          "b_RightHand_08": 55.61275678515647
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 3.9254344727544197,
+        "candidate": 4.06519404315933
+      }
+    },
+    {
+      "policy": "rejected_only",
+      "case": "biped",
+      "source": "experiments/out/rejection_mask_repair/biped/result.json",
+      "input_hashes": {
+        "runs/pear/rig/rig_data.npz": "b24d4810dc3f2ca551b871a9c7cef70013dae577236813cfef39c4a375c762e0",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/track/tracks.npz": "d7f32f40608273d25a50305c7ae290dea2ad2a6985a5588cc317ca6f8c54da0c",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/ik_tracked.bvh": "ed4e0a660c9cc6fbd984f5205e1aabb76c6cb8e9b3fc0f5e6c3adfc8b54fdeb0",
+        "runs/pear/validate/preset:biped:walk.001_side_high_tracking_shared/ik_cleanup.bvh": "1b4a7b75e40e33fe6b0386309325ec410835c3405424baf4a1efa43c0b8745ed"
+      },
+      "seconds": 74.30148670898052,
+      "before": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.2554275387626361,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "L_CalfTwist02": 104.93999570472737,
+          "R_CalfTwist02": 134.2241664568673
+        }
+      },
+      "candidate": {
+        "status": "needs_review",
+        "floor_penetration_pct_diag": 1.1273840921943794,
+        "stop_peak_vertex_speed_pct_diag_per_second": null,
+        "leg_edge_strain_pct": {
+          "L_CalfTwist02": 106.76783020336065,
+          "R_CalfTwist02": 201.23951792295603
+        }
+      },
+      "gt_error_pct_diag": {
+        "before": 5.9870917384978535,
+        "candidate": 5.699029384121003
+      }
+    }
+  ],
+  "skin_weight_probe": {
+    "status": "diagnostic_only",
+    "motion_unchanged": true,
+    "input_hashes": {
+      "runs/goat-fresh/rig/rig_data.npz": "e6855b00b0510dfafe3fcad0d6c1652a4626301c1a8193c33ed0f44e192044bd",
+      "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/ik/all_clips.bvh": "653ec898b3612d7a06c3dd7d692ccf1b0b0b77ae220cfac739b77f636a6cc24a"
+    },
+    "probe": "Remove other-limb weights below 12% rest diagonal above floor; linearly taper to zero removal at 24%; renormalize.",
+    "limitations": [
+      "No anatomical validation of height-based regions.",
+      "No refit, GLB export, or visual acceptance; not a delivered repair."
+    ],
+    "regions": [
+      {
+        "bone": "bone_16",
+        "collision_idx": {
+          "vertices": 700,
+          "cross_limb_weight_over_1pct": 115,
+          "max_cross_limb_weight_pct": 20.12668550014496
+        },
+        "vert_idx": {
+          "vertices": 284,
+          "cross_limb_weight_over_1pct": 82,
+          "max_cross_limb_weight_pct": 20.12668550014496
+        }
+      },
+      {
+        "bone": "bone_21",
+        "collision_idx": {
+          "vertices": 591,
+          "cross_limb_weight_over_1pct": 274,
+          "max_cross_limb_weight_pct": 29.6857088804245
+        },
+        "vert_idx": {
+          "vertices": 224,
+          "cross_limb_weight_over_1pct": 224,
+          "max_cross_limb_weight_pct": 29.6857088804245
+        }
+      },
+      {
+        "bone": "bone_28",
+        "collision_idx": {
+          "vertices": 822,
+          "cross_limb_weight_over_1pct": 11,
+          "max_cross_limb_weight_pct": 4.299956560134888
+        },
+        "vert_idx": {
+          "vertices": 169,
+          "cross_limb_weight_over_1pct": 0,
+          "max_cross_limb_weight_pct": 0.24853607174009085
+        }
+      },
+      {
+        "bone": "bone_33",
+        "collision_idx": {
+          "vertices": 648,
+          "cross_limb_weight_over_1pct": 49,
+          "max_cross_limb_weight_pct": 4.311827197670937
+        },
+        "vert_idx": {
+          "vertices": 237,
+          "cross_limb_weight_over_1pct": 0,
+          "max_cross_limb_weight_pct": 0.08661791798658669
+        }
+      }
+    ],
+    "source": "experiments/out/goat_diagnosis/skin_weight_probe.json",
+    "before": {
+      "status": "needs_review",
+      "floor_penetration_pct_diag": 2.598897207994568,
+      "stop_peak_vertex_speed_pct_diag_per_second": 40.772972722316716,
+      "leg_edge_strain_pct": {
+        "bone_16": 441.68777466044304,
+        "bone_21": 196.69847781244448,
+        "bone_28": 80.1137688201103,
+        "bone_33": 40.8377153089245
+      }
+    },
+    "candidate": {
+      "status": "needs_review",
+      "floor_penetration_pct_diag": 2.600018734510678,
+      "stop_peak_vertex_speed_pct_diag_per_second": 40.77297284572835,
+      "leg_edge_strain_pct": {
+        "bone_16": 103.39591477036211,
+        "bone_21": 109.51022423256043,
+        "bone_28": 80.1138518335446,
+        "bone_33": 40.83773065485201
+      }
+    }
+  }
+}

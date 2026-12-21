@@ -1,0 +1,223 @@
+{
+  "protocol": "shared first-pass hinge axes; actual-animation-pose seeding for fresh tracks",
+  "cases": {
+    "fox_walk": {
+      "solver": {
+        "two_pass": true,
+        "pass2_weights": "global",
+        "pass2_reassign": false,
+        "track_crop": true,
+        "cleanup_hinge_axes": "first_pass",
+        "seed_method": "legacy_cached"
+      },
+      "correspondence": {
+        "method": "legacy cached vertex domain; correspondence report not captured in this replay"
+      },
+      "perfect_track_vertex_error": 0.020046248759082345,
+      "first_pass_vertex_error": 0.024596186062901947,
+      "refined_vertex_error": 0.021745961825958674,
+      "cleaned_vertex_error": 0.021099621098118373,
+      "cleaned_rotation_error_deg": 12.503913442056446,
+      "tracker_median_px": 0.8234658833273804,
+      "tracker_visible_fraction": 0.6589017624020888,
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.4166666666666667,
+        "belt_speed_diag_per_s": 0.6757045441269576,
+        "travel_diag": 2.6878187907176136,
+        "slide_before_pct_diag_per_frame": 3.2056462372414414,
+        "slide_after_root_motion": 1.111423234959229,
+        "slide_after_lock": 0.13566457804091256,
+        "lock_reproj_px_median": 1.4681492186062775,
+        "anchored_segments": 22
+      },
+      "gait": {
+        "ground_truth": {
+          "b_LeftFoot02_018|b_RightFoot02_022": -0.9057684666419733,
+          "b_LeftHand_011|b_RightHand_08": -0.8513591567339868
+        },
+        "ik_tracked": {
+          "b_LeftFoot02_018|b_RightFoot02_022": -0.9021381453284588,
+          "b_LeftHand_011|b_RightHand_08": -0.8829616635932352
+        },
+        "ik_cleaned": {
+          "b_LeftFoot02_018|b_RightFoot02_022": -0.876699356043355,
+          "b_LeftHand_011|b_RightHand_08": -0.8768098772053939
+        }
+      }
+    },
+    "fox_run": {
+      "solver": {
+        "two_pass": true,
+        "pass2_weights": "global",
+        "pass2_reassign": false,
+        "track_crop": true,
+        "cleanup_hinge_axes": "first_pass",
+        "seed_method": "legacy_cached"
+      },
+      "correspondence": {
+        "method": "legacy cached vertex domain; correspondence report not captured in this replay"
+      },
+      "perfect_track_vertex_error": 0.03623354336189086,
+      "first_pass_vertex_error": 0.03947347285175136,
+      "refined_vertex_error": 0.039440886275104683,
+      "cleaned_vertex_error": 0.0394443887264796,
+      "cleaned_rotation_error_deg": 19.803143436087485,
+      "tracker_median_px": 1.2372240896248425,
+      "tracker_visible_fraction": 0.5689050261096605,
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.13281249999999997,
+        "belt_speed_diag_per_s": 1.4088705796699355,
+        "travel_diag": 5.596239477948067,
+        "slide_before_pct_diag_per_frame": 6.243139368849226,
+        "slide_after_root_motion": 1.4559943329353287,
+        "slide_after_lock": 0.06596617410032543,
+        "lock_reproj_px_median": 1.6615529104069406,
+        "anchored_segments": 13
+      },
+      "gait": {
+        "ground_truth": {
+          "b_LeftFoot02_018|b_RightFoot02_022": 0.5813695226972979,
+          "b_LeftHand_011|b_RightHand_08": 0.21522028204412638
+        },
+        "ik_tracked": {
+          "b_LeftFoot02_018|b_RightFoot02_022": 0.6097645561478766,
+          "b_LeftHand_011|b_RightHand_08": 0.27613085343616467
+        },
+        "ik_cleaned": {
+          "b_LeftFoot02_018|b_RightFoot02_022": 0.5969058493428536,
+          "b_LeftHand_011|b_RightHand_08": 0.3031620882216765
+        }
+      }
+    },
+    "pear_walk": {
+      "solver": {
+        "two_pass": true,
+        "pass2_weights": "global",
+        "pass2_reassign": false,
+        "track_crop": true,
+        "seed_method": "animated_first_frame",
+        "cleanup_hinge_axes": "first_pass"
+      },
+      "correspondence": {
+        "method": "rest_position_and_skin_weights",
+        "source_vertices": 9694,
+        "prepared_vertices": 9703,
+        "unique_source_vertices_used": 5063,
+        "max_rest_distance": 6.084922745273284e-07,
+        "max_skin_weight_error": 1.1920928955078125e-07
+      },
+      "perfect_track_vertex_error": 0.049958029888466364,
+      "first_pass_vertex_error": 0.05577892467549651,
+      "refined_vertex_error": 0.062365154714196486,
+      "cleaned_vertex_error": 0.06537669372099142,
+      "cleaned_rotation_error_deg": 29.944835938030984,
+      "tracker_median_px": 1.503518723192069,
+      "tracker_visible_fraction": 0.8141977611940299,
+      "cleanup": {
+        "feet": 6,
+        "mode": "lock",
+        "stance_fraction": 0.6197916666666666,
+        "belt_speed_diag_per_s": 0.1693410744512756,
+        "travel_diag": 0.6532891093545863,
+        "slide_before_pct_diag_per_frame": 0.8687288004867758,
+        "slide_after_root_motion": 0.47025958133652895,
+        "slide_after_lock": 0.062375191332701634,
+        "lock_reproj_px_median": 1.7794639475827125,
+        "anchored_segments": 32
+      },
+      "gait": {
+        "ground_truth": {
+          "L_CalfTwist02|R_CalfTwist02": -0.9666525577633496,
+          "L_Foot|R_Foot": -0.9450972302437539,
+          "L_ToeBase|R_ToeBase": -0.9278775711844633
+        },
+        "ik_tracked_pass1": {
+          "L_CalfTwist02|R_CalfTwist02": -0.5309001427242592,
+          "L_Foot|R_Foot": -0.5351852194100853,
+          "L_ToeBase|R_ToeBase": -0.5099672370484364
+        },
+        "ik_tracked": {
+          "L_CalfTwist02|R_CalfTwist02": 0.7753053234102983,
+          "L_Foot|R_Foot": 0.7550560850652438,
+          "L_ToeBase|R_ToeBase": 0.7380288453235944
+        },
+        "ik_cleaned": {
+          "L_CalfTwist02|R_CalfTwist02": 0.32937793104447427,
+          "L_Foot|R_Foot": 0.28231737776129856,
+          "L_ToeBase|R_ToeBase": 0.2467801056170067
+        }
+      }
+    }
+  },
+  "production_parity": {
+    "matches_previous_production_bvh_byte_for_byte": true,
+    "cleanup": {
+      "feet": 4,
+      "mode": "lock",
+      "stance_fraction": 0.2825520833333333,
+      "belt_speed_diag_per_s": 0.32678138544141133,
+      "travel_diag": 2.540408517022796,
+      "slide_before_pct_diag_per_frame": 2.1669955794673212,
+      "slide_after_root_motion": 0.4126868525050954,
+      "slide_after_lock": 0.034610871077327666,
+      "lock_reproj_px_median": 1.6811392860095442,
+      "anchored_segments": 21
+    }
+  },
+  "biped_asset": {
+    "path": "/path/to/home/Downloads/C02_pear_textured_walk.glb",
+    "sha256": "834b3d97cb84234f7ddc65c98f3d7bdb634712ccebccdb3fba717a613fce2557",
+    "bones": 41,
+    "source_vertices": 9694,
+    "prepared_vertices": 9703
+  },
+  "vertex_domain_checks": {
+    "all_initial_queries_visible_in_actual_frame": true,
+    "reseed_cache_vertices": 9703,
+    "reseed_projected_vertices": 9703,
+    "max_reseed_position_error": 0.0
+  },
+  "biped_acceptance": {
+    "status": "fail",
+    "reason": "Refinement reverses the strong alternating foot phase of the native reference.",
+    "pair": "L_Foot|R_Foot",
+    "reference": -0.9450972302437539,
+    "first_pass": -0.5351852194100853,
+    "refined": 0.7550560850652438,
+    "cleaned": 0.28231737776129856
+  },
+  "biped_export_roundtrip": {
+    "pass1": {
+      "correspondence": {
+        "method": "rest_position_and_skin_weights",
+        "source_vertices": 9706,
+        "prepared_vertices": 9703,
+        "unique_source_vertices_used": 5063,
+        "max_rest_distance": 4.4903513620454494e-07,
+        "max_skin_weight_error": 1.1920928955078125e-07
+      },
+      "frames": 96,
+      "bones": 41,
+      "mean_position_error": 2.818573250351619e-07,
+      "max_position_error": 1.05698666175158e-06
+    },
+    "final": {
+      "correspondence": {
+        "method": "rest_position_and_skin_weights",
+        "source_vertices": 9706,
+        "prepared_vertices": 9703,
+        "unique_source_vertices_used": 5063,
+        "max_rest_distance": 4.4903513620454494e-07,
+        "max_skin_weight_error": 1.1920928955078125e-07
+      },
+      "frames": 96,
+      "bones": 41,
+      "mean_position_error": 2.2033235325125133e-07,
+      "max_position_error": 7.339862122535123e-07
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "asset_generation": {
+    "endpoint": "fal-ai/hunyuan3d-v3/text-to-3d",
+    "request_id": "01a086a2-c488-7341-9411-f9232e76e965",
+    "arguments": {
+      "prompt": "A charming stylized quadrupedal raccoon for a 3D animated game. Full body in a neutral standing pose on all four paws, all four legs straight and clearly separated, symmetrical anatomy. Rounded compact torso, distinct short muzzle, expressive dark eyes, small rounded ears, black eye mask, gray fur, dark paws, long thick ringed tail extending straight backward without touching the legs. Smooth sculpted cartoon forms with painted texture, readable joints, no strands of fur, no clothes, no accessories, no ground, no pedestal, no scenery. One complete animal, unrigged neutral model suitable for skeletal animation.",
+      "face_count": 40000,
+      "generate_type": "Normal",
+      "enable_pbr": false
+    }
+  },
+  "asset_provenance": {
+    "generated": {
+      "path": "assets/gen/raccoon_fresh/raccoon.glb",
+      "sha256": "9e3dba5b8f11a5a2a4fa53d1fb5ca3ddd81894b0afa1f73b12e2465c2780dcfb",
+      "vertices": 25014,
+      "triangles": 39956,
+      "meshes": 1,
+      "materials": 1,
+      "embedded_images": 1,
+      "skins": 0,
+      "animations": 0
+    },
+    "prepared_source": {
+      "path": "runs/raccoon-fresh/source_decimated.glb",
+      "sha256": "a49004d29e85eedba5eafd8358b6e802a6bdc3763b9c4c70ac78731f8981668d",
+      "vertices": 7753,
+      "triangles": 7986,
+      "meshes": 1,
+      "materials": 1,
+      "embedded_images": 1,
+      "skins": 0,
+      "animations": 0
+    }
+  },
+  "rig_checks": {
+    "prepared_source_vertices": 7753,
+    "rig_vertices": 7753,
+    "bones": 36,
+    "unweighted_vertices": 0,
+    "max_rest_position_distance": 3.111676807368038e-07,
+    "weights_finite": true,
+    "front": [
+      0,
+      -1,
+      0
+    ]
+  },
+  "concept": {
+    "character": "raccoon_fresh",
+    "concept": "The raccoon walks forward at a relaxed pace on all four paws for five seconds, then comes to a complete stop and turns its head to look around curiously. Its ringed tail sways gently. Natural coordinated quadruped steps.",
+    "slug": "the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex",
+    "dir": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex",
+    "motion": "track",
+    "view": "side_high",
+    "mode": "skeletal",
+    "route": {
+      "mean": 0.005021391650724161,
+      "p95": null,
+      "max": null,
+      "threshold": 0.02,
+      "method": "reprojection",
+      "fk_error_mean": null,
+      "reproj_px_median": 1.6796299398789412
+    },
+    "frames": 192,
+    "fps": 24.0,
+    "clips": 1,
+    "export": {
+      "glb": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/export/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex_skeletal.glb",
+      "bvh": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/export/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex.bvh",
+      "preview": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/export/preview.mp4",
+      "source_video": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/video/clip_00.mp4"
+    }
+  },
+  "stage_seconds": {
+    "video": 45.3,
+    "track": 177.4,
+    "reshoot": 0.0,
+    "ik": 136.6,
+    "skeletal": 13.2,
+    "route": 0.0,
+    "export": 0.0
+  },
+  "rig_seconds": 936.2,
+  "tracking": {
+    "initial_points": 2500,
+    "reseeded_points": 1498,
+    "total_points": 3998
+  },
+  "cleanup": {
+    "feet": 9,
+    "mode": "lock",
+    "stance_fraction": 0.5387731481481483,
+    "belt_speed_diag_per_s": 0.1586238483494,
+    "travel_diag": 1.2520893121727776,
+    "slide_before_pct_diag_per_frame": 0.7021864726793764,
+    "slide_after_root_motion": 0.2984490360386974,
+    "slide_after_lock": 0.0545868377846338,
+    "lock_reproj_px_median": 1.7458433930001906,
+    "anchored_segments": 49
+  },
+  "reimport": {
+    "exported_glb": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/export/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex_skeletal.glb",
+    "correspondence": {
+      "method": "identity",
+      "source_vertices": 7753,
+      "prepared_vertices": 7753
+    },
+    "frames": 192,
+    "bones": 36,
+    "vertices": 7753,
+    "triangles": 7986,
+    "materials": 1,
+    "embedded_images": 1,
+    "animations": 1,
+    "all_positions_finite": true,
+    "mean_position_error": 2.7863012519446784e-07,
+    "max_position_error": 2.2023493784217862e-06
+  },
+  "pod_final_status": "EXITED",
+  "quality": {
+    "pipeline_completion": "pass",
+    "motion_quality": "partial",
+    "observed": "Walk, stop and head turn are recognizable. Front view exposes exaggerated neck/shoulder twisting and awkward foot placement.",
+    "ground_truth_3d": "unavailable; generated motion source"
+  },
+  "comparison": "experiments/out/fresh_raccoon/review/comparison.mp4"
+}

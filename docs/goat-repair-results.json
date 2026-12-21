@@ -1,0 +1,221 @@
+{
+  "status": "needs_review",
+  "files": {
+    "glb": "experiments/out/goat_repair/final/animated.glb",
+    "bvh": "experiments/out/goat_repair/goat_repaired.bvh",
+    "neutral_blend": "experiments/out/goat_repair/goat_repaired.blend",
+    "neutral_glb": "experiments/out/goat_repair/rigged.glb"
+  },
+  "source_motion_sha256": "54ff842e784cba098d214c7c4f82b264d77804f6fa4aa3cae7e916a4014440f1",
+  "source_rig_sha256": "7b88a4e69ed55f0ddd2c05f8bf70e19cdac61c902afdd4a94be5d37545f3d351",
+  "authored_settle_seconds": [
+    6.000000480000001,
+    6.750000540000001
+  ],
+  "max_root_lift_pct_diag": 2.3236043981274865,
+  "local_rotations_before_settle": "unchanged from recovered motion",
+  "limitations": [
+    "Foot sliding remains; floor clearance is not a planted-contact solve.",
+    "Missing source quarter-turn has not been invented.",
+    "Rig repair is specific to the goat; not promoted to the general pipeline."
+  ],
+  "rig_roundtrip": {
+    "same_faces": true,
+    "max_rest_vertex_error": 4.3926843920301425e-07,
+    "same_bone_names": true,
+    "vertices": 7977,
+    "triangles": 8133,
+    "bones": 35,
+    "unweighted_vertices": 0
+  },
+  "visual_review": {
+    "views": [
+      "side_high",
+      "opposite"
+    ],
+    "frames_seconds": [
+      2.2,
+      3.8,
+      7.5
+    ],
+    "camera": "identical before/after; fixed in world",
+    "assessment": "Front-hoof silhouette has less local pulling. Rear-up and landing preserved. Residual leg bending/sole alignment remains; still needs review.",
+    "video": "experiments/out/goat_repair/review/before_after.mp4"
+  },
+  "tests": "62 passed",
+  "rejected_trial": {
+    "path": "experiments/out/goat_repair/constraint_trial_report.json",
+    "reason": "Reduced penetration but increased regional strain compared with weight-only repair."
+  },
+  "artifact_hashes": {
+    "experiments/out/goat_repair/rigged.glb": "895c21b9c7354ae6eadcfc788819f36e923d6df1d342ff3621414a6686209d9c",
+    "experiments/out/goat_repair/goat_repaired.blend": "18cbfed68f170decf5d3975cb6a7b227b58e680d5f91f7bd281df5af4c4ecb9d",
+    "experiments/out/goat_repair/goat_repaired.bvh": "fe3116c702826c67c62f64ca60e48f40efa88aa23c2e492398c33fb35153df00",
+    "experiments/out/goat_repair/final/animated.glb": "19b5bd4c7799336e9f76a2367441392aa38e4bdf100a5579c68dd9727f5f47e5",
+    "experiments/out/goat_repair/review/before_after.mp4": "78e791dbf37d4dec81ad0e487ab9d4688b2cdf6f529428054efb1c8790991c2a"
+  },
+  "quality": {
+    "status": "needs_review",
+    "report": "experiments/out/goat_repair/final/quality/report.json",
+    "checks": {
+      "finite_motion": {
+        "passed": true
+      },
+      "ground_penetration": {
+        "passed": true,
+        "peak": 0.0,
+        "threshold": 0.05,
+        "worst_frame": 0,
+        "worst_seconds": 0.0
+      },
+      "abrupt_acceleration_pct_diag_per_second2": {
+        "passed": false,
+        "peak": 2998.6894104482944,
+        "threshold": 2000.0,
+        "worst_frame": 110,
+        "worst_seconds": 4.583333333333333
+      },
+      "rig_correspondence": {
+        "passed": true
+      },
+      "paw_regions": {
+        "passed": true,
+        "count": 4
+      },
+      "playback": {
+        "passed": true,
+        "hold_seconds": 1.0,
+        "peak_vertex_speed_pct_diag_per_second": 0.0004092711288322001,
+        "threshold_pct_diag_per_second": 1.0
+      },
+      "export_roundtrip": {
+        "passed": true,
+        "peak": 5.835558476974256e-05,
+        "threshold": 0.01,
+        "worst_frame": 33,
+        "worst_seconds": 1.375
+      },
+      "animation_present": {
+        "passed": true
+      }
+    },
+    "paws": [
+      {
+        "bone": "bone_16",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 112.1354243441973,
+            "threshold": 25.0,
+            "worst_frame": 53,
+            "worst_seconds": 2.2083333333333335
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 55.39407472835577,
+            "threshold": 5.0,
+            "worst_frame": 126,
+            "worst_seconds": 5.25
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 5.609219259895544,
+            "threshold": 1.0,
+            "worst_frame": 129,
+            "worst_seconds": 5.375
+          }
+        }
+      },
+      {
+        "bone": "bone_21",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 123.3491835087983,
+            "threshold": 25.0,
+            "worst_frame": 120,
+            "worst_seconds": 5.0
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 3.571267166938504,
+            "threshold": 5.0,
+            "worst_frame": 91,
+            "worst_seconds": 3.7916666666666665
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 3.0268437579206116,
+            "threshold": 1.0,
+            "worst_frame": 18,
+            "worst_seconds": 0.75
+          }
+        }
+      },
+      {
+        "bone": "bone_28",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 84.43454666347124,
+            "threshold": 25.0,
+            "worst_frame": 55,
+            "worst_seconds": 2.2916666666666665
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 2.188497987709014,
+            "threshold": 5.0,
+            "worst_frame": 89,
+            "worst_seconds": 3.7083333333333335
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 1.593699351675822,
+            "threshold": 1.0,
+            "worst_frame": 43,
+            "worst_seconds": 1.7916666666666667
+          }
+        }
+      },
+      {
+        "bone": "bone_33",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 41.41134666600244,
+            "threshold": 25.0,
+            "worst_frame": 121,
+            "worst_seconds": 5.041666666666667
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 4.843276481538266,
+            "threshold": 5.0,
+            "worst_frame": 79,
+            "worst_seconds": 3.2916666666666665
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 2.579268800255023,
+            "threshold": 1.0,
+            "worst_frame": 43,
+            "worst_seconds": 1.7916666666666667
+          }
+        }
+      }
+    ]
+  }
+}

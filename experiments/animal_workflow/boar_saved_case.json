@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "name": "boar_walk_saved_case_snapshot",
+  "case_dir": "experiments/out/boar_walk",
+  "stages": [
+    {
+      "id": "source",
+      "kind": "external",
+      "inputs": [
+        "experiments/out/boar_walk/model-request.json",
+        "experiments/out/boar_walk/video-request.json"
+      ],
+      "outputs": [
+        "assets/gen/boar_walk/boar.glb",
+        "experiments/out/boar_walk/source.mp4",
+        "experiments/out/boar_walk/model-review.json",
+        "experiments/out/boar_walk/source-review.json"
+      ],
+      "note": "Saved Hunyuan model and Kling source. Imported evidence; this runner did not generate them."
+    },
+    {
+      "id": "skintokens_rig",
+      "kind": "external",
+      "depends_on": ["source"],
+      "inputs": ["experiments/out/boar_walk/skintokens/protocol.json"],
+      "outputs": [
+        "experiments/out/boar_walk/skintokens/rig-data.npz",
+        "experiments/out/boar_walk/skintokens/complete.json",
+        "experiments/out/boar_walk/skintokens/isolated-probes.json"
+      ],
+      "note": "One saved SkinTokens GPU prediction; skeleton and weights belong to the boar."
+    },
+    {
+      "id": "actionmesh_raw",
+      "kind": "external",
+      "depends_on": ["source"],
+      "inputs": ["experiments/out/boar_walk/recovery/protocol.json"],
+      "outputs": [
+        "experiments/out/boar_walk/recovery/aligned.npz",
+        "experiments/out/boar_walk/recovery/raw-review.json",
+        "experiments/out/boar_walk/recovery/source-vs-raw-recovery.mp4"
+      ],
+      "note": "Saved video-only ActionMesh recovery, not ActionMesh Video+3D mode."
+    },
+    {
+      "id": "original_mesh_transfer",
+      "kind": "external",
+      "depends_on": ["actionmesh_raw", "skintokens_rig"],
+      "inputs": ["experiments/transfer_boar_walk.py"],
+      "outputs": [
+        "experiments/out/boar_walk/dense/candidate.npz",
+        "experiments/out/boar_walk/dense/correspondence.npz",
+        "experiments/out/boar_walk/dense/metrics.json"
+      ],
+      "note": "Boar-specific anatomical registration and fixed frame-zero correspondence. Not generalized."
+    },
+    {
+      "id": "bone_fit",
+      "kind": "external",
+      "depends_on": ["original_mesh_transfer"],
+      "inputs": ["experiments/fit_boar_walk.py"],
+      "outputs": [
+        "experiments/out/boar_walk/fit/motion.npz",
+        "experiments/out/boar_walk/fit/evaluated.npz",
+        "experiments/out/boar_walk/fit/metrics.json"
+      ],
+      "note": "Saved boar-specific joint fit on the SkinTokens binding."
+    },
+    {
+      "id": "one_shot_export",
+      "kind": "external",
+      "depends_on": ["bone_fit"],
+      "inputs": ["experiments/export_boar_walk.py"],
+      "outputs": [
+        "experiments/out/boar_walk/boar-walk-rigged.glb",
+        "experiments/out/boar_walk/delivery/roundtrip.json",
+        "experiments/out/boar_walk/delivery/audit.json"
+      ],
+      "note": "Original textured mesh and 28-bone one-shot; contact remains unqualified."
+    },
+    {
+      "id": "game_cycle",
+      "kind": "external",
+      "depends_on": ["one_shot_export"],
+      "inputs": ["experiments/derive_boar_walk_cycle.py"],
+      "outputs": [
+        "experiments/out/boar_walk/boar-walk-loop.glb",
+        "experiments/out/boar_walk/cycle/metrics.json",
+        "experiments/out/boar_walk/cycle/delivery/roundtrip.json"
+      ],
+      "note": "Explicit derived periodic cycle, not the original five-second source action."
+    },
+    {
+      "id": "engine_playback",
+      "kind": "external",
+      "depends_on": ["one_shot_export", "game_cycle"],
+      "inputs": ["experiments/out/boar_walk/game_preview/project.godot"],
+      "outputs": [
+        "experiments/out/boar_walk/godot_check/parity.json",
+        "experiments/out/boar_walk/cycle/godot_check/parity.json",
+        "experiments/out/boar_walk/delivery/ai-vs-godot-vs-rig.mp4",
+        "experiments/out/boar_walk/cycle/godot-three-lap-preview.mp4"
+      ],
+      "note": "Saved actual Godot import and rendered playback evidence; no terrain/contact qualification."
+    },
+    {
+      "id": "motion_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/source.mp4",
+        "experiments/out/boar_walk/recovery/raw-review.json",
+        "experiments/out/boar_walk/delivery/ai-vs-godot-vs-rig.mp4"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-rigged.glb",
+      "note": "Motion fidelity and source action review; an import receipt cannot accept it."
+    },
+    {
+      "id": "deformation_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/skintokens/isolated-probes.json",
+        "experiments/out/boar_walk/delivery/audit.json"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-rigged.glb",
+      "note": "Review actual skinned hoof and ankle shape separately from motion fit."
+    },
+    {
+      "id": "contact_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/source-review.json",
+        "experiments/out/boar_walk/analysis/source-floor-audit.json",
+        "experiments/out/boar_walk/delivery/audit.json",
+        "experiments/out/boar_walk/godot_check/parity.json"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-rigged.glb",
+      "note": "Source/model floor provenance and stagewise sole evidence are required; hoof support and sliding remain unqualified."
+    },
+    {
+      "id": "game_loop_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/cycle/metrics.json",
+        "experiments/out/boar_walk/cycle/godot_check/loop-three-review.json",
+        "experiments/out/boar_walk/cycle/godot-three-lap-preview.mp4"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-loop.glb",
+      "note": "Check periodicity and apparent planted support as separate properties."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "source_files_unchanged": true,
+  "status": "experimental_not_promoted",
+  "cases": [
+    {
+      "case": "walk",
+      "scores": {
+        "observed": {
+          "target_vertex_mean_pct_diag": 1.8873839946200284,
+          "unaffected_vertex_mean_pct_diag": 2.5542848159676246,
+          "target_rotation_mean_degrees": 7.156593024069005,
+          "whole_vertex_mean_pct_diag": 2.459344074039669,
+          "quality_report": "experiments/out/missing_limb/walk/observed_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap": {
+          "target_vertex_mean_pct_diag": 4.876184037131717,
+          "unaffected_vertex_mean_pct_diag": 2.552514072238033,
+          "target_rotation_mean_degrees": 18.192591497358904,
+          "whole_vertex_mean_pct_diag": 2.883314310295814,
+          "quality_report": "experiments/out/missing_limb/walk/gap_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap_prior": {
+          "target_vertex_mean_pct_diag": 1.9781168215276337,
+          "unaffected_vertex_mean_pct_diag": 2.552514072238033,
+          "target_rotation_mean_degrees": 7.603333081055142,
+          "whole_vertex_mean_pct_diag": 2.4707422414077325,
+          "quality_report": "experiments/out/missing_limb/walk/gap_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": -59.43309755201103
+        },
+        "absent": {
+          "target_vertex_mean_pct_diag": 5.541341386464476,
+          "unaffected_vertex_mean_pct_diag": 2.577163371586632,
+          "target_rotation_mean_degrees": 19.222394635679596,
+          "whole_vertex_mean_pct_diag": 2.9991470473157693,
+          "quality_report": "experiments/out/missing_limb/walk/absent_quality.json",
+          "quality_status": "needs_review"
+        },
+        "absent_prior": {
+          "target_vertex_mean_pct_diag": 5.541341386464476,
+          "unaffected_vertex_mean_pct_diag": 2.577163371586632,
+          "target_rotation_mean_degrees": 19.222394635679596,
+          "whole_vertex_mean_pct_diag": 2.9991470473157693,
+          "quality_report": "experiments/out/missing_limb/walk/absent_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": 0.0
+        }
+      },
+      "prior_decisions": {
+        "gap": {
+          "applied": true,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "period_seconds": 0.7083333333333348,
+          "donor_explained_variance": 0.9901009348296437,
+          "observed_phase_bins": 8,
+          "target_fit_explained_variance": 0.9889422589575076,
+          "reason": "Periodic gap candidate; requires ground-truth evaluation"
+        },
+        "absent": {
+          "applied": false,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "reason": "Insufficient observed target motion"
+        }
+      }
+    },
+    {
+      "case": "run",
+      "scores": {
+        "observed": {
+          "target_vertex_mean_pct_diag": 5.548303302380825,
+          "unaffected_vertex_mean_pct_diag": 3.6362352710003183,
+          "target_rotation_mean_degrees": 17.753024346925745,
+          "whole_vertex_mean_pct_diag": 3.908439400467682,
+          "quality_report": "experiments/out/missing_limb/run/observed_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap": {
+          "target_vertex_mean_pct_diag": 8.154624919340533,
+          "unaffected_vertex_mean_pct_diag": 3.6736275293344063,
+          "target_rotation_mean_degrees": 37.58909774943444,
+          "whole_vertex_mean_pct_diag": 4.311547296661668,
+          "quality_report": "experiments/out/missing_limb/run/gap_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap_prior": {
+          "target_vertex_mean_pct_diag": 5.245866541805276,
+          "unaffected_vertex_mean_pct_diag": 3.6736275293344063,
+          "target_rotation_mean_degrees": 17.96393478905448,
+          "whole_vertex_mean_pct_diag": 3.8974532220819955,
+          "quality_report": "experiments/out/missing_limb/run/gap_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": -35.67004499049957
+        },
+        "absent": {
+          "target_vertex_mean_pct_diag": 9.500233259801732,
+          "unaffected_vertex_mean_pct_diag": 3.575670645705888,
+          "target_rotation_mean_degrees": 45.51984955496185,
+          "whole_vertex_mean_pct_diag": 4.419097962295921,
+          "quality_report": "experiments/out/missing_limb/run/absent_quality.json",
+          "quality_status": "needs_review"
+        },
+        "absent_prior": {
+          "target_vertex_mean_pct_diag": 9.500233259801732,
+          "unaffected_vertex_mean_pct_diag": 3.575670645705888,
+          "target_rotation_mean_degrees": 45.51984955496185,
+          "whole_vertex_mean_pct_diag": 4.419097962295921,
+          "quality_report": "experiments/out/missing_limb/run/absent_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": 0.0
+        }
+      },
+      "prior_decisions": {
+        "gap": {
+          "applied": true,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "period_seconds": 1.161458333333338,
+          "donor_explained_variance": 0.9682907158085007,
+          "observed_phase_bins": 8,
+          "target_fit_explained_variance": 0.9587084266228266,
+          "reason": "Periodic gap candidate; requires ground-truth evaluation"
+        },
+        "absent": {
+          "applied": false,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "reason": "Insufficient observed target motion"
+        }
+      }
+    },
+    {
+      "case": "biped",
+      "scores": {
+        "observed": {
+          "target_vertex_mean_pct_diag": 2.2490068886865,
+          "unaffected_vertex_mean_pct_diag": 6.085089971852399,
+          "target_rotation_mean_degrees": 11.778689010219663,
+          "whole_vertex_mean_pct_diag": 5.4477854340740395,
+          "quality_report": "experiments/out/missing_limb/biped/observed_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap": {
+          "target_vertex_mean_pct_diag": 5.0245061234640245,
+          "unaffected_vertex_mean_pct_diag": 5.966496985652117,
+          "target_rotation_mean_degrees": 23.298926247363784,
+          "whole_vertex_mean_pct_diag": 5.810000101199142,
+          "quality_report": "experiments/out/missing_limb/biped/gap_quality.json",
+          "quality_status": "needs_review"
+        },
+        "gap_prior": {
+          "target_vertex_mean_pct_diag": 5.0245061234640245,
+          "unaffected_vertex_mean_pct_diag": 5.966496985652117,
+          "target_rotation_mean_degrees": 23.298926247363784,
+          "whole_vertex_mean_pct_diag": 5.810000101199142,
+          "quality_report": "experiments/out/missing_limb/biped/gap_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": 0.0
+        },
+        "absent": {
+          "target_vertex_mean_pct_diag": 4.60716978186716,
+          "unaffected_vertex_mean_pct_diag": 6.05469353801477,
+          "target_rotation_mean_degrees": 21.698580997032547,
+          "whole_vertex_mean_pct_diag": 5.814210358079704,
+          "quality_report": "experiments/out/missing_limb/biped/absent_quality.json",
+          "quality_status": "needs_review"
+        },
+        "absent_prior": {
+          "target_vertex_mean_pct_diag": 4.60716978186716,
+          "unaffected_vertex_mean_pct_diag": 6.05469353801477,
+          "target_rotation_mean_degrees": 21.698580997032547,
+          "whole_vertex_mean_pct_diag": 5.814210358079704,
+          "quality_report": "experiments/out/missing_limb/biped/absent_prior_quality.json",
+          "quality_status": "needs_review",
+          "target_error_change_pct": 0.0
+        }
+      },
+      "prior_decisions": {
+        "gap": {
+          "applied": false,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "reason": "No observed cadence donor"
+        },
+        "absent": {
+          "applied": false,
+          "method": "same_take_two_harmonic_local_rotation",
+          "changed_bones": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "reason": "Insufficient observed target motion"
+        }
+      }
+    }
+  ]
+}

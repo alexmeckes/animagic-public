@@ -1,0 +1,137 @@
+{
+  "selection": {
+    "start": 1,
+    "end_exclusive": 18,
+    "frames": 17,
+    "duration_seconds": 1.4166666666666667,
+    "pose_gap_pct_diag": 0.0,
+    "max_foot_gap_pct_diag": 0.0,
+    "max_foot_velocity_gap_pct_diag_per_frame": 0.0,
+    "foot_phase_mismatches": 0,
+    "foot_excursion_pct_diag": 28.605453246184954,
+    "passed": true,
+    "score": 0.0,
+    "accepted_candidates": 2,
+    "thresholds": {
+      "pose_pct_diag": 0.25,
+      "foot_pct_diag": 0.4,
+      "velocity_pct_diag_per_frame": 0.25
+    },
+    "seam": {
+      "frames": 17,
+      "seam_step_pct_diag": 2.7096754389878512,
+      "interior_step_p95_pct_diag": 5.403729911539045,
+      "seam_acceleration_pct_diag_per_frame2": 3.193409346739426,
+      "interior_acceleration_p95_pct_diag_per_frame2": 6.05490222512486
+    }
+  },
+  "original_seam": {
+    "frames": 21,
+    "seam_step_pct_diag": 8.290113393161656,
+    "interior_step_p95_pct_diag": 5.389137542441093,
+    "seam_acceleration_pct_diag_per_frame2": 12.101374642406213,
+    "interior_acceleration_p95_pct_diag_per_frame2": 5.742291406948936
+  },
+  "one_shot_stop_check_on_walking_clip": {
+    "passed": false,
+    "hold_seconds": 1.0,
+    "peak_vertex_speed_pct_diag_per_second": 228.91231372675142,
+    "threshold_pct_diag_per_second": 1.0
+  },
+  "playback": {
+    "mode": "loop",
+    "validated": true,
+    "duration_seconds": 1.4166666666666667,
+    "video_frames": 17,
+    "glb_keys": 18,
+    "first_key_seconds": 0,
+    "repeat": true,
+    "closure_key_excluded_from_video": true
+  },
+  "source": "exact-track oracle fox reconstruction; not a generated-video quality claim",
+  "v0": {
+    "export": {
+      "ok": true,
+      "out": "experiments/out/loop_boundary/v0/animated.glb",
+      "frames": 18,
+      "fps": 12,
+      "mapped_bones": 24,
+      "total_bones": 24,
+      "loop": true,
+      "first_key_seconds": 0.0,
+      "duration_seconds": 1.4166666666666667,
+      "scale": 0.9999999656762039,
+      "root_head_error": 6.028286715731872e-08,
+      "unmapped_bones": [],
+      "bake_npz": "experiments/out/loop_boundary/v0/bake.npz",
+      "n_verts": 1728,
+      "preview": "experiments/out/loop_boundary/v0/preview.mp4"
+    },
+    "bake_max_error_pct_diag": 3.035060521405455e-05
+  },
+  "v180": {
+    "export": {
+      "ok": true,
+      "out": "experiments/out/loop_boundary/v180/animated.glb",
+      "frames": 18,
+      "fps": 12,
+      "mapped_bones": 24,
+      "total_bones": 24,
+      "loop": true,
+      "first_key_seconds": 0.0,
+      "duration_seconds": 1.4166666666666667,
+      "scale": 0.9999999656762039,
+      "root_head_error": 6.028286715731872e-08,
+      "unmapped_bones": [],
+      "bake_npz": "experiments/out/loop_boundary/v180/bake.npz",
+      "n_verts": 1728,
+      "preview": "experiments/out/loop_boundary/v180/preview.mp4"
+    },
+    "bake_max_error_pct_diag": 3.035060521405455e-05
+  },
+  "reimport": {
+    "first_key_seconds": 0,
+    "last_key_seconds": 1.4166666666666667,
+    "frames": 18,
+    "max_error_pct_diag": 4.123757025809027e-05,
+    "closure_max_error_pct_diag": 0.0,
+    "bones": 24,
+    "materials": 1
+  },
+  "cli_checks": {
+    "loop": {
+      "start": 1,
+      "end_exclusive": 18,
+      "frames": 17,
+      "duration_seconds": 1.4166666666666667,
+      "pose_gap_pct_diag": 0.0,
+      "max_foot_gap_pct_diag": 0.0,
+      "max_foot_velocity_gap_pct_diag_per_frame": 0.0,
+      "foot_phase_mismatches": 0,
+      "foot_excursion_pct_diag": 31.12318310047889,
+      "passed": true,
+      "score": 0.0,
+      "accepted_candidates": 2,
+      "thresholds": {
+        "pose_pct_diag": 0.25,
+        "foot_pct_diag": 0.4,
+        "velocity_pct_diag_per_frame": 0.25
+      },
+      "seam": {
+        "frames": 17,
+        "seam_step_pct_diag": 2.709673248187704,
+        "interior_step_p95_pct_diag": 5.403728793628645,
+        "seam_acceleration_pct_diag_per_frame2": 3.1934061598150834,
+        "interior_acceleration_p95_pct_diag_per_frame2": 6.0548969924209874
+      },
+      "mode": "loop"
+    },
+    "one_shot": {
+      "passed": false,
+      "hold_seconds": 1.0,
+      "peak_vertex_speed_pct_diag_per_second": 228.9122769866645,
+      "threshold_pct_diag_per_second": 1.0,
+      "mode": "one-shot"
+    }
+  }
+}

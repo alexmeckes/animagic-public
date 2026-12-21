@@ -1,0 +1,55 @@
+{
+  "id": "human-first-game-animation",
+  "kind": "workflow_reference",
+  "recommended_for": "Human/humanoid AI-video-to-game-animation; saved Salvage reference",
+  "endorsement": {
+    "date": "2026-09-15",
+    "user_statement": "we should save this workflow as a good path",
+    "scope": "Workflow direction; not blanket production acceptance"
+  },
+  "runbook": "docs/human-first-game-animation.md",
+  "execution": "Agent-operated case scripts; not a generic CLI route",
+  "stages": [
+    "action_and_rig_contract",
+    "human_source_generation_and_review",
+    "sam_body4d_clip_camera_recovery",
+    "two_view_human_motion_review",
+    "character_proportion_transfer",
+    "loop_or_one_shot_packaging",
+    "measured_temporal_cleanup",
+    "actual_engine_verification",
+    "labeled_review_collage"
+  ],
+  "fixed_character_rig": "runs/salvage-conditioned-tumble/rig/rig_data.npz",
+  "source_suite_profile": "profiles/suites/salvage-game-actions.json",
+  "reference_artifacts": {
+    "salvage-game-suite.glb": {
+      "path": "experiments/out/salvage_sam_game_suite_smooth/salvage-game-suite.glb",
+      "sha256": "8214ff1632993162e4d9d2ce1110821ff5a12e533ec27af8957ca8d3e171afef"
+    },
+    "salvage-game-suite.blend": {
+      "path": "experiments/out/salvage_sam_game_suite_smooth/salvage-game-suite.blend",
+      "sha256": "f03a0ea3218ac08e9ae201823df2958f73e3927a5892384e045db6047367400b"
+    },
+    "smooth-collage.mp4": {
+      "path": "experiments/out/salvage_sam_game_suite_smooth/smooth-collage.mp4",
+      "sha256": "0cfbe45046d83722db02f49464c1ca70d2f3fb7dfeae63c60210601569b13282"
+    },
+    "smooth-collage.gif": {
+      "path": "experiments/out/salvage_sam_game_suite_smooth/smooth-collage.gif",
+      "sha256": "a8bdecb60129f6ab093a282cf4993c00a5a5ddf31f71892afbdb0f36d846d18d"
+    },
+    "workflow-review.json": {
+      "path": "experiments/out/salvage_sam_game_suite_smooth/workflow-review.json",
+      "sha256": "265fd56b6959edcb835e1a4033a98306162d6c4a947cc98a1f071808c3c11b83"
+    }
+  },
+  "remaining_work": [
+    "foot_support_and_sliding",
+    "fixed_prop_hand_contact",
+    "arm_body_crossings",
+    "fresh_case_parameterization_and_cross_character_mapping"
+  ],
+  "production_approved": false,
+  "universal_solver_defaults_promoted": false
+}

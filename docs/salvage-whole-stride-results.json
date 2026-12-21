@@ -1,0 +1,124 @@
+{
+  "status": "needs_review",
+  "decision": "Review candidate only; do not replace the existing retained run automatically.",
+  "source_asset_unchanged": true,
+  "source_sha256": "f6bb0c87c0f77bbc0391853d8aa962fcfbc1ffb7c647563a00244ef3725d7dc6",
+  "rig_and_skin_input_hashes_verified": true,
+  "candidate_sha256": "e4ecf5ac8a48adee0e631129d1d426727d16ff73c7edd1708f2429148238784d",
+  "duration_seconds": 1.1666666666666667,
+  "fps": 72,
+  "playback_frames": 84,
+  "closure_key_not_replayed": true,
+  "metrics": {
+    "before": {
+      "strain_original_regions": {
+        "L_Upperarm": {
+          "peak_pct": 47.587878364972404,
+          "max_frame_p95_pct": 20.17963892843422
+        },
+        "L_Thigh": {
+          "peak_pct": 61.51838118375912,
+          "max_frame_p95_pct": 26.117457315456193
+        },
+        "R_Upperarm": {
+          "peak_pct": 65.25665609428073,
+          "max_frame_p95_pct": 20.083764414407952
+        },
+        "R_Thigh": {
+          "peak_pct": 87.01258381498556,
+          "max_frame_p95_pct": 29.828205655452535
+        }
+      },
+      "contact_diagnostics": [
+        {
+          "side": "L",
+          "travel_compensated_slip_pct_diag_s": 2.0639394776864926,
+          "sole_height_spread_pct_diag": 1.2538573741912842,
+          "sole_lowest_height_pct_diag": 0.04004222683526198
+        },
+        {
+          "side": "R",
+          "travel_compensated_slip_pct_diag_s": 1.9293913800309412,
+          "sole_height_spread_pct_diag": 0.9240962266921997,
+          "sole_lowest_height_pct_diag": 0.04005937874813079
+        }
+      ],
+      "trusted_reprojection_median_px": 28.50928298960035,
+      "leg_reprojection": [
+        {
+          "side": "L",
+          "median_trusted_reprojection_px": 24.029932344244703
+        },
+        {
+          "side": "R",
+          "median_trusted_reprojection_px": 42.0309187892173
+        }
+      ],
+      "floor_peak_pct_diag": 0.0,
+      "acceleration_peak_pct_diag_s2": 1471.505070185064
+    },
+    "candidate": {
+      "strain_original_regions": {
+        "L_Upperarm": {
+          "peak_pct": 45.89955741593631,
+          "max_frame_p95_pct": 20.178074134113313
+        },
+        "L_Thigh": {
+          "peak_pct": 51.559473255288154,
+          "max_frame_p95_pct": 25.62263012115549
+        },
+        "R_Upperarm": {
+          "peak_pct": 63.75458342251854,
+          "max_frame_p95_pct": 20.204982490791622
+        },
+        "R_Thigh": {
+          "peak_pct": 75.38743835074295,
+          "max_frame_p95_pct": 28.61294173121407
+        }
+      },
+      "contact_diagnostics": [
+        {
+          "side": "L",
+          "travel_compensated_slip_pct_diag_s": 3.9418165417443967,
+          "sole_height_spread_pct_diag": 0.8988307118415833,
+          "sole_lowest_height_pct_diag": 0.06860561317806002
+        },
+        {
+          "side": "R",
+          "travel_compensated_slip_pct_diag_s": 4.720912280091243,
+          "sole_height_spread_pct_diag": 0.9433587789535522,
+          "sole_lowest_height_pct_diag": 0.10211492272698165
+        }
+      ],
+      "trusted_reprojection_median_px": 24.68352634869109,
+      "leg_reprojection": [
+        {
+          "side": "L",
+          "median_trusted_reprojection_px": 28.09767198354852
+        },
+        {
+          "side": "R",
+          "median_trusted_reprojection_px": 48.38754129271821
+        }
+      ],
+      "floor_peak_pct_diag": 0.0,
+      "acceleration_peak_pct_diag_s2": 1317.450919362499
+    }
+  },
+  "failed_export_checks": [
+    "L_Foot/edge_strain_pct",
+    "R_Foot/edge_strain_pct"
+  ],
+  "failed_dense_checks": [
+    "abrupt_acceleration_pct_diag_per_second2",
+    "L_Foot/edge_strain_pct",
+    "R_Foot/edge_strain_pct"
+  ],
+  "dense_acceleration_pct_diag_s2": 2301.267700600837,
+  "constant_ground_alignment_model_units": 0.0027833017001111394,
+  "limitations": [
+    "Guarding deformation reduces knee flexion, especially the right leg.",
+    "Leg reprojection and travel-compensated foot slip worsen relative to the retained run.",
+    "Local strain and between-key acceleration still fail; no game integration or pipeline default promotion."
+  ]
+}

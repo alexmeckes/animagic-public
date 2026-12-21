@@ -1,0 +1,15 @@
+.venv/
+.venv-gvhmr/
+.venv-gvhmr-client/
+__pycache__/
+*.pyc
+*.egg-info/
+runs/
+.env
+.DS_Store
+assets/gen/
+experiments/out/*
+!experiments/out/.gitkeep
+.runpod_state.json
+.runpod_state.tmp
+experiments/*.log

@@ -1,0 +1,108 @@
+{
+  "id": "salvage-game-actions-v1",
+  "path": "human AI video -> SAM-Body4D clip camera -> human review -> original Salvage rig -> measured game-action packaging",
+  "rig": "runs/salvage-conditioned-tumble/rig/rig_data.npz",
+  "reference": "experiments/out/sam_body4d/human-roll/source-frames/0144.jpg",
+  "endpoint": "fal-ai/kling-video/v3/pro/image-to-video",
+  "assumptions": {
+    "locomotion": "in-place",
+    "interaction": "waist-high button press",
+    "user_choices": "Optional questions pending; defaults stated"
+  },
+  "budget": {
+    "sources_per_action": 1,
+    "gpu_sessions_per_accepted_source": 1,
+    "gpu_session_cap_seconds": 1800,
+    "stop_on_account_rejection": true
+  },
+  "common_source_prompt": "Same realistic adult man, teal shirt, dark trousers, gym and mat. Full body, both shoes and plenty of headroom visible. Completely stationary wide side-view camera. One continuous real-time shot. Keep identity and proportions unchanged.",
+  "actions": {
+    "walk": {
+      "case": "human-suite-walk",
+      "duration": "6",
+      "playback": "loop",
+      "prompt": "The man faces screen RIGHT and demonstrates an ordinary relaxed walking gait while remaining near the same spot, as if walking on a treadmill. After a short lead-in he walks steadily for at least four complete strides, with alternating heel contact, rolling foot support, trailing toe push-off and low opposite arm swings. The hips travel smoothly with only a small natural rise and fall. This is forward walking mechanics with the ground moving beneath him, not high-knee marching. Maintain the same steady cadence through the end so a complete middle stride can be extracted as a game walking loop.",
+      "source_gate": [
+        "At least two complete repeatable strides",
+        "Alternating foot support, no both-feet flight",
+        "Low natural opposing arm swing",
+        "Full body and stable camera"
+      ],
+      "delivery_gate": [
+        "One complete stride with matching phase at seam",
+        "Root horizontal motion removed, vertical bob retained",
+        "Left and right contacts checked with inferred treadmill speed",
+        "Repeated loop and idle transition reviewed",
+        "No new forearm twist snaps or visible mesh collapse"
+      ]
+    },
+    "run": {
+      "case": "human-suite-run",
+      "duration": "6",
+      "playback": "loop",
+      "prompt": "The man faces screen RIGHT and demonstrates a comfortable forward-running gait while staying near the same spot, as if jogging on a treadmill. After a brief lead-in he runs at a steady pace for at least four complete strides. Show alternating leg drive and brief flight between foot contacts, bent elbows swinging naturally opposite the legs, a stable head and a modest forward body inclination. Maintain the same cadence through the end so a complete middle stride can be extracted as a game running loop.",
+      "source_gate": [
+        "At least two full steady running strides",
+        "Visible short airborne phases distinguish running from walking",
+        "Consistent heading, full body and stable camera"
+      ],
+      "delivery_gate": [
+        "Matched stride phase and velocity at loop seam",
+        "Both legs and hands inspected in two views",
+        "Root remains in place without freezing vertical motion",
+        "Walk/run transition checked at matched gait phase"
+      ]
+    },
+    "jump": {
+      "case": "human-suite-jump",
+      "duration": "4",
+      "playback": "one-shot",
+      "prompt": "The man performs exactly ONE small vertical jump in place, facing screen RIGHT throughout. Begin quietly upright, bend both knees and swing the arms, push off with both feet, briefly clear the floor, and land on both feet at the same spot. Absorb the landing, straighten and lower the arms to a relaxed standing pose. Complete the jump within the first two seconds and stand quietly for the final two seconds. Natural gravity and realistic jump height, with no turn or extra bounce.",
+      "source_gate": [
+        "Exactly one two-foot jump",
+        "Same heading and landing spot",
+        "Visible flight and natural landing",
+        "Stable upright finish"
+      ],
+      "delivery_gate": [
+        "Support disabled during flight",
+        "Takeoff/apex/landing timing retained",
+        "Foot surface penetration measured at keys and subframes",
+        "Return to idle without a pose pop"
+      ]
+    },
+    "use": {
+      "case": "human-suite-use",
+      "duration": "4",
+      "playback": "one-shot",
+      "prompt": "The man faces screen RIGHT with feet planted and demonstrates pressing a single button on a fixed waist-high console directly in front of him. Reach forward with the near hand, make one deliberate brief button press, retract the hand, and return to the same relaxed standing pose. The simple console stays rigid and stationary. Complete the reach, press and return within three seconds, then remain still. Keep a natural bent elbow, balanced torso and the other arm relaxed. One button press only.",
+      "source_gate": [
+        "Visible stable console and identifiable button",
+        "One reach, clear contact, retract and stable finish",
+        "Feet remain planted",
+        "Arm and prop remain readable"
+      ],
+      "delivery_gate": [
+        "Register prop to target reach before judging contact",
+        "Hand reaches a fixed button location during declared contact",
+        "No arm/body or hand/prop penetration",
+        "Return to idle without changing feet",
+        "No finger articulation claim for single-bone hand"
+      ],
+      "reference": "experiments/out/sam_body4d/suite-reference/console.png"
+    }
+  },
+  "measurement_policy": {
+    "source_review_before_gpu": true,
+    "raw_and_processed_outputs_preserved": true,
+    "loop_seam_position_fraction_of_height_max": 0.02,
+    "loop_seam_joint_rotation_deg_max": 10,
+    "loop_seam_velocity_jump_relative_to_within_cycle_p95_max": 1.5,
+    "max_adjacent_rotation_deg_flag": 45,
+    "floor_penetration_fraction_of_height_max": 0.005,
+    "reference": "These are frozen diagnostic thresholds, not proof of production quality; missing contacts, phase measurements or engine checks remain unknown.",
+    "twist_cleanup": "Optional bounded axial-roll method only after diagnosis; preserve raw transfer and use same fixed settings, no per-clip sweep.",
+    "rejected_arm_fit": "Do not use the rejected sequence-fit settings as a default.",
+    "game_engine": "Require actual runtime playback/looping and blend checks before engine-ready acceptance, not only rendered videos."
+  }
+}

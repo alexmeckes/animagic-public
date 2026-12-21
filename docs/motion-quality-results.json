@@ -1,0 +1,349 @@
+{
+  "policy": {
+    "version": 1,
+    "penetration_pct_diag": 0.05,
+    "edge_strain_pct": 25.0,
+    "added_edge_strain_pct": 5.0,
+    "contact_height_pct_diag": 0.5,
+    "contact_seconds": 0.12,
+    "slip_pct_diag_per_second": 5.0,
+    "sole_spread_pct_diag": 1.0,
+    "stop_speed_pct_diag_per_second": 1.0,
+    "stop_seconds": 1.0,
+    "roundtrip_error_pct_diag": 0.01,
+    "acceleration_pct_diag_per_second2": 2000.0
+  },
+  "evidence": "cached mesh diagnostics, not new exports",
+  "cases": {
+    "jump": {
+      "status": "needs_review",
+      "paws": 4,
+      "failed_checks": [
+        "ground_penetration",
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "bone_29/edge_strain_pct",
+        "bone_29/added_edge_strain_pct",
+        "bone_29/contact_slip_pct_diag_per_second",
+        "bone_29/sole_spread_pct_diag",
+        "bone_34/edge_strain_pct",
+        "bone_34/added_edge_strain_pct",
+        "bone_34/contact_slip_pct_diag_per_second",
+        "bone_34/sole_spread_pct_diag",
+        "bone_19/edge_strain_pct",
+        "bone_19/added_edge_strain_pct",
+        "bone_19/contact_slip_pct_diag_per_second",
+        "bone_19/sole_spread_pct_diag",
+        "bone_23/edge_strain_pct",
+        "bone_23/added_edge_strain_pct",
+        "bone_23/contact_slip_pct_diag_per_second",
+        "bone_23/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.0850299605277192
+    },
+    "walk_stop": {
+      "status": "needs_review",
+      "paws": 4,
+      "failed_checks": [
+        "ground_penetration",
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "bone_29/edge_strain_pct",
+        "bone_29/added_edge_strain_pct",
+        "bone_29/contact_slip_pct_diag_per_second",
+        "bone_29/sole_spread_pct_diag",
+        "bone_34/edge_strain_pct",
+        "bone_34/added_edge_strain_pct",
+        "bone_34/contact_slip_pct_diag_per_second",
+        "bone_34/sole_spread_pct_diag",
+        "bone_19/edge_strain_pct",
+        "bone_19/added_edge_strain_pct",
+        "bone_19/contact_slip_pct_diag_per_second",
+        "bone_19/sole_spread_pct_diag",
+        "bone_23/edge_strain_pct",
+        "bone_23/added_edge_strain_pct",
+        "bone_23/contact_slip_pct_diag_per_second",
+        "bone_23/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.06379253760110078
+    },
+    "walk": {
+      "status": "needs_review",
+      "paws": 4,
+      "failed_checks": [
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "b_LeftFoot02_018/added_edge_strain_pct",
+        "b_RightFoot02_022/edge_strain_pct",
+        "b_RightFoot02_022/added_edge_strain_pct",
+        "b_LeftHand_011/edge_strain_pct",
+        "b_LeftHand_011/added_edge_strain_pct",
+        "b_LeftHand_011/contact_slip_pct_diag_per_second",
+        "b_LeftHand_011/sole_spread_pct_diag",
+        "b_RightHand_08/edge_strain_pct",
+        "b_RightHand_08/added_edge_strain_pct",
+        "b_RightHand_08/contact_slip_pct_diag_per_second",
+        "b_RightHand_08/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.02622878984364912
+    },
+    "run": {
+      "status": "needs_review",
+      "paws": 4,
+      "failed_checks": [
+        "ground_penetration",
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "b_LeftFoot02_018/edge_strain_pct",
+        "b_LeftFoot02_018/added_edge_strain_pct",
+        "b_RightFoot02_022/edge_strain_pct",
+        "b_LeftHand_011/edge_strain_pct",
+        "b_LeftHand_011/added_edge_strain_pct",
+        "b_LeftHand_011/contact_slip_pct_diag_per_second",
+        "b_LeftHand_011/sole_spread_pct_diag",
+        "b_RightHand_08/edge_strain_pct",
+        "b_RightHand_08/added_edge_strain_pct",
+        "b_RightHand_08/contact_slip_pct_diag_per_second",
+        "b_RightHand_08/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.1455273533150617
+    },
+    "biped": {
+      "status": "needs_review",
+      "paws": 2,
+      "failed_checks": [
+        "ground_penetration",
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "L_CalfTwist02/edge_strain_pct",
+        "L_CalfTwist02/added_edge_strain_pct",
+        "L_CalfTwist02/contact_slip_pct_diag_per_second",
+        "L_CalfTwist02/sole_spread_pct_diag",
+        "R_CalfTwist02/edge_strain_pct",
+        "R_CalfTwist02/added_edge_strain_pct",
+        "R_CalfTwist02/contact_slip_pct_diag_per_second",
+        "R_CalfTwist02/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.14909755528249635
+    },
+    "exact_walk": {
+      "status": "needs_review",
+      "paws": 4,
+      "failed_checks": [
+        "abrupt_acceleration_pct_diag_per_second2",
+        "playback",
+        "b_LeftFoot02_018/added_edge_strain_pct",
+        "b_LeftFoot02_018/contact_slip_pct_diag_per_second",
+        "b_LeftFoot02_018/sole_spread_pct_diag",
+        "b_RightFoot02_022/edge_strain_pct",
+        "b_RightFoot02_022/added_edge_strain_pct",
+        "b_RightFoot02_022/contact_slip_pct_diag_per_second",
+        "b_LeftHand_011/edge_strain_pct",
+        "b_LeftHand_011/added_edge_strain_pct",
+        "b_LeftHand_011/contact_slip_pct_diag_per_second",
+        "b_RightHand_08/edge_strain_pct",
+        "b_RightHand_08/added_edge_strain_pct",
+        "b_RightHand_08/contact_slip_pct_diag_per_second",
+        "b_RightHand_08/sole_spread_pct_diag"
+      ],
+      "floor_penetration_pct_diag": 0.0
+    }
+  },
+  "tests": {
+    "command": ".venv/bin/pytest -q",
+    "passed": 57
+  },
+  "export_checks": {
+    "original_jump": {
+      "status": "needs_review",
+      "report": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot/quality/report.json",
+      "artifacts": {
+        "glb": {
+          "sha256": "7975fceb5820b5a00efdc5c32b901f2d90ca99450ae8ba83400f4965070493f1",
+          "failed_checks": [
+            "ground_penetration",
+            "abrupt_acceleration_pct_diag_per_second2",
+            "playback",
+            "bone_29/edge_strain_pct",
+            "bone_29/added_edge_strain_pct",
+            "bone_29/contact_slip_pct_diag_per_second",
+            "bone_29/sole_spread_pct_diag",
+            "bone_34/edge_strain_pct",
+            "bone_34/added_edge_strain_pct",
+            "bone_34/contact_slip_pct_diag_per_second",
+            "bone_34/sole_spread_pct_diag",
+            "bone_19/edge_strain_pct",
+            "bone_19/added_edge_strain_pct",
+            "bone_19/contact_slip_pct_diag_per_second",
+            "bone_19/sole_spread_pct_diag",
+            "bone_23/edge_strain_pct",
+            "bone_23/added_edge_strain_pct",
+            "bone_23/contact_slip_pct_diag_per_second",
+            "bone_23/sole_spread_pct_diag"
+          ],
+          "roundtrip": {
+            "passed": true,
+            "peak": 0.00013183087867219,
+            "threshold": 0.01,
+            "worst_frame": 174,
+            "worst_seconds": 7.25,
+            "failed_frames": []
+          }
+        }
+      }
+    },
+    "guarded_jump": {
+      "status": "needs_review",
+      "report": "experiments/out/motion_quality_workflow/latest_jump_export/report.json",
+      "artifacts": {
+        "glb": {
+          "sha256": "06c00127b5ddda4f2d69620d37d30507d49cd47211cdf57248db7169a07135b5",
+          "failed_checks": [
+            "ground_penetration",
+            "abrupt_acceleration_pct_diag_per_second2",
+            "playback",
+            "bone_29/edge_strain_pct",
+            "bone_29/added_edge_strain_pct",
+            "bone_29/contact_slip_pct_diag_per_second",
+            "bone_29/sole_spread_pct_diag",
+            "bone_34/edge_strain_pct",
+            "bone_34/added_edge_strain_pct",
+            "bone_34/contact_slip_pct_diag_per_second",
+            "bone_34/sole_spread_pct_diag",
+            "bone_19/edge_strain_pct",
+            "bone_19/added_edge_strain_pct",
+            "bone_19/contact_slip_pct_diag_per_second",
+            "bone_19/sole_spread_pct_diag",
+            "bone_23/edge_strain_pct",
+            "bone_23/added_edge_strain_pct",
+            "bone_23/contact_slip_pct_diag_per_second",
+            "bone_23/sole_spread_pct_diag"
+          ],
+          "roundtrip": {
+            "passed": true,
+            "peak": 0.00010557279165368527,
+            "threshold": 0.01,
+            "worst_frame": 146,
+            "worst_seconds": 6.083333333333333,
+            "failed_frames": []
+          }
+        }
+      }
+    },
+    "skeletal_12fps": {
+      "status": "passed",
+      "report": "experiments/out/motion_quality_workflow/roundtrip_12fps/quality/report.json",
+      "artifacts": {
+        "glb": {
+          "sha256": "ea04c8f722205a406c728af9c3ad634fa567fe54157e4b25c76e96741cd01e48",
+          "failed_checks": [],
+          "roundtrip": {
+            "passed": true,
+            "peak": 2.3548511308035813e-05,
+            "threshold": 0.01,
+            "worst_frame": 0,
+            "worst_seconds": 0.0,
+            "failed_frames": []
+          },
+          "import_metadata": {
+            "ok": true,
+            "out": "experiments/out/motion_quality_workflow/roundtrip_12fps/quality/glb_reimport.npz",
+            "frames": 16,
+            "n_verts": 7753,
+            "n_faces": 7986,
+            "fps": 12.0,
+            "has_animation": true,
+            "key_frame_range": [
+              1.0,
+              16.0
+            ]
+          }
+        }
+      }
+    },
+    "vertex_cache_12fps": {
+      "status": "passed",
+      "report": "experiments/out/motion_quality_workflow/roundtrip_12fps/morph_quality/report.json",
+      "artifacts": {
+        "glb": {
+          "sha256": "d13f7d1bb8873e57cf04fd01100b766f8732435d959912cc09476c4b34f2f5c0",
+          "failed_checks": [],
+          "roundtrip": {
+            "passed": true,
+            "peak": 8.54014459150676e-09,
+            "threshold": 0.01,
+            "worst_frame": 2,
+            "worst_seconds": 0.16666666666666666,
+            "failed_frames": []
+          },
+          "import_metadata": {
+            "ok": true,
+            "out": "experiments/out/motion_quality_workflow/roundtrip_12fps/morph_quality/glb_reimport.npz",
+            "frames": 16,
+            "n_verts": 7753,
+            "n_faces": 7986,
+            "fps": 12.0,
+            "has_animation": true,
+            "key_frame_range": [
+              0.0,
+              17.0
+            ]
+          }
+        },
+        "abc": {
+          "sha256": "eaf10875caf55dca49099a6b3b56f5094e248ac50f04d26f859ae5dea6e6e93c",
+          "failed_checks": [],
+          "roundtrip": {
+            "passed": true,
+            "peak": 8.54014459150676e-09,
+            "threshold": 0.01,
+            "worst_frame": 2,
+            "worst_seconds": 0.16666666666666666,
+            "failed_frames": []
+          },
+          "import_metadata": {
+            "ok": true,
+            "out": "experiments/out/motion_quality_workflow/roundtrip_12fps/morph_quality/abc_reimport.npz",
+            "frames": 16,
+            "n_verts": 7753,
+            "n_faces": 7986,
+            "fps": 12.0,
+            "has_animation": true,
+            "key_frame_range": null
+          }
+        }
+      }
+    },
+    "loop_12fps": {
+      "status": "passed",
+      "report": "experiments/out/motion_quality_workflow/roundtrip_12fps/loop_quality/report.json",
+      "artifacts": {
+        "glb": {
+          "sha256": "b88434559ee73cf7dcbae52017a3651e323dc914f848662f784e8290bf9a6864",
+          "failed_checks": [],
+          "roundtrip": {
+            "passed": true,
+            "peak": 2.6597208488965407e-05,
+            "threshold": 0.01,
+            "worst_frame": 1,
+            "worst_seconds": 0.08333333333333333,
+            "failed_frames": []
+          },
+          "import_metadata": {
+            "ok": true,
+            "out": "experiments/out/motion_quality_workflow/roundtrip_12fps/loop_quality/glb_reimport.npz",
+            "frames": 17,
+            "n_verts": 7753,
+            "n_faces": 7986,
+            "fps": 12.0,
+            "has_animation": true,
+            "key_frame_range": [
+              0.0,
+              16.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

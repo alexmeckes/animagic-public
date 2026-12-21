@@ -1,0 +1,294 @@
+{
+  "outcome": "Partial motion quality; complete production pipeline and export. No motion-specific tuning.",
+  "protocol": {
+    "name": "Frozen hard-animation generalization test",
+    "created_unix": 1788987575.133255,
+    "git_commit": "d720fe0501bfd31a81dd75a79f8d883ec50d8fe7",
+    "character": "raccoon_fresh",
+    "concept": "The raccoon lowers into a clear crouch, then makes one short forward jump with all four paws visibly off the ground. It lands, absorbs the impact by bending its legs, takes two small recovery steps, and comes to a complete balanced stop on all four paws. The jump travels about one quarter of its body length. Keep the full body and all paws visible. No second jump. Finish the action by seven seconds and remain settled for the final second.",
+    "playback": "one-shot",
+    "view": "side_high",
+    "seed": 0,
+    "generation_attempt_policy": "One generated clip, no quality-based regeneration; cached operational resumes only.",
+    "settings": {
+      "runs_dir": "runs",
+      "blender_bin": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "ffmpeg_bin": "ffmpeg",
+      "ffprobe_bin": "ffprobe",
+      "backend": "runpod",
+      "video_provider": "omni",
+      "modal_app_name": "animagic",
+      "clip_seconds": 8,
+      "aspect": "16:9",
+      "start_mode": "first_frame",
+      "video_view": "auto",
+      "video_resolution": null,
+      "render_width": 1280,
+      "render_height": 720,
+      "motion_source": "track",
+      "track_max_points": 2500,
+      "track_max_width": 1280,
+      "track_reseed_rounds": 1,
+      "track_reseed_every": 24,
+      "track_reseed_max": 1500,
+      "ik_iters": 300,
+      "motion_prior": "none",
+      "prior_weight": 8.0,
+      "contact_weight": 0.0,
+      "cut_smooth_frames": 10,
+      "two_pass": true,
+      "hinge_weight": 2.0,
+      "pass2_weights": "global",
+      "pass2_reassign": false,
+      "locomotion_view": "side_high",
+      "seed_margin": 0.012,
+      "track_colour_filter": true,
+      "track_dedupe": true,
+      "cleanup": "lock",
+      "track_texture": true,
+      "track_crop": true,
+      "track_crop_margin": 0.15,
+      "reshoot": false,
+      "reshoot_angle": 45.0,
+      "reshoot_ramp_frames": 80,
+      "reshoot_side": "left",
+      "route_reproj_threshold": 0.02,
+      "recon_frames": 64,
+      "out_fps": 24,
+      "route_threshold": 0.03,
+      "fit_iters": 3,
+      "max_verts": 5000,
+      "preview": true,
+      "preview_size": 512,
+      "runpod_pod_name": "animagic-gpu",
+      "runpod_image": "runpod/pytorch:1.1.0-cu1281-torch280-ubuntu2404",
+      "runpod_gpu_types": "NVIDIA A100 80GB PCIe,NVIDIA A100-SXM4-80GB,NVIDIA H100 PCIe,NVIDIA H100 80GB HBM3",
+      "runpod_cloud": "SECURE",
+      "runpod_volume_gb": 100,
+      "runpod_container_disk_gb": 40,
+      "runpod_network_volume_id": null,
+      "runpod_agent_port": 8000,
+      "runpod_auto_start": false,
+      "runpod_auto_stop": false
+    },
+    "solver_defaults": {
+      "iters": "400",
+      "lr": "0.02",
+      "prior3d": "None",
+      "w_prior3d": "0.0",
+      "prior3d_depth_only": "True",
+      "contacts": "None",
+      "w_contact": "0.0",
+      "hinge_axes": "None",
+      "w_hinge": "0.0",
+      "silhouette": "None",
+      "w_sil": "0.0",
+      "sil_batch": "16",
+      "sil_sigma": "0.01",
+      "sil_mode": "both",
+      "anchors": "None",
+      "w_anchor": "0.0",
+      "init": "None",
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "huber_px": "4.0",
+      "w_smooth": "2.0",
+      "w_prior": "0.02",
+      "w_root": "0.5",
+      "vis_min": "0.5",
+      "w_twist": "1.0",
+      "w_floor": "50.0",
+      "w_depth": "5.0",
+      "smooth_order": "2",
+      "vis_floor": "0.3",
+      "w_cam_smooth": "50.0",
+      "cam_free": "('yaw', 'k', 'dist')",
+      "cam_drift": "False",
+      "log": "None"
+    },
+    "rig_sha256": "f6b42ec9e2ea18c5ca8c2752160090f83ba01da2ff4ab5313dad632dad05cb1b",
+    "rig_data_sha256": "b873afaa42002255005c4765483df48218bb17a6fff0e04fc24f498874b51cda",
+    "full_prompt": "The character is exactly the one shown in the first frame: same design, colors and proportions. The raccoon lowers into a clear crouch, then makes one short forward jump with all four paws visibly off the ground. It lands, absorbs the impact by bending its legs, takes two small recovery steps, and comes to a complete balanced stop on all four paws. The jump travels about one quarter of its body length. Keep the full body and all paws visible. No second jump. Finish the action by seven seconds and remain settled for the final second. Locked-off static camera on a tripod: no camera movement, no pan, no zoom, no cuts, one continuous shot. The character stays fully inside the frame and centered, with clear margin around the whole body, seen from a slightly elevated side view. Plain uniform light gray studio background, soft even lighting, no props, no other characters, no text or captions. The motion begins immediately and stays within the frame. Perform the action once with a clear beginning and ending. Finish the action fully, decelerate naturally to a stable resting pose, and hold that settled pose for the final second. Do not restart the action or cut off while still moving.",
+    "review_criteria": [
+      "source video completes crouch / airborne jump / landing / two recovery steps / settled ending",
+      "reconstruction preserves event order and airborne body lift",
+      "all four limbs plausible from source, opposite, and front cameras",
+      "landing has weight absorption without severe leg/body collapse",
+      "no invented repeated step or loop at ending",
+      "export preserves the rig and animation at actual key times"
+    ],
+    "ground_truth": "No 3D ground truth for this generated action; visual and internal checks only.",
+    "optional_experiments": "SV4D, perfect tracks, periodic fitting, mirrored-leg completion, and penalty ablations are not used."
+  },
+  "production_source_hashes_unchanged": true,
+  "summary": {
+    "character": "raccoon_fresh",
+    "concept": "The raccoon lowers into a clear crouch, then makes one short forward jump with all four paws visibly off the ground. It lands, absorbs the impact by bending its legs, takes two small recovery steps, and comes to a complete balanced stop on all four paws. The jump travels about one quarter of its body length. Keep the full body and all paws visible. No second jump. Finish the action by seven seconds and remain settled for the final second.",
+    "slug": "the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot",
+    "dir": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot",
+    "motion": "track",
+    "view": "side_high",
+    "mode": "skeletal",
+    "playback": {
+      "requested": "one-shot",
+      "validated": false
+    },
+    "route": {
+      "mean": 0.005865643763780169,
+      "p95": null,
+      "max": null,
+      "threshold": 0.02,
+      "method": "reprojection",
+      "fk_error_mean": null,
+      "reproj_px_median": 1.8856140169602167
+    },
+    "frames": 192,
+    "fps": 24.0,
+    "clips": 1,
+    "export": {
+      "glb": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot/export/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot_skeletal.glb",
+      "bvh": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot/export/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot.bvh",
+      "preview": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot/export/preview.mp4",
+      "source_video": "runs/raccoon-fresh/concepts/the-raccoon-lowers-into-a-clear-crouch-then-make--side_high--tex--one-shot/video/clip_00.mp4"
+    }
+  },
+  "timing": {
+    "seconds": 557.6578538329923
+  },
+  "checks": {
+    "frames": 192,
+    "fps": 24.0,
+    "vertices": 7753,
+    "triangles": 7986,
+    "bones": 36,
+    "materials": 1,
+    "animations": 1,
+    "max_position_difference": 1.797057848307304e-06,
+    "max_position_difference_pct_diag": 0.00013183087867219,
+    "first_key_seconds": 0.041666666666666664,
+    "last_key_seconds": 8,
+    "settled_end": {
+      "passed": false,
+      "hold_seconds": 1.0,
+      "peak_vertex_speed_pct_diag_per_second": 23.278844636493254,
+      "threshold_pct_diag_per_second": 1.0
+    },
+    "stages": {
+      "video": {
+        "seconds": 37.4,
+        "status": "done"
+      },
+      "track": {
+        "seconds": 203.7,
+        "status": "done"
+      },
+      "reshoot": {
+        "seconds": 0.0,
+        "status": "done"
+      },
+      "ik": {
+        "seconds": 261.0,
+        "status": "done"
+      },
+      "skeletal": {
+        "seconds": 26.6,
+        "status": "done"
+      },
+      "route": {
+        "seconds": 0.0,
+        "status": "done"
+      },
+      "export": {
+        "seconds": 0.0,
+        "status": "done"
+      }
+    },
+    "routing": {
+      "mean": 0.005865643763780169,
+      "p95": null,
+      "max": null,
+      "threshold": 0.02,
+      "method": "reprojection",
+      "fk_error_mean": null,
+      "reproj_px_median": 1.8856140169602167
+    },
+    "cleanup": {
+      "feet": 9,
+      "mode": "lock",
+      "stance_fraction": 0.39872685185185186,
+      "belt_speed_diag_per_s": 0.11896175973279174,
+      "travel_diag": 0.8737814499357762,
+      "slide_before_pct_diag_per_frame": 0.3617013151404496,
+      "slide_after_root_motion": 0.13982712985467688,
+      "slide_after_lock": 0.026071593061794317,
+      "lock_reproj_px_median": 1.7905421247011664,
+      "anchored_segments": 28
+    },
+    "ground_truth": false
+  },
+  "motion_checks": {
+    "diag": 1.363153953020292,
+    "floor_z": 0.0002974786330014467,
+    "all_paws_clearance_threshold_pct_diag": 2.5,
+    "inferred_airborne_intervals": [
+      {
+        "start_seconds": 1.875,
+        "end_seconds": 2.25,
+        "frames": 9
+      }
+    ],
+    "interpretation": "Geometry relative to the original rest floor; not video-derived ground truth or proof of contact accuracy.",
+    "settled_end": {
+      "passed": false,
+      "hold_seconds": 1.0,
+      "peak_vertex_speed_pct_diag_per_second": 23.27929277226802,
+      "threshold_pct_diag_per_second": 1.0
+    },
+    "feet": {
+      "hind_positive_x": {
+        "vertices": 378,
+        "min_clearance_pct_diag": -3.594301223754883,
+        "max_minimum_clearance_pct_diag": 3.5621469020843506,
+        "final_second_centroid_speed_mean_pct_diag_per_second": 4.688296318054199
+      },
+      "hind_negative_x": {
+        "vertices": 343,
+        "min_clearance_pct_diag": -3.552294969558716,
+        "max_minimum_clearance_pct_diag": 3.335616111755371,
+        "final_second_centroid_speed_mean_pct_diag_per_second": 4.873819351196289
+      },
+      "front_positive_x": {
+        "vertices": 268,
+        "min_clearance_pct_diag": -2.5945725440979004,
+        "max_minimum_clearance_pct_diag": 14.934086799621582,
+        "final_second_centroid_speed_mean_pct_diag_per_second": 4.808902263641357
+      },
+      "front_negative_x": {
+        "vertices": 298,
+        "min_clearance_pct_diag": -3.921757221221924,
+        "max_minimum_clearance_pct_diag": 10.909954071044922,
+        "final_second_centroid_speed_mean_pct_diag_per_second": 5.033535003662109
+      }
+    },
+    "root_speed_mean_final_second_pct_diag_per_second": 4.98411060880777,
+    "root_relative_settled_end": {
+      "passed": false,
+      "hold_seconds": 1.0,
+      "peak_vertex_speed_pct_diag_per_second": 23.01854356496595,
+      "threshold_pct_diag_per_second": 1.0
+    }
+  },
+  "pod_final_status": {
+    "status": "EXITED"
+  },
+  "review": {
+    "method": "Sampled source, opposite, front key poses and temporal source contact sheets; numerical full-frame export checks.",
+    "crouch_jump_landing_recognizable": true,
+    "gross_whole_body_collapse_in_sampled_views": false,
+    "exact_recovery_step_count_verified": false,
+    "physical_contact_accuracy_verified": false,
+    "clearance_against_rest_floor_pass": false,
+    "settled_end_pass": false
+  },
+  "comparison_video": "experiments/out/hard_jump/review/comparison.mp4"
+}

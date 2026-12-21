@@ -1,0 +1,17 @@
+"""Measure contact and repeated-loop behavior on actual Godot imported skin."""
+from pathlib import Path
+import sys,os,json,numpy as np
+from scipy.spatial import cKDTree
+R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R))
+from animagic.rig import load_rig
+P=Path(os.environ.get('ANIMAGIC_SPIDER_CASE',str(R/'experiments/out/spider_walk_v2/game-walk')));r=load_rig(P/'skintokens/calibrated/reimported-rig.npz');m=json.loads((P/'godot_check/vertices.bin.json').read_text());v=np.fromfile(P/'godot_check/vertices.bin',np.float32).reshape(m['frames'],m['vertices'],3);rest=np.fromfile(P/'godot_check/vertices.bin.rest.bin',np.float32).reshape(-1,3);targets=np.load(P/'contact-targets.npz');_,source_index=cKDTree(r.verts_world).query(rest);_,engine_index=cKDTree(rest).query(r.verts_world[targets['sole_indices'].ravel()]);sole=engine_index.reshape(8,3);duration=float(targets['duration']);speed=float(targets['speed']);fps=m['fps'];steps=len(v)-1;times=np.arange(steps*3+1)/fps;repeated=v[np.arange(len(times))%steps];patch=repeated[:,sole];foot=patch.mean(2);world=foot.copy();world[:,:,1]-=speed*times[:,None];phase=(times[:,None]/duration-targets['stance_start'][None])%1;stance=phase<float(targets['duty']);both=stance[:-1]&stance[1:];velocity=np.linalg.norm(np.diff(world,axis=0),axis=-1)*fps;slip=velocity[both];span=np.ptp(r.verts_world,axis=0).max();stance_errors=[]
+for leg in range(8):
+ starts=np.flatnonzero(stance[:,leg]&~np.r_[False,stance[:-1,leg]])
+ for start in starts:
+  stop=start+1
+  while stop<len(times) and stance[stop,leg]:stop+=1
+  stance_errors.append(float(np.linalg.norm(world[start:stop,leg]-world[start,leg],axis=-1).max()))
+seam=float(np.linalg.norm(v[0]-v[-1],axis=-1).max());left=(v[-1]-v[-2])*fps;right=(v[1]-v[0])*fps;dv=np.linalg.norm(right-left,axis=-1);ref=targets['reference_vertices'];refpatch=ref[:,targets['sole_indices']].mean(2);nativephase=targets['phase'][:-1];st=targets['stance'];w=refpatch.copy();w[:,:,1]-=speed*np.arange(len(w))[:,None]/30;oldslip=np.linalg.norm(np.diff(w,axis=0)*30,axis=-1)[st[:-1]&st[1:]]
+report=dict(engine=m['engine'],duration=duration,samples=len(v),sample_fps=fps,repeated_cycles=3,matched_speed=speed,span=span,stance_slip_p95=float(np.quantile(slip,.95)),stance_slip_max=float(slip.max()),stance_foot_displacement_max=float(max(stance_errors)),stance_surface_height_max=float(abs(patch[:,:,:,2][stance]).max()),minimum_surface_height=float(repeated[:,:,2].min()),loop_position_seam_max=seam,loop_velocity_seam_p95=float(np.quantile(dv,.95)),loop_velocity_seam_max=float(dv.max()),source_cycle_stance_slip_p95=float(np.quantile(oldslip,.95)),support_count_min=int(stance.sum(1).min()),method='Actual imported Godot skin samples, repeated three times with matched world translation; authored support intervals, not source contact labels.',limits=['Single stylized spider case.','Contact metrics refer to selected actual sole triangles and authored floor.','Whole-surface floor minimum is separately reported.'])
+report['gates']=dict(contact=report['stance_slip_p95']<.035 and report['stance_surface_height_max']<.015 and report['stance_foot_displacement_max']<.01,floor=report['minimum_surface_height']>-.008,loop=seam<1e-5 and report['loop_velocity_seam_max']<.1,support=report['support_count_min']>=3)
+(P/'delivery/contact-loop-engine.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

@@ -1,0 +1,365 @@
+{
+  "experiment": "SV4D 2.0 fox Walk controlled reconstruction",
+  "protocol": {
+    "source_frames_zero_based": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40
+    ],
+    "fps": 12,
+    "vertex_correspondence": {
+      "method": "identity",
+      "source_vertices": 1728,
+      "prepared_vertices": 1728
+    },
+    "initialization": "Known native pose at frame zero only, for all query seeding and generated-view camera calibration.",
+    "scoring": "Frames 1 through 20 only; no later GT pose enters calibration or solver.",
+    "variants": {
+      "single": {},
+      "true180": {
+        "v180_weight": 0.5
+      },
+      "generated180": {
+        "v180_weight": 0.5
+      },
+      "generated4": {
+        "each_generated_weight": 0.25
+      },
+      "generated4_reversed": {
+        "each_generated_weight": 0.25
+      },
+      "true180_matched": {
+        "v180_weight": 0.5,
+        "queries": "Same vertex identities accepted in generated180; true rendered motion and camera."
+      }
+    },
+    "cameras": "Generated views: first-frame silhouette scale/translation followed by robust PnP; then frozen.",
+    "correspondence": "First-frame DIS flow, forward/backward <2px, hue <11/180, <=32px transfer, 2px deduplication; robust PnP 4px threshold, final residual <6px. At least 12 candidate matches and 10 PnP inliers.",
+    "solver": "300 iterations, shared two-pass refinement and lock cleanup; identical policy across variants.",
+    "production_default_changed": false,
+    "calibration_adaptation": "Initial 12px transfer and 30-match requirement rejected views. Expanded to 32px with 12/10 minimums based only on first-frame alignment, before any generated-view reconstruction scoring. Low-poly mesh has many coincident seam vertices."
+  },
+  "generation": {
+    "upstream_commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+    "checkpoint": "stabilityai/sv4d2.0",
+    "seed": 23,
+    "steps": 50,
+    "frames": 21,
+    "size": 576,
+    "relative_azimuths": [
+      60,
+      120,
+      180,
+      240
+    ],
+    "inference_seconds": 381.8659794330597,
+    "pod_final_status": {
+      "status": "EXITED"
+    }
+  },
+  "cases": {
+    "single": {
+      "vertex_error_pct_diag": 2.3379985271208223,
+      "far_limb_error_pct_diag": 2.724938657844248,
+      "near_limb_error_pct_diag": 2.296573175647704,
+      "rotation_error_deg": 12.53669899136368,
+      "source_visible_median_px": 1.5948002397074557,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8623118628317554,
+        "b_LeftHand_011|b_RightHand_08": -0.9081821405091942
+      },
+      "far_hind_error_pct_diag": 2.132930997748427,
+      "far_front_error_pct_diag": 3.16008958748733
+    },
+    "true180": {
+      "vertex_error_pct_diag": 1.4168643956724523,
+      "far_limb_error_pct_diag": 1.9546174324843755,
+      "near_limb_error_pct_diag": 1.6686865765256342,
+      "rotation_error_deg": 10.867352433523955,
+      "source_visible_median_px": 1.814659985486726,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8733370120452325,
+        "b_LeftHand_011|b_RightHand_08": -0.9150012762535205
+      },
+      "far_hind_error_pct_diag": 1.6954560449384137,
+      "far_front_error_pct_diag": 2.14511212760363
+    },
+    "true180_matched": {
+      "vertex_error_pct_diag": 1.5643460304633348,
+      "far_limb_error_pct_diag": 2.6135902448678276,
+      "near_limb_error_pct_diag": 1.3701188365105663,
+      "rotation_error_deg": 11.045577214953067,
+      "source_visible_median_px": 1.9707760969956616,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8614922998970415,
+        "b_LeftHand_011|b_RightHand_08": -0.8907298235948906
+      },
+      "far_hind_error_pct_diag": 2.0926839645744026,
+      "far_front_error_pct_diag": 2.996478621835645
+    },
+    "generated180": {
+      "vertex_error_pct_diag": 1.7412928474979015,
+      "far_limb_error_pct_diag": 2.6356616175565426,
+      "near_limb_error_pct_diag": 1.7844231405449245,
+      "rotation_error_deg": 12.411494788935913,
+      "source_visible_median_px": 2.0855656015356066,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8729212664881559,
+        "b_LeftHand_011|b_RightHand_08": -0.8947746185052232
+      },
+      "far_hind_error_pct_diag": 2.1704296156958054,
+      "far_front_error_pct_diag": 2.9776270206336655
+    },
+    "generated4": {
+      "vertex_error_pct_diag": 1.6148645553017458,
+      "far_limb_error_pct_diag": 2.677259161653564,
+      "near_limb_error_pct_diag": 1.744186964525827,
+      "rotation_error_deg": 11.486644581142286,
+      "source_visible_median_px": 2.0819200225361305,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8692236578476685,
+        "b_LeftHand_011|b_RightHand_08": -0.8995289916547787
+      },
+      "far_hind_error_pct_diag": 2.2463749981126457,
+      "far_front_error_pct_diag": 2.9939774357092817
+    },
+    "generated4_reversed": {
+      "vertex_error_pct_diag": 2.3430912574540557,
+      "far_limb_error_pct_diag": 2.762159821901729,
+      "near_limb_error_pct_diag": 4.387763843797207,
+      "rotation_error_deg": 14.436368241049534,
+      "source_visible_median_px": 2.6703378173356787,
+      "gait_phase": {
+        "b_LeftFoot02_018|b_RightFoot02_022": -0.8111632642771833,
+        "b_LeftHand_011|b_RightHand_08": -0.09837569539146651
+      },
+      "far_hind_error_pct_diag": 2.0651291134647765,
+      "far_front_error_pct_diag": 3.2745071802400028
+    }
+  },
+  "tracking": {
+    "source": {
+      "first_frame_pose_only": true,
+      "points": 881,
+      "visible_fraction": 0.6000756715853197,
+      "left_limb_visibility": 0.5656448814343551,
+      "right_limb_visibility": 0.2920087575259989,
+      "bone_query_counts": {
+        "b_Hip_01": 79,
+        "b_LeftLeg01_015": 6,
+        "b_LeftLeg02_016": 64,
+        "b_LeftFoot01_017": 19,
+        "b_LeftFoot02_018": 27,
+        "b_RightLeg02_020": 47,
+        "b_RightFoot01_021": 16,
+        "b_RightFoot02_022": 28,
+        "b_Spine01_02": 46,
+        "b_Spine02_03": 56,
+        "b_LeftUpperArm_09": 61,
+        "b_LeftForeArm_010": 30,
+        "b_LeftHand_011": 40,
+        "b_Neck_04": 34,
+        "b_Head_05": 136,
+        "b_RightForeArm_07": 32,
+        "b_RightHand_08": 51,
+        "b_Tail01_012": 26,
+        "b_Tail02_013": 35,
+        "b_Tail03_014": 48
+      }
+    },
+    "true180": {
+      "first_frame_pose_only": true,
+      "points": 911,
+      "visible_fraction": 0.5769693168156396,
+      "left_limb_visibility": 0.36916786916786914,
+      "right_limb_visibility": 0.46776556776556777,
+      "bone_query_counts": {
+        "b_Hip_01": 78,
+        "b_LeftLeg02_016": 60,
+        "b_LeftFoot01_017": 16,
+        "b_LeftFoot02_018": 28,
+        "b_RightLeg01_019": 6,
+        "b_RightLeg02_020": 53,
+        "b_RightFoot01_021": 19,
+        "b_RightFoot02_022": 27,
+        "b_Spine01_02": 39,
+        "b_Spine02_03": 57,
+        "b_LeftUpperArm_09": 14,
+        "b_LeftForeArm_010": 39,
+        "b_LeftHand_011": 41,
+        "b_Neck_04": 34,
+        "b_Head_05": 136,
+        "b_RightUpperArm_06": 67,
+        "b_RightForeArm_07": 37,
+        "b_RightHand_08": 51,
+        "b_Tail01_012": 26,
+        "b_Tail02_013": 35,
+        "b_Tail03_014": 48
+      }
+    },
+    "generated60": {
+      "first_frame_pose_only": true,
+      "initial_visible_queries": 733,
+      "accepted_queries": 43,
+      "max_transfer_px": 32,
+      "bbox_scale": 0.9125920814246908,
+      "bbox_shift": [
+        25.552750799058174,
+        33.78014491610014
+      ],
+      "camera_rotation_change_deg": 7.48022278883845,
+      "seed_median_reprojection_px": 2.646317476767718,
+      "seed_median_transfer_px": 6.424671649932861,
+      "points": 43,
+      "visible_fraction": 0.9091915836101883,
+      "left_limb_visibility": 0.7619047619047619,
+      "right_limb_visibility": null,
+      "bone_query_counts": {
+        "b_Hip_01": 9,
+        "b_LeftLeg02_016": 2,
+        "b_LeftFoot02_018": 2,
+        "b_Spine01_02": 3,
+        "b_Spine02_03": 6,
+        "b_LeftUpperArm_09": 5,
+        "b_LeftForeArm_010": 4,
+        "b_LeftHand_011": 3,
+        "b_Neck_04": 2,
+        "b_Head_05": 7
+      }
+    },
+    "generated120": {
+      "first_frame_pose_only": true,
+      "initial_visible_queries": 757,
+      "accepted_queries": 15,
+      "max_transfer_px": 32,
+      "bbox_scale": 0.993092491837396,
+      "bbox_shift": [
+        2.889203482472169,
+        10.916833515122619
+      ],
+      "camera_rotation_change_deg": 11.031021384664779,
+      "seed_median_reprojection_px": 3.452719908166377,
+      "seed_median_transfer_px": 15.102692604064941,
+      "points": 15,
+      "visible_fraction": 0.7587301587301587,
+      "left_limb_visibility": 0.23809523809523808,
+      "right_limb_visibility": 0.7142857142857143,
+      "bone_query_counts": {
+        "b_LeftLeg02_016": 1,
+        "b_LeftFoot02_018": 3,
+        "b_Spine01_02": 2,
+        "b_Spine02_03": 2,
+        "b_Neck_04": 1,
+        "b_Head_05": 4,
+        "b_RightHand_08": 2
+      }
+    },
+    "generated180": {
+      "first_frame_pose_only": true,
+      "initial_visible_queries": 911,
+      "accepted_queries": 21,
+      "max_transfer_px": 32,
+      "bbox_scale": 0.9733585540477505,
+      "bbox_shift": [
+        3.1061328193672466,
+        6.2393400491284865
+      ],
+      "camera_rotation_change_deg": 3.6835881623631126,
+      "seed_median_reprojection_px": 1.5619724297131108,
+      "seed_median_transfer_px": 8.008526802062988,
+      "points": 21,
+      "visible_fraction": 0.7845804988662132,
+      "left_limb_visibility": 0.5476190476190477,
+      "right_limb_visibility": null,
+      "bone_query_counts": {
+        "b_LeftLeg02_016": 5,
+        "b_LeftFoot02_018": 1,
+        "b_Spine01_02": 4,
+        "b_Spine02_03": 1,
+        "b_LeftHand_011": 4,
+        "b_Head_05": 6
+      }
+    },
+    "generated240": {
+      "first_frame_pose_only": true,
+      "initial_visible_queries": 826,
+      "accepted_queries": 18,
+      "max_transfer_px": 32,
+      "bbox_scale": 0.8980101256291771,
+      "bbox_shift": [
+        29.453926871544752,
+        38.66785599214052
+      ],
+      "camera_rotation_change_deg": 4.167552642969966,
+      "seed_median_reprojection_px": 3.134029483474756,
+      "seed_median_transfer_px": 16.01747703552246,
+      "points": 18,
+      "visible_fraction": 0.701058201058201,
+      "left_limb_visibility": 0.31746031746031744,
+      "right_limb_visibility": 1.0,
+      "bone_query_counts": {
+        "b_Hip_01": 1,
+        "b_Spine02_03": 1,
+        "b_LeftUpperArm_09": 4,
+        "b_LeftForeArm_010": 1,
+        "b_LeftHand_011": 1,
+        "b_Head_05": 9,
+        "b_RightForeArm_07": 1
+      }
+    }
+  },
+  "checks": {
+    "input": {
+      "source_first_frame_silhouette_iou": 0.9805963391759912,
+      "truth_rerender_max_vertex_difference": 0.0
+    },
+    "calibration_identity": {
+      "initial_visible_queries": 911,
+      "accepted_queries": 115,
+      "bbox_scale": 1.0,
+      "bbox_shift": [
+        0.0,
+        0.0
+      ],
+      "camera_rotation_change_deg": 8.303608614797414e-06,
+      "seed_median_reprojection_px": 1.5610600150708485e-05,
+      "seed_median_transfer_px": 0.0
+    },
+    "export_reimport": {
+      "correspondence": {
+        "method": "identity",
+        "source_vertices": 1728,
+        "prepared_vertices": 1728
+      },
+      "frames": 21,
+      "bones": 24,
+      "vertices": 1728,
+      "triangles": 576,
+      "materials": 1,
+      "animations": 1,
+      "max_position_error": 8.050384349189699e-05,
+      "finite": true,
+      "time_mapping": "GLB keys are at 1/12 through 21/12 seconds. Blender imports at 24fps: frames 2,4,...42 match the 21 exported poses."
+    }
+  },
+  "finding": "Overall reconstruction improves on one short clip; hidden hind-leg correspondences are absent and hidden hind-leg error increases. No production default changes.",
+  "comparison_video": "experiments/out/sv4d_fox/review/comparison.mp4"
+}

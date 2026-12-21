@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "humanoid-independent-probes",
+  "chains": [
+    {
+      "name": "L_leg",
+      "bones": [
+        "L_Thigh",
+        "L_Calf",
+        "L_Foot"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "R_leg",
+      "bones": [
+        "R_Thigh",
+        "R_Calf",
+        "R_Foot"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "required_regions": [
+    "L_Thigh",
+    "L_Calf",
+    "L_Foot",
+    "L_Upperarm",
+    "L_Forearm",
+    "L_Hand",
+    "R_Thigh",
+    "R_Calf",
+    "R_Foot",
+    "R_Upperarm",
+    "R_Forearm",
+    "R_Hand"
+  ],
+  "provenance": "Independent anatomical probes declared before retargeting; knee 90 degrees plus lift, landing, push and twist. No motion fitting."
+}

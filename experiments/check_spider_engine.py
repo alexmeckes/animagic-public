@@ -1,0 +1,5 @@
+"""Compare real imported engine skin samples against Blender's native/subframe reference."""
+from pathlib import Path
+import os,json,numpy as np
+from scipy.spatial import cKDTree
+P=Path(os.environ.get('ANIMAGIC_SPIDER_CASE',str(Path(__file__).resolve().parents[1]/'experiments/out/spider_walk')));Q=P/'godot_check';m=json.loads((Q/'vertices.bin.json').read_text());a=np.fromfile(Q/'vertices.bin',np.float32).reshape(m['frames'],m['vertices'],3);rest=np.fromfile(Q/'vertices.bin.rest.bin',np.float32).reshape(-1,3);ref=np.load(P/f"fit/reference{m['fps']}.npy");bind=np.load(P/'skintokens/calibrated/reimported-rig.npz')['verts_world'];d,ix=cKDTree(bind).query(rest);e=np.linalg.norm(a-ref[:,ix],axis=-1);result=dict(engine=m['engine'],method=m['method'],samples=len(a),fps=m['fps'],rest_mapping_max=float(d.max()),max_vertex_error=float(e.max()),p99_vertex_error=float(np.quantile(e,.99)),passed=bool(e.max()<1e-4),rendered=False,limits='Numerical imported-transform skin evaluation. Rendered playback and contact acceptance are separate.');(Q/'parity.json').write_text(json.dumps(result,indent=2)+'\n');print(result);assert result['passed']

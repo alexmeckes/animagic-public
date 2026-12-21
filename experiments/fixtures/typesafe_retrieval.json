@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "design": "frozen retrospective semantic retrieval, no tuning split",
+  "cards": [
+    {
+      "id": "r01",
+      "source": "docs/reviews/dog-skintokens-paw-binding.md",
+      "source_sha256": "2e4a08cff2195092fefda725a1d0ff4f47c50ee1b3700968eb65232463a7689d",
+      "excerpts": [
+        "Diagnosis found an anatomically unrelated influence in the exported binding:\nright-front paw vertices averaged 5.47% weight on the right hind-toe branch,\nwith up to 33.36% on individual vertices and 12 vertices dominated by that bone.\nLocal fitted paw rotations were moderate rather than extreme. Isolating a hind\nleg rotation moved the front paw by up to 0.07868 normalized model units. This\nestablishes a binding defect in the saved SkinTokens transfer output; it does not\nby itself identify whether inference or the upstream surface-transfer stage\nintroduced the assignments.",
+        "The weight-only test infers four distal limb branches from the generated skeleton\nusing the known dog axes and four low endpoints. Distal vertices keep only their\nown branch and trunk ancestors. Remaining existing weights are renormalized,\nwith full correction below Z=.08 and a smooth taper to zero at Z=.15. No new\ninfluences, geometry changes or replacement bones are introduced. This rule is\nspecific to the reviewed quadruped anatomy, not an arbitrary-animal default."
+      ],
+      "text": "Diagnosis found an anatomically unrelated influence in the exported binding:\nright-front paw vertices averaged 5.47% weight on the right hind-toe branch,\nwith up to 33.36% on individual vertices and 12 vertices dominated by that bone.\nLocal fitted paw rotations were moderate rather than extreme. Isolating a hind\nleg rotation moved the front paw by up to 0.07868 normalized model units. This\nestablishes a binding defect in the saved SkinTokens transfer output; it does not\nby itself identify whether inference or the upstream surface-transfer stage\nintroduced the assignments.\n\nThe weight-only test infers four distal limb branches from the generated skeleton\nusing the known dog axes and four low endpoints. Distal vertices keep only their\nown branch and trunk ancestors. Remaining existing weights are renormalized,\nwith full correction below Z=.08 and a smooth taper to zero at Z=.15. No new\ninfluences, geometry changes or replacement bones are introduced. This rule is\nspecific to the reviewed quadruped anatomy, not an arbitrary-animal default."
+    },
+    {
+      "id": "r02",
+      "source": "docs/reviews/dog-bounded-paw-repair.md",
+      "source_sha256": "6e49f45ca6c780cbd91fd5a875c6b1dfbdfacd4f4ae2a2272e3cfdfcbe09ada5",
+      "excerpts": [
+        "The distal core belowZ.035 is rigid by construction and evaluated accordingly.\nHowever, the wrist transition Z.035\u2013.10 worsens: left p95 strain .180 to .432,\nright .155 to .408. Do not use the rigid-core result to hide that displacement\nof deformation. The right full-paw strain also exceeds its comparison gate.\nCenter/range/opening gates pass, but global surface and deformation gates fail.",
+        "The first new skin assigned the distal front paw to its existing wrist bone below\nZ.06, blending back to the original skin byZ.10. This made paw blocks rigid but\nworsened independent collar strain: left .118 to .293, right .113 to .261. The\nrigid boundary extended above the wrist pivots at approximatelyZ.039. That trial\nis preserved in `firm_paws/` and was not fitted or promoted."
+      ],
+      "text": "The distal core belowZ.035 is rigid by construction and evaluated accordingly.\nHowever, the wrist transition Z.035\u2013.10 worsens: left p95 strain .180 to .432,\nright .155 to .408. Do not use the rigid-core result to hide that displacement\nof deformation. The right full-paw strain also exceeds its comparison gate.\nCenter/range/opening gates pass, but global surface and deformation gates fail.\n\nThe first new skin assigned the distal front paw to its existing wrist bone below\nZ.06, blending back to the original skin byZ.10. This made paw blocks rigid but\nworsened independent collar strain: left .118 to .293, right .113 to .261. The\nrigid boundary extended above the wrist pivots at approximatelyZ.039. That trial\nis preserved in `firm_paws/` and was not fitted or promoted."
+    },
+    {
+      "id": "r03",
+      "source": "docs/reviews/dog-jump-front-paw-diagnosis.md",
+      "source_sha256": "59c86e7e9384200b6d3080c015121e5726694902603e5875ea6b997d63e76d1f",
+      "excerpts": [
+        "The crouch at source frame8 (1.333s) shows flat front paws. The dense original-mesh\ntransfer already tilts its paws upward, and the skeletal fit amplifies that curl.\nBest rigid orientations of fixed distal surface patches give approximately\n35.4/30.8 degrees upward on the dense left/right paws versus 74.7/82.0 degrees on\nthe rig. These are rest-relative YZ-plane descriptors, not calibrated video joint\nangles. The camera views differ; the source flat-foot observation is visual.",
+        "This fixes much of the fitting-induced orientation error but makes local paw\nshape worse. Joint excursions increase as the unconstrained solver compensates\nfor mixed forearm/wrist/toe skin influences. The motion-only candidate is\n**rejected as a repair**, despite passing the old paw-center/range gates. Global\nsurface fidelity still fails. Comparative orientation/shape checks are diagnostic\npost-fit checks, not a preregistered benchmark or acceptance waiver."
+      ],
+      "text": "The crouch at source frame8 (1.333s) shows flat front paws. The dense original-mesh\ntransfer already tilts its paws upward, and the skeletal fit amplifies that curl.\nBest rigid orientations of fixed distal surface patches give approximately\n35.4/30.8 degrees upward on the dense left/right paws versus 74.7/82.0 degrees on\nthe rig. These are rest-relative YZ-plane descriptors, not calibrated video joint\nangles. The camera views differ; the source flat-foot observation is visual.\n\nThis fixes much of the fitting-induced orientation error but makes local paw\nshape worse. Joint excursions increase as the unconstrained solver compensates\nfor mixed forearm/wrist/toe skin influences. The motion-only candidate is\n**rejected as a repair**, despite passing the old paw-center/range gates. Global\nsurface fidelity still fails. Comparative orientation/shape checks are diagnostic\npost-fit checks, not a preregistered benchmark or acceptance waiver."
+    },
+    {
+      "id": "r04",
+      "source": "docs/reviews/human-fall-camera.md",
+      "source_sha256": "731de9a2ebd877713fc43a81ed9eebb2759d1bbcc59f5f47b2c360bed093d16d",
+      "excerpts": [
+        "The only inference intervention is to estimate camera intrinsics from the first\nframe once and pass that matrix through every body batch. The camera estimate\nand the frames receiving it are recorded. This implements the clip-wide camera\nhandling used by upstream's interactive entry point in our offline adapter.\nIt supplies an estimate, not exact camera calibration or measured gravity.\nSAM3 and enabled Diffusion-VAS still run; actual completion calls are counted.\nThere is no target pose, root correction, smoothing, contact fitting or skin edit.",
+        "The targeted landing jump decreases 93.8%; the worst jump across the sequence\ndecreases 86.9%. The declared camera diagnostic target passes. Smaller later\ntransitions regress, particularly frame 96, which is now the worst. Constant\nintrinsics do not eliminate temporal body/root estimation errors."
+      ],
+      "text": "The only inference intervention is to estimate camera intrinsics from the first\nframe once and pass that matrix through every body batch. The camera estimate\nand the frames receiving it are recorded. This implements the clip-wide camera\nhandling used by upstream's interactive entry point in our offline adapter.\nIt supplies an estimate, not exact camera calibration or measured gravity.\nSAM3 and enabled Diffusion-VAS still run; actual completion calls are counted.\nThere is no target pose, root correction, smoothing, contact fitting or skin edit.\n\nThe targeted landing jump decreases 93.8%; the worst jump across the sequence\ndecreases 86.9%. The declared camera diagnostic target passes. Smaller later\ntransitions regress, particularly frame 96, which is now the worst. Constant\nintrinsics do not eliminate temporal body/root estimation errors."
+    },
+    {
+      "id": "r05",
+      "source": "docs/reviews/salvage-walk-feet-diagnosis.md",
+      "source_sha256": "b310427a04d81ed8767af2a2948c8295c9dff27f16c8158e6c2adfd2321a5432",
+      "excerpts": [
+        "The dominant floor-placement failure persists with completely rigid boots.\nSkinning also changes boot shape, but it cannot explain or repair the observed\nankle placement and foot orientation by itself. This is a completed diagnosis,\nnot a repaired animation or a qualification of the binding.",
+        "The maximum difference between current and rigid boot-bottom height over all\nframes is .00143 L and .00084 R. Peak sole-normal tilt is 40.7\u00b0 L and 52.1\u00b0 R;\npeak ankle angular speed is 227\u00b0/s and 334\u00b0/s. These are diagnostics, not universal\nlimits or proof of which source frames should have a flat planted foot."
+      ],
+      "text": "The dominant floor-placement failure persists with completely rigid boots.\nSkinning also changes boot shape, but it cannot explain or repair the observed\nankle placement and foot orientation by itself. This is a completed diagnosis,\nnot a repaired animation or a qualification of the binding.\n\nThe maximum difference between current and rigid boot-bottom height over all\nframes is .00143 L and .00084 R. Peak sole-normal tilt is 40.7\u00b0 L and 52.1\u00b0 R;\npeak ankle angular speed is 227\u00b0/s and 334\u00b0/s. These are diagnostics, not universal\nlimits or proof of which source frames should have a flat planted foot."
+    },
+    {
+      "id": "r06",
+      "source": "docs/reviews/salvage-reference-consistency.md",
+      "source_sha256": "d937288a4e50830352b686463b09b5d6ed35d7105cb58afe06a6609cf4a25f81",
+      "excerpts": [
+        "There is a repeatable neutral-pose bias, and compensating it helps that pose.\nIts transfer is pose dependent: a constant joint offset changes bone directions\ndifferently as the body bends, and the decoder can amplify those direction errors\ninto large torso/neck/head rotations. This trial does not prove a particular\nbody-relative alternative will work, nor isolate foreground, features and learned\nweights as the source of the pose dependence.",
+        "Subtraction preserves raw frame-to-frame joint differences to floating-point\nprecision; it does not freeze the predicted movement. It also cannot remove the\nstatic output drift seen earlier. Preserving raw temporal differences does not\npreserve decoded angular motion, because joint-to-rotation conversion is nonlinear.\nDo not infer that the lower average head rotation relative to rest on the walk\nis a measured improvement against unknown 3D source orientation."
+      ],
+      "text": "There is a repeatable neutral-pose bias, and compensating it helps that pose.\nIts transfer is pose dependent: a constant joint offset changes bone directions\ndifferently as the body bends, and the decoder can amplify those direction errors\ninto large torso/neck/head rotations. This trial does not prove a particular\nbody-relative alternative will work, nor isolate foreground, features and learned\nweights as the source of the pose dependence.\n\nSubtraction preserves raw frame-to-frame joint differences to floating-point\nprecision; it does not freeze the predicted movement. It also cannot remove the\nstatic output drift seen earlier. Preserving raw temporal differences does not\npreserve decoded angular motion, because joint-to-rotation conversion is nonlinear.\nDo not infer that the lower average head rotation relative to rest on the walk\nis a measured improvement against unknown 3D source orientation."
+    },
+    {
+      "id": "r07",
+      "source": "docs/reviews/raccoon-mocap-feet-smoothing.md",
+      "source_sha256": "8562fc0091dd002ddc90f376a246219242698c2c3d3052539edb67ff9b05eb3d",
+      "excerpts": [
+        "The first trial (`raccoon_mocap_feet_smooth/`) applied a zero-phase second-order\n3 Hz Butterworth filter to continuous local quaternions, normalized and capped\nat 10 degrees, followed by cubic quaternion interpolation. It reduced the 95th\npercentile paw-surface jerk by 44\u201353% and retained 95\u201399% of stride range. However,\nrotation caps alone allowed up to 9.88% of body height in paw displacement. It\nfailed the predeclared positional bounds and is preserved, not promoted.",
+        "The bounded fallback adds one constant correction gain per leg. A conservative\nsum of rotational lever-arm bounds limits each selected paw patch to at most\n3% of body height in native-key displacement. It does not search filter settings\nor independently clamp each frame, which could introduce another temporal seam.\nThe actual changes are smaller than this conservative bound. Both attempts and\ntheir exact executed cleanup scripts are retained."
+      ],
+      "text": "The first trial (`raccoon_mocap_feet_smooth/`) applied a zero-phase second-order\n3 Hz Butterworth filter to continuous local quaternions, normalized and capped\nat 10 degrees, followed by cubic quaternion interpolation. It reduced the 95th\npercentile paw-surface jerk by 44\u201353% and retained 95\u201399% of stride range. However,\nrotation caps alone allowed up to 9.88% of body height in paw displacement. It\nfailed the predeclared positional bounds and is preserved, not promoted.\n\nThe bounded fallback adds one constant correction gain per leg. A conservative\nsum of rotational lever-arm bounds limits each selected paw patch to at most\n3% of body height in native-key displacement. It does not search filter settings\nor independently clamp each frame, which could introduce another temporal seam.\nThe actual changes are smaller than this conservative bound. Both attempts and\ntheir exact executed cleanup scripts are retained."
+    },
+    {
+      "id": "r08",
+      "source": "docs/reviews/raccoon-mocap-stable-crop.md",
+      "source_sha256": "1f826acd2b89d4ff6bb8d46312db8a426796a094de0879871940cf34a1421e24",
+      "excerpts": [
+        "The user authorized a test of whether our independently computed foreground crop\nadds artificial image translation/scale changes. This is before-inference input\nconditioning for nonhuman video reconstruction on the same raccoon. No character,\naction, rig, material, checkpoint, semantic labels, reference, decoder, model\nwindow or segmentation change. No inference smoothing, contact solve, skin repair,\nnew video or remote GPU/SkinTokens call.",
+        "The mean of per-paw jerk ratios improves only 3.6%. The planned gate required\nat least 10% mean improvement, no paw more than 5% worse, and each walking range\nwithin 90\u2013110% of baseline. The first two conditions fail. Pose changes are not\nnegligible: each paw patch's 95th-percentile displacement is 7.3\u201311.8% of body\nheight. Without 3D truth, those changes cannot be scored as accuracy gains."
+      ],
+      "text": "The user authorized a test of whether our independently computed foreground crop\nadds artificial image translation/scale changes. This is before-inference input\nconditioning for nonhuman video reconstruction on the same raccoon. No character,\naction, rig, material, checkpoint, semantic labels, reference, decoder, model\nwindow or segmentation change. No inference smoothing, contact solve, skin repair,\nnew video or remote GPU/SkinTokens call.\n\nThe mean of per-paw jerk ratios improves only 3.6%. The planned gate required\nat least 10% mean improvement, no paw more than 5% worse, and each walking range\nwithin 90\u2013110% of baseline. The first two conditions fail. Pose changes are not\nnegligible: each paw patch's 95th-percentile displacement is 7.3\u201311.8% of body\nheight. Without 3D truth, those changes cannot be scored as accuracy gains."
+    },
+    {
+      "id": "r09",
+      "source": "docs/reviews/salvage-game-suite-smoothing.md",
+      "source_sha256": "401a2f62074cb495b87a7007cdefcb96c598461e8fa78a35be25f67b080fdbea",
+      "excerpts": [
+        "Tested one local-pose second-difference cleanup (weight1.5), capped at3degrees\nfor legs,2 for trunk and5 for arms, with root changes capped at0.002H. Jump root\nkeys and takeoff/landing rotation keys were protected. Normalized quaternion\ncubic interpolation bakes the result at120fps; FK preserves bone lengths.\nThe trial records motion edits and interpolation separately from old linear\nplayback. This is a bounded diagnostic bundle, not an inferred physical prior.",
+        "Rejected bounded pose edits for walk and jump: walk floor penetration became\n0.535%H, exceeding the existing0.5%H gate; jump hand displacement reached3.86%H,\nexceeding the declared3%H joint bound. Those outputs and executed code remain in\n`rejected-bounded-fit/`. The changed hypothesis for those two actions is smooth\ninterpolation only, preserving every original24fps pose to numerical precision.\nRun/use retain the bounded edits. No parameter sweep was performed."
+      ],
+      "text": "Tested one local-pose second-difference cleanup (weight1.5), capped at3degrees\nfor legs,2 for trunk and5 for arms, with root changes capped at0.002H. Jump root\nkeys and takeoff/landing rotation keys were protected. Normalized quaternion\ncubic interpolation bakes the result at120fps; FK preserves bone lengths.\nThe trial records motion edits and interpolation separately from old linear\nplayback. This is a bounded diagnostic bundle, not an inferred physical prior.\n\nRejected bounded pose edits for walk and jump: walk floor penetration became\n0.535%H, exceeding the existing0.5%H gate; jump hand displacement reached3.86%H,\nexceeding the declared3%H joint bound. Those outputs and executed code remain in\n`rejected-bounded-fit/`. The changed hypothesis for those two actions is smooth\ninterpolation only, preserving every original24fps pose to numerical precision.\nRun/use retain the bounded edits. No parameter sweep was performed."
+    },
+    {
+      "id": "r10",
+      "source": "docs/reviews/salvage-sam-roll-ending.md",
+      "source_sha256": "0be7c3e473c080cfefe101f0870ec49912aa992b4607b1e6584c73a4e43c129a",
+      "excerpts": [
+        "The source and two target views show a rise and upright finish. Measured target\nforearm changes peak at 22.785 degrees per frame after frame 96, and 17.734\ndegrees during the final second. Root steps in the final second stay around\n0.002 units; the identified late stutter is primarily articulated rotation noise.\nThe reviewed video is evidence for the finishing action, not exact 3D joint truth.",
+        "One five-sample Gaussian sigma-1 filter operates on local rotation log charts\nand root translation. It fades in over frames 96\u2013108, preserving native samples\n0\u201396 exactly. Hierarchical forward kinematics preserves bone lengths. A fixed\n0.03-unit surface-deviation gate rejected the first result (0.052114). A separate\ndeterministic global correction-amplitude backoff, using 0.99 times the bound\ndivided by the measured deviation, retained 56.99% strength. No weight sweep or\nthreshold relaxation. The failed candidate remains in `salvage_sam_roll_end_cleanup/`."
+      ],
+      "text": "The source and two target views show a rise and upright finish. Measured target\nforearm changes peak at 22.785 degrees per frame after frame 96, and 17.734\ndegrees during the final second. Root steps in the final second stay around\n0.002 units; the identified late stutter is primarily articulated rotation noise.\nThe reviewed video is evidence for the finishing action, not exact 3D joint truth.\n\nOne five-sample Gaussian sigma-1 filter operates on local rotation log charts\nand root translation. It fades in over frames 96\u2013108, preserving native samples\n0\u201396 exactly. Hierarchical forward kinematics preserves bone lengths. A fixed\n0.03-unit surface-deviation gate rejected the first result (0.052114). A separate\ndeterministic global correction-amplitude backoff, using 0.99 times the bound\ndivided by the measured deviation, retained 56.99% strength. No weight sweep or\nthreshold relaxation. The failed candidate remains in `salvage_sam_roll_end_cleanup/`."
+    },
+    {
+      "id": "r11",
+      "source": "docs/reviews/sam-body4d-calibration.md",
+      "source_sha256": "9525667e5b1c98ba531401e64a52bf9f85042152869a7da566fc370da6ad302c",
+      "excerpts": [
+        "The standing torso is 38.4\u00b0 from camera-up but only 8.5\u00b0 from exact world-up.\nThis confirms that coordinate handling explains much of the apparent lean.\nIt does **not** explain all pose failure: fitting a diagnostic global rotation\nto the torso/hip/shoulder axes leaves forward-reach upper-arm errors of **52.8\u00b0\nand 53.5\u00b0**. Arm-to-torso angle errors are also invariant to camera rotation.\nThis rules out a global rotation as the sole repair, not all effects of wrong\ncamera intrinsics during body inference.",
+        "The known render's projection agrees with Blender within 0.000069 pixel; saved\nSAM 3D-to-2D reprojection agrees within 0.000067 pixel. The coordinate conversion\nand raw-output interpretation therefore pass these checks. The mask stage closely\nmatches the source silhouette. The failures are already present in camera\nestimation and 3D body inference, before target adaptation or skinning. Imperfect\nAI-video generation is not required to reproduce them."
+      ],
+      "text": "The standing torso is 38.4\u00b0 from camera-up but only 8.5\u00b0 from exact world-up.\nThis confirms that coordinate handling explains much of the apparent lean.\nIt does **not** explain all pose failure: fitting a diagnostic global rotation\nto the torso/hip/shoulder axes leaves forward-reach upper-arm errors of **52.8\u00b0\nand 53.5\u00b0**. Arm-to-torso angle errors are also invariant to camera rotation.\nThis rules out a global rotation as the sole repair, not all effects of wrong\ncamera intrinsics during body inference.\n\nThe known render's projection agrees with Blender within 0.000069 pixel; saved\nSAM 3D-to-2D reprojection agrees within 0.000067 pixel. The coordinate conversion\nand raw-output interpretation therefore pass these checks. The mask stage closely\nmatches the source silhouette. The failures are already present in camera\nestimation and 3D body inference, before target adaptation or skinning. Imperfect\nAI-video generation is not required to reproduce them."
+    },
+    {
+      "id": "r12",
+      "source": "docs/reviews/salvage-walk-arm-intersection.md",
+      "source_sha256": "82e829a67b081f9500d850d237fdffc7d2a62f78f4c19dfe32d21fd486814a5d",
+      "excerpts": [
+        "The old body hull used vertices dominated by Hip,Waist,Spine01,Spine02. Parts of\nthe overalls are dominated by thigh bones and were omitted. The old arm sample also\nexcluded the proximal forearm. Checking those samples against that hull returned\nzero while the forearm/hand intersected actual overalls triangles.",
+        "The new audit freezes arm/body triangle regions and tests the posed mesh with\nBlender BVHTree overlap. Arm faces have at least two vertices dominated by the\nappropriate upperarm/forearm/hand. Body faces are the other faces whose rest center\nZ lies between.18and.65rig units. Shared/coincident vertices, grouped at1e\u22126, are\nexcluded to avoid reporting ordinary attachment edges. Forearm/hand faces and\nupperarm faces are reported separately. This is explicit scoped coverage, not\nproof that other mesh regions or enclosed-without-crossing surfaces are clear.\nSee [Blender BVHTree API](https://docs.blender.org/api/main/mathutils.bvhtree.html)."
+      ],
+      "text": "The old body hull used vertices dominated by Hip,Waist,Spine01,Spine02. Parts of\nthe overalls are dominated by thigh bones and were omitted. The old arm sample also\nexcluded the proximal forearm. Checking those samples against that hull returned\nzero while the forearm/hand intersected actual overalls triangles.\n\nThe new audit freezes arm/body triangle regions and tests the posed mesh with\nBlender BVHTree overlap. Arm faces have at least two vertices dominated by the\nappropriate upperarm/forearm/hand. Body faces are the other faces whose rest center\nZ lies between.18and.65rig units. Shared/coincident vertices, grouped at1e\u22126, are\nexcluded to avoid reporting ordinary attachment edges. Forearm/hand faces and\nupperarm faces are reported separately. This is explicit scoped coverage, not\nproof that other mesh regions or enclosed-without-crossing surfaces are clear.\nSee [Blender BVHTree API](https://docs.blender.org/api/main/mathutils.bvhtree.html)."
+    },
+    {
+      "id": "r13",
+      "source": "docs/reviews/salvage-game-action-suite.md",
+      "source_sha256": "cf8519c0c0ef151ea3b461e60fe2bbbf1d75439d7e977cce014e6094021d8cb9",
+      "excerpts": [
+        "The known-run control initially showed0.1483 target-unit surface mismatch in\nGodot. Its GLB keys began at1/24second instead of0; the runtime sampler correctly\nstarted at0. Export now explicitly uses `export_anim_slide_to_zero=True`, with\nall skin influences preserved. Re-exporting the same baked control, without\nrerendering or inference, reduces key surface error to3.77e-5units and passes\nroundtrip. The rejected time-offset asset and engine evidence remain in\n`control/rejected-time-offset/`. This export fix applies to the suite renderer\nand combined export; it does not change motion or inference defaults."
+      ],
+      "text": "The known-run control initially showed0.1483 target-unit surface mismatch in\nGodot. Its GLB keys began at1/24second instead of0; the runtime sampler correctly\nstarted at0. Export now explicitly uses `export_anim_slide_to_zero=True`, with\nall skin influences preserved. Re-exporting the same baked control, without\nrerendering or inference, reduces key surface error to3.77e-5units and passes\nroundtrip. The rejected time-offset asset and engine evidence remain in\n`control/rejected-time-offset/`. This export fix applies to the suite renderer\nand combined export; it does not change motion or inference defaults."
+    },
+    {
+      "id": "r14",
+      "source": "docs/reviews/salvage-walk-head-stability.md",
+      "source_sha256": "3e022f8c619390fc3c28de0abe56bdd4caafc66dc7ee15e96432b7c7380f2472",
+      "excerpts": [
+        "The [reference-calibrated walk](salvage-reference-consistency.md) copies Neck global\nrotation exactly into the leaf Head joint. Head orientation reaches 64 degrees\nfrom neutral and changes at up to 396 degrees/second. The source's visible head\nprincipal-axis angle spans only 14.63 degrees. Head joint height varies by 0.02254\nrig units; this trial leaves that translation intact and addresses rotation only.",
+        "The workflow learning is to supply orientation evidence or an explicitly scoped\nprior for leaf joints such as Head. A short noisy neck direction should not\nsilently become measured head facing. Measure orientation/translation separately,\nand retain unobserved axes rather than applying a neutral-facing prior to every\naction."
+      ],
+      "text": "The [reference-calibrated walk](salvage-reference-consistency.md) copies Neck global\nrotation exactly into the leaf Head joint. Head orientation reaches 64 degrees\nfrom neutral and changes at up to 396 degrees/second. The source's visible head\nprincipal-axis angle spans only 14.63 degrees. Head joint height varies by 0.02254\nrig units; this trial leaves that translation intact and addresses rotation only.\n\nThe workflow learning is to supply orientation evidence or an explicitly scoped\nprior for leaf joints such as Head. A short noisy neck direction should not\nsilently become measured head facing. Measure orientation/translation separately,\nand retain unobserved axes rather than applying a neutral-facing prior to every\naction."
+    },
+    {
+      "id": "r15",
+      "source": "docs/reviews/raccoon-actionmesh-paw-orientation.md",
+      "source_sha256": "d933bb6abbc389bf2569a237f285442c34a4118454ff24c2e0b305aab71f7250",
+      "excerpts": [
+        "Some downward paw orientations are appropriate: the far blue forepaw points down\nwhile swinging around frames18/28. Flattening every foot would erase source motion.\n`source-review.json` freezes per-paw frames where the visible paw appears roughly\nhorizontal, with quarter-weight adjacent transitions. Far hind support is too\nuncertain to impose an orientation target. These are manual appearance annotations,\nnot ground-contact truth or a reusable automatic phase detector.",
+        "For this one candidate, the paw's original rigid shape is fitted around its frozen\nbaseline center. World-X pitch receives a bounded correction toward horizontal in\nmarked phases: 75% of the pitch error, capped at35 degrees. Swing motion outside\nthose windows has no orientation target. The original frame zero remains exact."
+      ],
+      "text": "Some downward paw orientations are appropriate: the far blue forepaw points down\nwhile swinging around frames18/28. Flattening every foot would erase source motion.\n`source-review.json` freezes per-paw frames where the visible paw appears roughly\nhorizontal, with quarter-weight adjacent transitions. Far hind support is too\nuncertain to impose an orientation target. These are manual appearance annotations,\nnot ground-contact truth or a reusable automatic phase detector.\n\nFor this one candidate, the paw's original rigid shape is fitted around its frozen\nbaseline center. World-X pitch receives a bounded correction toward horizontal in\nmarked phases: 75% of the pitch error, capped at35 degrees. Swing motion outside\nthose windows has no orientation target. The original frame zero remains exact."
+    },
+    {
+      "id": "r16",
+      "source": "docs/reviews/salvage-game-action-suite.md",
+      "source_sha256": "cf8519c0c0ef151ea3b461e60fe2bbbf1d75439d7e977cce014e6094021d8cb9",
+      "excerpts": [
+        "Use existing loop/contact measurements and actual game-engine import/playback\nwhen an action reaches export. Report normalized seam position/rotation/velocity,\nleft/right foot support, angular spikes, root drift and skin/contact observations.\nUse-object needs a registered target prop: a hand reaching empty space is not\naccepted interaction. The rig has single hand bones; no finger animation claim."
+      ],
+      "text": "Use existing loop/contact measurements and actual game-engine import/playback\nwhen an action reaches export. Report normalized seam position/rotation/velocity,\nleft/right foot support, angular spikes, root drift and skin/contact observations.\nUse-object needs a registered target prop: a hand reaching empty space is not\naccepted interaction. The rig has single hand bones; no finger animation claim."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "family": "unrelated_influence",
+      "kind": "constructed_retrospective_analogy",
+      "text": "A new fox has a front paw that caves inward. Holding its foreleg still and turning only the back ankle pulls vertices on that front paw. Which previous test should we read before generating another rig?",
+      "relevant": [
+        "r01"
+      ],
+      "label_rationale": "Isolated movement of the wrong limb points to anatomically unrelated binding influences."
+    },
+    {
+      "id": "q02",
+      "family": "unrelated_influence",
+      "kind": "constructed_retrospective_analogy",
+      "text": "On a creature model the left hand twitches whenever the opposite leg moves, even though the hand bones are locked. We were going to smooth the animation. Have we seen a reason that would be the wrong layer?",
+      "relevant": [
+        "r01"
+      ],
+      "label_rationale": "Isolated movement of the wrong limb points to anatomically unrelated binding influences."
+    },
+    {
+      "id": "q03",
+      "family": "rigid_transition",
+      "kind": "constructed_retrospective_analogy",
+      "text": "We made the new animal's toes solid and they keep their shape, but a narrow band just above them now folds into a lump on landing. The centers track well. What earlier repair warns about this tradeoff?",
+      "relevant": [
+        "r02"
+      ],
+      "label_rationale": "Stiffening the distal block can displace strain to its transition rather than solve deformation."
+    },
+    {
+      "id": "q04",
+      "family": "rigid_transition",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The end of the limb no longer squashes after concentrating its weights, yet the neighboring strip wrinkles much more when the joint bends. Before making it even stiffer, what should we revisit?",
+      "relevant": [
+        "r02"
+      ],
+      "label_rationale": "Stiffening the distal block can displace strain to its transition rather than solve deformation."
+    },
+    {
+      "id": "q05",
+      "family": "faulty_reference",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The generated clip shows a flat front foot during the crouch. The intermediate surface already points it upward, and our rig exaggerates it. Should we keep increasing the optimizer's target weight? Find the relevant past experiment.",
+      "relevant": [
+        "r03"
+      ],
+      "label_rationale": "Matching a distorted upstream reference does not recover source appearance; the fit can amplify it."
+    },
+    {
+      "id": "q06",
+      "family": "faulty_reference",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Our fitted animal agrees closely with its reconstructed template, but that template has the wrong foot attitude compared with the movie. We need a past case about why a better target-matching score can still look wrong.",
+      "relevant": [
+        "r03"
+      ],
+      "label_rationale": "Matching a distorted upstream reference does not recover source appearance; the fit can amplify it."
+    },
+    {
+      "id": "q07",
+      "family": "batch_camera",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The human reconstruction jumps in depth at frames 32 and 64, although the original shot is stationary. Within each processing chunk things look steady. What prior experiment is worth reading before filtering the body?",
+      "relevant": [
+        "r04"
+      ],
+      "label_rationale": "Regular batch-boundary world motion suggests shared camera-estimation consistency before temporal cleanup."
+    },
+    {
+      "id": "q08",
+      "family": "batch_camera",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Every time the next group of frames starts, the person suddenly gets closer and larger. The lens never moves in the input movie. I want a precedent for fixing a shared assumption across those groups.",
+      "relevant": [
+        "r04"
+      ],
+      "label_rationale": "Regular batch-boundary world motion suggests shared camera-estimation consistency before temporal cleanup."
+    },
+    {
+      "id": "q09",
+      "family": "rigid_contact",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The new character's shoes sink into the floor. A control that carries each shoe as a rigid object with the unchanged ankle transform sinks by almost the same amount. Which earlier diagnostic should guide us?",
+      "relevant": [
+        "r05"
+      ],
+      "label_rationale": "Rigid proxy with frozen ankle transform isolates contact errors that cannot be repaired solely in skinning."
+    },
+    {
+      "id": "q10",
+      "family": "rigid_contact",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Even after removing all flex from the feet, one hovers and the other goes underground exactly as before. We were about to repaint the weights. Find the earlier evidence that tells us whether that can solve placement.",
+      "relevant": [
+        "r05"
+      ],
+      "label_rationale": "Rigid proxy with frozen ankle transform isolates contact errors that cannot be repaired solely in skinning."
+    },
+    {
+      "id": "q11",
+      "family": "neutral_offsets",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Subtracting errors measured in a standing reference makes the new character stand upright. When it reaches forward, the shoulders and head get worse despite lower average landmark distance. Have we tested this sort of correction?",
+      "relevant": [
+        "r06"
+      ],
+      "label_rationale": "Neutral-only joint bias correction can damage articulated geometry despite lower joint error."
+    },
+    {
+      "id": "q12",
+      "family": "neutral_offsets",
+      "kind": "constructed_retrospective_analogy",
+      "text": "A calibration from one resting pose appears perfect there. Applying those same per-joint translations during a bend makes the visible mesh less faithful, even though the point residual shrinks. Which past result matters?",
+      "relevant": [
+        "r06"
+      ],
+      "label_rationale": "Neutral-only joint bias correction can damage articulated geometry despite lower joint error."
+    },
+    {
+      "id": "q13",
+      "family": "angular_spatial_budget",
+      "kind": "constructed_retrospective_analogy",
+      "text": "We limited smoothing to ten degrees per leg joint, but the long paws now miss their old path by a surprising distance. Before lowering the cutoff again, find an earlier experiment about this problem.",
+      "relevant": [
+        "r07"
+      ],
+      "label_rationale": "Small angular cleanup does not bound distal displacement along a kinematic chain."
+    },
+    {
+      "id": "q14",
+      "family": "angular_spatial_budget",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The curves are much calmer and each bone only rotates a little differently, yet the end of the long chain wanders too far. What prior cleanup test measured the actual end-point deviation instead of trusting angle limits?",
+      "relevant": [
+        "r07"
+      ],
+      "label_rationale": "Small angular cleanup does not bound distal displacement along a kinematic chain."
+    },
+    {
+      "id": "q15",
+      "family": "interpolation",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Our jump has acceptable sampled poses, but changing them to reduce jerk moved the hands too far and the walk started penetrating the ground. Is there an earlier alternative that smooths playback while retaining every key?",
+      "relevant": [
+        "r09"
+      ],
+      "label_rationale": "Key-preserving interpolation is a distinct alternative when editing poses harms contacts or action."
+    },
+    {
+      "id": "q16",
+      "family": "interpolation",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The original pose samples look okay. Our denoising pass damages the gesture. I want a past trial that changes the path between samples without modifying the samples themselves.",
+      "relevant": [
+        "r09"
+      ],
+      "label_rationale": "Key-preserving interpolation is a distinct alternative when editing poses harms contacts or action."
+    },
+    {
+      "id": "q17",
+      "family": "incomplete_collision",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The collision score is zero but the forearm visibly crosses the overalls. Our torso set only includes vertices whose strongest weight is a spine joint. What earlier missed check should we look at?",
+      "relevant": [
+        "r12"
+      ],
+      "label_rationale": "Bone-derived region exclusions can omit visible body surfaces and produce false zero collision reports."
+    },
+    {
+      "id": "q18",
+      "family": "incomplete_collision",
+      "kind": "constructed_retrospective_analogy",
+      "text": "A surface is clearly being pierced, yet the validator says nothing touches. It excluded garment vertices attached mostly to leg bones when constructing the body obstacle. Find a precedent for this measurement blind spot.",
+      "relevant": [
+        "r12"
+      ],
+      "label_rationale": "Bone-derived region exclusions can omit visible body surfaces and produce false zero collision reports."
+    },
+    {
+      "id": "q19",
+      "family": "export_time",
+      "kind": "constructed_retrospective_analogy",
+      "text": "The baked animation matches locally but the game import disagrees from the first sample. Looking at the file, the first key is at one frame instead of time zero. What saved experiment could spare us another recovery run?",
+      "relevant": [
+        "r13"
+      ],
+      "label_rationale": "An exported timeline offset can cause engine disagreement despite unchanged recovered motion."
+    },
+    {
+      "id": "q20",
+      "family": "export_time",
+      "kind": "constructed_retrospective_analogy",
+      "text": "Our exported character seems one tick behind its evaluated pose. The rig and source are unchanged, but playback begins at zero while the serialized keys begin later. Which earlier failure dealt with that?",
+      "relevant": [
+        "r13"
+      ],
+      "label_rationale": "An exported timeline offset can cause engine disagreement despite unchanged recovered motion."
+    },
+    {
+      "id": "q21",
+      "family": "cloth",
+      "kind": "constructed_no_match",
+      "text": "The skeleton moves correctly, but a loose cape needs wind-driven cloth dynamics and self-collision. Which prior experiment actually tested a garment simulation solver?",
+      "relevant": [
+        "none"
+      ],
+      "label_rationale": "No supplied evidence card tests this requested mechanism; body-motion vocabulary alone is insufficient."
+    },
+    {
+      "id": "q22",
+      "family": "speech",
+      "kind": "constructed_no_match",
+      "text": "I need the animal mouth to match spoken phonemes from an audio recording. Which past experiment evaluated jaw and lip synchronization to speech?",
+      "relevant": [
+        "none"
+      ],
+      "label_rationale": "No supplied evidence card tests this requested mechanism; body-motion vocabulary alone is insufficient."
+    },
+    {
+      "id": "q23",
+      "family": "fluid",
+      "kind": "constructed_no_match",
+      "text": "We need water splashing out of a bucket with volume conservation and particle-to-surface meshing. Is there a relevant earlier fluid solver experiment?",
+      "relevant": [
+        "none"
+      ],
+      "label_rationale": "No supplied evidence card tests this requested mechanism; body-motion vocabulary alone is insufficient."
+    },
+    {
+      "id": "q24",
+      "family": "material",
+      "kind": "constructed_no_match",
+      "text": "The animation and geometry are frozen but the fur shader sparkles under changing illumination. Which prior test isolated temporal material shading or antialiasing?",
+      "relevant": [
+        "none"
+      ],
+      "label_rationale": "No supplied evidence card tests this requested mechanism; body-motion vocabulary alone is insufficient."
+    }
+  ]
+}

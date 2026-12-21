@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "name": "boar_walk_mesh_input_diagnostic_snapshot",
+  "case_dir": "experiments/out/boar_walk/actionmesh_mesh_input_ab",
+  "stages": [
+    {
+      "id": "source",
+      "kind": "external",
+      "inputs": ["experiments/out/boar_walk/video-request.json"],
+      "outputs": [
+        "experiments/out/boar_walk/source.mp4",
+        "experiments/out/boar_walk/original-boar.glb",
+        "experiments/out/boar_walk/source-review.json"
+      ],
+      "note": "Same frozen AI source and original mesh as the video-only baseline."
+    },
+    {
+      "id": "skintokens_rig",
+      "kind": "external",
+      "depends_on": ["source"],
+      "inputs": ["experiments/out/boar_walk/skintokens/protocol.json"],
+      "outputs": ["experiments/out/boar_walk/skintokens/rig-data.npz"],
+      "note": "Reuses the frozen 28-bone SkinTokens rig; no new rig inference."
+    },
+    {
+      "id": "actionmesh_mesh_input",
+      "kind": "external",
+      "depends_on": ["source"],
+      "inputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/protocol.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/sampler-validation.json"
+      ],
+      "outputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/output/vertices_native.npy",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/output/faces_native.npy",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/run-record.json"
+      ],
+      "note": "One completed ActionMesh video+original-mesh inference; compatibility shim and model hashes are in the A/B review."
+    },
+    {
+      "id": "dense_assessment",
+      "kind": "external",
+      "depends_on": ["actionmesh_mesh_input"],
+      "inputs": ["experiments/evaluate_boar_actionmesh_mesh_input_ab.py"],
+      "outputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/dense/candidate.npz",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/metrics.json"
+      ],
+      "note": "Original-topology dense target and comparison; raw lower-leg strain remains high."
+    },
+    {
+      "id": "bone_fit",
+      "kind": "external",
+      "depends_on": ["dense_assessment", "skintokens_rig"],
+      "inputs": [
+        "animagic/animal_skin_fit.py",
+        "profiles/animal_skin_fit/boar_walk.json"
+      ],
+      "outputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit/motion.npz",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit/evaluated.npz",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit/metrics.json"
+      ],
+      "note": "Fixed SkinTokens binding fitted to the native original-topology dense target."
+    },
+    {
+      "id": "diagnostic_export",
+      "kind": "external",
+      "depends_on": ["bone_fit"],
+      "inputs": ["experiments/export_boar_walk.py"],
+      "outputs": [
+        "experiments/out/boar_walk/boar-walk-mesh-input-diagnostic.glb",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/delivery/roundtrip.json"
+      ],
+      "note": "Distinct original-mesh textured 28-bone one-shot; baseline remains selected."
+    },
+    {
+      "id": "engine_playback",
+      "kind": "external",
+      "depends_on": ["diagnostic_export"],
+      "inputs": ["experiments/out/boar_walk/actionmesh_mesh_input_ab/render-provenance.json"],
+      "outputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/godot-parity/parity.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/preview-triptych.mp4"
+      ],
+      "note": "Actual Godot 4.7 import, numeric skin parity and synchronized render."
+    },
+    {
+      "id": "motion_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/source.mp4",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit-comparison.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/preview-triptych.mp4"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-mesh-input-diagnostic.glb",
+      "note": "Review whole-clip action against source; 2D silhouette alone is insufficient."
+    },
+    {
+      "id": "deformation_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/metrics.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit-comparison.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fitted-two-views-comparison.jpg"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-mesh-input-diagnostic.glb",
+      "note": "Raw lower-leg stretch and fitted hoof shape require separate decisions."
+    },
+    {
+      "id": "contact_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": [
+        "experiments/out/boar_walk/source-review.json",
+        "experiments/out/boar_walk/analysis/source-floor-audit.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/fit-comparison.json",
+        "experiments/out/boar_walk/actionmesh_mesh_input_ab/preview-triptych.mp4"
+      ],
+      "subject": "experiments/out/boar_walk/boar-walk-mesh-input-diagnostic.glb",
+      "note": "Source floor remains uncalibrated; no planted-hoof claim."
+    },
+    {
+      "id": "one_shot_ending_review",
+      "kind": "review",
+      "depends_on": ["engine_playback"],
+      "inputs": ["experiments/out/boar_walk/actionmesh_mesh_input_ab/preview-triptych.mp4"],
+      "subject": "experiments/out/boar_walk/boar-walk-mesh-input-diagnostic.glb",
+      "note": "Review ending of five-second source-aligned one-shot; no loop is claimed."
+    }
+  ]
+}

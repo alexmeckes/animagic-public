@@ -1,0 +1,23 @@
+"""Remove distant lower-body influences from shoulder/upper-arm skin, frozen motion."""
+from pathlib import Path
+import sys,json,shutil
+import numpy as np
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from experiments.salvage_walk_posture_fit import setup,vertices
+from experiments.salvage_goofy_fall import dump,sha
+OUT=ROOT/'experiments/out/salvage_walk_shoulder_bind';BASE=ROOT/'experiments/out/salvage_walk_crotch_fit';MOTION=ROOT/'experiments/out/salvage_walk_reattach_arms';PROBES=ROOT/'experiments/out/salvage_skintokens_conditioned/probes.npz'
+
+def run():
+ OUT.mkdir(parents=True,exist_ok=True);assert not (OUT/'weights.npz').exists()
+ paths=[Path(__file__),BASE/'rig_data.npz',BASE/'rigged.glb',MOTION/'candidate.npz',PROBES]
+ dump(OUT/'protocol.json',dict(hypothesis='Incorrect pelvis/leg weights in the shoulder oppose arm movement and collapse short shoulder edges. Remove those anatomically distant influences, renormalizing only existing upper-body supports.',budget='One deterministic support cleanup, no optimized weights or sweep.',fixed='All motion byte-identical to arm-fit candidate. All geometry/materials and weights outside frozen shoulder region unchanged. Crotch patch retained.',region='Dominant bone L/R Clavicle or Upperarm; rest Z .43..67; nonzero influence from any bone0..8. All727 matching vertices, including identified pinch edge8529/8531.',change='Set weights0..8 tozero in this region; normalize remaining influences. No new supports; at most4. No smoothing or pose-specific displacement.',evaluation='All64 walk keys and21 saved challenge poses, unchanged vertices, region incident edges including boundaries, stretching and compression per pose, protected boots/head/hands; actual GLB export/reimport. Probes excluded from determining repair, reused development evidence.',limits='Anatomical support assumption for this character. Removing a thigh influence need not fix unrelated clavicle/upper-arm blending or all shoulder topology.',hashes={str(p.relative_to(ROOT)):sha(p)for p in paths}))
+ r,_,_,_=setup();w=r.weights.copy();dom=w.argmax(1);mask=np.isin(dom,[12,13,18,19])&(r.verts_arm[:,2]>.43)&(r.verts_arm[:,2]<.67)&(w[:,:9].sum(1)>0);assert mask.sum()==727;W=w.copy();W[mask,:9]=0;W[mask]/=W[mask].sum(1,keepdims=True);assert np.count_nonzero(W>0,axis=1).max()<=4
+ source=np.load(ROOT/'runs/salvage-conditioned-tumble/rig/rig_data.npz');original=source['weights'];np.savez_compressed(OUT/'weights.npz',weights=W,original_weights=original,changed=np.any(abs(W-original)>1e-10,axis=1),shoulder_changed=mask,previous_weights=w);payload=dict(np.load(BASE/'rig_data.npz'));payload['weights']=W;np.savez_compressed(OUT/'rig_data.npz',**payload);shutil.copy2(MOTION/'candidate.npz',OUT/'candidate.npz')
+ edges=np.unique(np.sort(np.concatenate([r.faces[:,[0,1]],r.faces[:,[1,2]],r.faces[:,[2,0]]]),axis=1),axis=0);lens=np.linalg.norm(r.verts_arm[edges[:,0]]-r.verts_arm[edges[:,1]],axis=-1);edges,lens=edges[lens>1e-5],lens[lens>1e-5];region=mask[edges].any(1);probe=np.load(PROBES);motion=dict(np.load(MOTION/'candidate.npz'));report={};checks={}
+ for label,z,names in [('walk',motion,[str(t)for t in range(64)]),('probes',dict(R=probe['R'],position=r.heads[None]+probe['t']),probe['names'].tolist())]:
+  meshes={};stats={}
+  for name,weights in [('baseline',w),('candidate',W)]:
+   r.weights=weights;V=vertices(r,z);meshes[name]=V;strain=np.linalg.norm(V[:,edges[:,0]]-V[:,edges[:,1]],axis=-1)/lens;s=strain[:,region];stats[name]=dict(max=float(s.max()),p99=float(np.percentile(s,99)),min=float(s.min()),p01=float(np.percentile(s,1)),full_max=float(strain.max()),full_min=float(strain.min()),per_pose=[dict(name=str(n),max=float(s[t].max()),min=float(s[t].min()),p99=float(np.percentile(s[t],99)),p01=float(np.percentile(s[t],1)))for t,n in enumerate(names)])
+  diff=meshes['candidate']-meshes['baseline'];checks[label]=dict(untouched_vertex_max_error=float(abs(diff[:,~mask]).max()),protected_region_max_error=float(abs(diff[:,np.isin(dom,[3,4,7,8,15,17,21])]).max()),surface_displacement_max=float(np.linalg.norm(diff,axis=-1).max()));assert checks[label]['untouched_vertex_max_error']==checks[label]['protected_region_max_error']==0;report[label]=stats
+ dump(OUT/'metrics.json',report);dump(OUT/'preservation.json',dict(checks=checks,changed_vertices=int(mask.sum()),removed_distant_weight_sum=float(w[mask,:9].sum()),weights_sum_max_error=float(abs(W.sum(1)-1).max()),motion_sha256=sha(OUT/'candidate.npz'),source_motion_sha256=sha(MOTION/'candidate.npz')));print(json.dumps({k:{n:{a:b for a,b in s.items()if a!='per_pose'}for n,s in v.items()}for k,v in report.items()},indent=2))
+if __name__=='__main__':run()

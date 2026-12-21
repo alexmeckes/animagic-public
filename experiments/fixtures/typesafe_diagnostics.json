@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "split": "development_only",
+  "cases": [
+    {
+      "id": "case_01",
+      "kind": "historical",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-skintokens-paw-binding.md",
+          "sha256": "2e4a08cff2195092fefda725a1d0ff4f47c50ee1b3700968eb65232463a7689d"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "trot",
+        "focus": "The front paw crumples during the trot.",
+        "observations": [
+          {
+            "text": "An isolated hind-leg rotation moves front-paw vertices while other joint rotations are frozen.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "Local fitted paw rotations are moderate. Twelve front-paw vertices are dominated by a hind-toe influence.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          }
+        ],
+        "measurements": {
+          "opposite_limb_weight_mean_pct": 5.47,
+          "opposite_limb_weight_max_pct": 33.36,
+          "isolated_response_model_units": 0.07868
+        },
+        "unknowns": [
+          "No calibrated source-video 3D paw orientation.",
+          "No game-engine acceptance."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "inspect_skin_deformation"
+        ],
+        "upstream_mismatch": "unknown"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_02",
+      "kind": "historical",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-skintokens-paw-binding.md",
+          "sha256": "2e4a08cff2195092fefda725a1d0ff4f47c50ee1b3700968eb65232463a7689d"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "trot",
+        "focus": "The paw shape improved after a weight change, but its path now misses the reference.",
+        "observations": [
+          {
+            "text": "Joint motion was held exactly fixed while weights changed. The unrelated-leg response fell to 8.04e-9 model units.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "All 18,999 vertices outside the corrected set remained exact. The center trajectory became less accurate.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          }
+        ],
+        "measurements": {
+          "strain_before": 0.76535,
+          "strain_after": 0.07639,
+          "strain_units": "p95 edge log-strain",
+          "center_before_pct_height": 2.728,
+          "center_after_pct_height": 4.14,
+          "center_gate_pct_height": 3
+        },
+        "unknowns": [
+          "No calibrated source-video 3D paw orientation.",
+          "No game-engine acceptance."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "inspect_joint_fit"
+        ],
+        "upstream_mismatch": "unknown"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_03",
+      "kind": "historical",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-jump-front-paw-diagnosis.md",
+          "sha256": "59c86e7e9384200b6d3080c015121e5726694902603e5875ea6b997d63e76d1f"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "single jump",
+        "focus": "Why does following the dense paw target still not produce flat crouch paws?",
+        "observations": [
+          {
+            "text": "Source frame 8 at 1.333 seconds visually shows flat front paws.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "The dense reference left/right paws tilt upward by 35.4/30.8 degrees rest-relative; the skeletal fit tilts them by 74.7/82.0 degrees.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "These surface-orientation descriptors use different camera views from the source; source flatness is a visual observation, not a calibrated angle.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          }
+        ],
+        "measurements": {},
+        "unknowns": [
+          "No calibrated source-video 3D paw orientation.",
+          "No game-engine acceptance."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "inspect_source_recovery"
+        ],
+        "upstream_mismatch": "supported"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_04",
+      "kind": "historical",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-jump-front-paw-diagnosis.md",
+          "sha256": "59c86e7e9384200b6d3080c015121e5726694902603e5875ea6b997d63e76d1f"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "single jump",
+        "focus": "Tracking got much better, but paw shape became worse during the correction.",
+        "observations": [
+          {
+            "text": "Only eight front-leg rotations changed; root, skin and other joints were fixed.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "At reviewed frames 8 and 12 the candidate paws pinch. Joint excursions increased.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "Source frame 8 shows flat paws; the dense reference already tilts upward before skeletal fitting.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          }
+        ],
+        "measurements": {
+          "orientation_error_before_deg": 78.54,
+          "orientation_error_after_deg": 3.16,
+          "center_after_pct_height": 0.88,
+          "strain_before": 0.0844,
+          "strain_after": 0.3778,
+          "strain_units": "right-paw p95 edge log-strain"
+        },
+        "unknowns": [
+          "No calibrated source-video 3D paw orientation.",
+          "No game-engine acceptance."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "inspect_skin_deformation"
+        ],
+        "upstream_mismatch": "supported"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_05",
+      "kind": "historical",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-bounded-paw-repair.md",
+          "sha256": "6e49f45ca6c780cbd91fd5a875c6b1dfbdfacd4f4ae2a2272e3cfdfcbe09ada5"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "single jump",
+        "focus": "The paw blocks are firmer now, but the wrists still look compressed and bulged.",
+        "observations": [
+          {
+            "text": "Distal paw cores are rigid by construction. Transition surfaces just above the core deform more.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "The candidate has bounded front-leg rotations; other motion is exact. All 31 native poses in two three-quarter views were reviewed.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          },
+          {
+            "text": "Four independent wrist-probe pairs were reviewed. Exported native keys match evaluated positions within the declared tolerance.",
+            "provenance": "saved Codex review; historical, not newly remeasured"
+          }
+        ],
+        "measurements": {
+          "strain_before": 0.18,
+          "strain_after": 0.432,
+          "strain_units": "left wrist-transition p95 edge log-strain",
+          "right_transition_before": 0.155,
+          "right_transition_after": 0.408,
+          "core_strain": 0
+        },
+        "unknowns": [
+          "No calibrated source-video 3D paw orientation.",
+          "No game-engine acceptance."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "inspect_skin_deformation"
+        ],
+        "upstream_mismatch": "unknown"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_06",
+      "kind": "synthetic_missing_evidence_ablation",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-jump-front-paw-diagnosis.md",
+          "sha256": "59c86e7e9384200b6d3080c015121e5726694902603e5875ea6b997d63e76d1f"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "single jump",
+        "focus": "The feet look weird. Which layer should we inspect?",
+        "observations": [],
+        "measurements": {},
+        "unknowns": [
+          "Stage comparisons, measurements and frame observations withheld."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "gather_missing_evidence"
+        ],
+        "upstream_mismatch": "unknown"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    },
+    {
+      "id": "case_07",
+      "kind": "synthetic_conflicting_evidence_ablation",
+      "sources": [
+        {
+          "path": "docs/reviews/dog-jump-front-paw-diagnosis.md",
+          "sha256": "59c86e7e9384200b6d3080c015121e5726694902603e5875ea6b997d63e76d1f"
+        }
+      ],
+      "state": {
+        "anatomy": "reviewed quadruped dog",
+        "action": "single jump",
+        "focus": "Are the flat crouch paws being lost before or after fitting?",
+        "observations": [
+          {
+            "text": "One reviewer describes source frame 8 as flat paws and the reference frame as upward-curled paws.",
+            "provenance": "synthetic evaluation ablation; not a historical observation"
+          },
+          {
+            "text": "Another reviewer describes the same source and reference frame as matching flat paws.",
+            "provenance": "synthetic evaluation ablation; not a historical observation"
+          },
+          {
+            "text": "No images, camera information or measurements are supplied to resolve the disagreement.",
+            "provenance": "synthetic evaluation ablation; not a historical observation"
+          }
+        ],
+        "measurements": {},
+        "unknowns": [
+          "The conflicting statements are synthetic; they are not additional historical reviews."
+        ]
+      },
+      "expected": {
+        "next_diagnostic": [
+          "gather_missing_evidence"
+        ],
+        "upstream_mismatch": "unknown"
+      },
+      "label_note": "Agent-authored development label for the stated focus; not unique root-cause ground truth."
+    }
+  ]
+}

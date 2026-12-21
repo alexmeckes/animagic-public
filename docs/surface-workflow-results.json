@@ -1,0 +1,1034 @@
+{
+  "status": "needs_review",
+  "surface_repair": "passes attachment checks",
+  "rig_status": "needs_review",
+  "heldout_test": "not_started: repaired goat still fails whole-limb and motion gates",
+  "new_generation": 0,
+  "new_gpu_jobs": 0,
+  "topology": {
+    "policy": {
+      "version": 1,
+      "endpoint_tolerance_pct_diag": 0.01,
+      "coincident_tolerance_pct_diag": 0.0001,
+      "separation_growth_pct_diag": 0.05,
+      "minimum_normal_dot": -0.25,
+      "minimum_edge_tolerances": 10.0
+    },
+    "world_diagonal": 2.9003293673659516,
+    "boundary_edges": 7225,
+    "matched_edge_pairs": 1512,
+    "attachment_groups": 1993,
+    "ambiguous_coincident_groups": 1,
+    "preserved_reference_bind_groups": 1222,
+    "render_vertices": 7977,
+    "surface_vertices": 5702,
+    "max_cluster_diameter_bound": 0.00042412543966990305
+  },
+  "surface_preservation": {
+    "geometry_normals_uv_color_identical": true,
+    "indices_identical": true,
+    "material_definitions_identical": true,
+    "embedded_image_bytes_identical": true,
+    "images": 1
+  },
+  "rig_failed_checks": [
+    "bone_11/full_limb_deformation",
+    "bone_16/full_limb_deformation",
+    "bone_25/full_limb_deformation",
+    "bone_30/full_limb_deformation"
+  ],
+  "rig_limbs": [
+    {
+      "root": "bone_11",
+      "distal_vertices": 366,
+      "cross_limb_weights": {
+        "passed": true,
+        "peak_pct": 0.01912677544169128,
+        "threshold_pct": 5.0,
+        "failed_vertices": []
+      },
+      "pose_deformation": {
+        "passed": true,
+        "peak_pct": 1.971518257509186,
+        "threshold_pct": 25.0,
+        "worst_pose": "crouch",
+        "worst_edge": [
+          1568,
+          1702
+        ],
+        "per_pose_peak_pct": [
+          0.0008523395802817468,
+          0.572241963913922,
+          0.5945954861489966,
+          0.4400729964969097,
+          0.0008523395802817468,
+          0.0008523395802817468,
+          0.0008523395802817468,
+          0.0008523395802817468,
+          0.0008523395802817468,
+          0.0008523395802817468,
+          0.5384228683577463,
+          0.7341111713557558,
+          0.41569701544290627,
+          1.971518257509186,
+          1.0204144101163992,
+          0.3121700724874832
+        ],
+        "per_pose_p95_pct": [
+          0.00013733531328385932,
+          0.014714434048111999,
+          0.004774175773697429,
+          0.005599563075507903,
+          0.00013733531328385932,
+          0.00013733531328385932,
+          0.00013733531328385932,
+          0.00013733531328385932,
+          0.00013733531328385932,
+          0.00013733531328385932,
+          0.029498256463051528,
+          0.014292353966233035,
+          0.030169525450227563,
+          0.15841905457484476,
+          0.16185333931468918,
+          0.020744140616604165
+        ]
+      },
+      "full_limb_deformation": {
+        "passed": false,
+        "peak_pct": 513.5155796072289,
+        "threshold_pct": 25.0,
+        "worst_pose": "limb_0_lift",
+        "worst_edge": [
+          6966,
+          7025
+        ],
+        "per_pose_p95_pct": [
+          0.00022494630104730184,
+          20.057249174110872,
+          21.02299520804147,
+          12.255615784473475,
+          0.00024622259334472485,
+          0.00024622259334472485,
+          0.00022494630104730184,
+          0.00022494630104730184,
+          0.00022494630104730184,
+          0.00022494630104730184,
+          0.00035384163810103786,
+          0.0003677120491374364,
+          0.0003677120491374364,
+          23.98151266460502,
+          21.48595608626609,
+          21.023112804761745
+        ],
+        "scope": "Whole inferred limb including upper-leg/body blends; same absolute limit as final motion gate."
+      }
+    },
+    {
+      "root": "bone_16",
+      "distal_vertices": 291,
+      "cross_limb_weights": {
+        "passed": true,
+        "peak_pct": 0.054025364806875587,
+        "threshold_pct": 5.0,
+        "failed_vertices": []
+      },
+      "pose_deformation": {
+        "passed": true,
+        "peak_pct": 0.9623497512927903,
+        "threshold_pct": 25.0,
+        "worst_pose": "extension",
+        "worst_edge": [
+          3373,
+          4466
+        ],
+        "per_pose_peak_pct": [
+          0.000807136613434345,
+          0.000807136613434345,
+          0.000807136613434345,
+          0.000807136613434345,
+          0.3925816803030724,
+          0.4764863604398095,
+          0.32592442517094256,
+          0.000807136613434345,
+          0.000807136613434345,
+          0.000807136613434345,
+          0.7471428518969203,
+          0.6496132037058677,
+          0.5879142203482957,
+          0.8409903870140067,
+          0.9623497512927903,
+          0.5693582587608326
+        ],
+        "per_pose_p95_pct": [
+          0.00012498701123631043,
+          0.00012498701123631043,
+          0.00012498701123631043,
+          0.00012498701123631043,
+          0.07382902987646212,
+          0.0746922014810651,
+          0.053699999648292265,
+          0.00012498701123631043,
+          0.00012498701123631043,
+          0.00012498701123631043,
+          0.10629362442566728,
+          0.09706957763026322,
+          0.07750583687196055,
+          0.2372725422789418,
+          0.23336967958651444,
+          0.0697904631382539
+        ]
+      },
+      "full_limb_deformation": {
+        "passed": false,
+        "peak_pct": 412.5794103950221,
+        "threshold_pct": 25.0,
+        "worst_pose": "crouch",
+        "worst_edge": [
+          4641,
+          5946
+        ],
+        "per_pose_p95_pct": [
+          0.00025241697052424966,
+          0.0006365043450351498,
+          0.0006365043450351498,
+          0.00028492596070406334,
+          13.23668510260633,
+          13.268597089792602,
+          10.086798946771264,
+          0.00025241697052424966,
+          0.00025241697052424966,
+          0.00025241697052424966,
+          0.0428617818984456,
+          0.04902327225577156,
+          0.03158287461703771,
+          16.24868572327057,
+          15.79203129954205,
+          12.468677836864472
+        ],
+        "scope": "Whole inferred limb including upper-leg/body blends; same absolute limit as final motion gate."
+      }
+    },
+    {
+      "root": "bone_25",
+      "distal_vertices": 250,
+      "cross_limb_weights": {
+        "passed": true,
+        "peak_pct": 0.0,
+        "threshold_pct": 5.0,
+        "failed_vertices": []
+      },
+      "pose_deformation": {
+        "passed": true,
+        "peak_pct": 1.0400860438917414,
+        "threshold_pct": 25.0,
+        "worst_pose": "extension",
+        "worst_edge": [
+          56,
+          174
+        ],
+        "per_pose_peak_pct": [
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0006572340818911115,
+          0.0018855238870241209,
+          0.0008233417588487946,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.0013225483767809187,
+          0.4987292662510079,
+          1.0400860438917414,
+          0.0009376676824768282
+        ],
+        "per_pose_p95_pct": [
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00017855700069180353,
+          0.000482102072469903,
+          0.00017119478068705615,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.00031649403493094747,
+          0.04289891945425949,
+          0.03139621569354656,
+          0.0001829831342237131
+        ]
+      },
+      "full_limb_deformation": {
+        "passed": false,
+        "peak_pct": 490.0062957620498,
+        "threshold_pct": 25.0,
+        "worst_pose": "limb_2_extend",
+        "worst_edge": [
+          5883,
+          5940
+        ],
+        "per_pose_p95_pct": [
+          0.00029952103600794356,
+          0.00029952103600794356,
+          0.00029952103600794356,
+          0.00029952103600794356,
+          0.00029952103600794356,
+          0.00029952103600794356,
+          0.00029952103600794356,
+          22.53771300987472,
+          24.792712138331844,
+          16.532698154086216,
+          5.979198521878891,
+          9.338711802667287,
+          1.857052763543321,
+          19.28989984145968,
+          25.51675073281693,
+          22.764033527075984
+        ],
+        "scope": "Whole inferred limb including upper-leg/body blends; same absolute limit as final motion gate."
+      }
+    },
+    {
+      "root": "bone_30",
+      "distal_vertices": 339,
+      "cross_limb_weights": {
+        "passed": true,
+        "peak_pct": 0.0,
+        "threshold_pct": 5.0,
+        "failed_vertices": []
+      },
+      "pose_deformation": {
+        "passed": true,
+        "peak_pct": 1.090954013027856,
+        "threshold_pct": 25.0,
+        "worst_pose": "extension",
+        "worst_edge": [
+          300,
+          479
+        ],
+        "per_pose_peak_pct": [
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.001019182383532602,
+          0.0008536504738865247,
+          0.001738565748898857,
+          0.000933055768137514,
+          0.5143211041031659,
+          1.090954013027856,
+          0.0008093790219376729
+        ],
+        "per_pose_p95_pct": [
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00030512435756580004,
+          0.00015977100065733813,
+          0.00042398758569928125,
+          0.00020365486132267703,
+          0.020756426388028805,
+          0.020071800705301297,
+          0.00020838476540330195
+        ]
+      },
+      "full_limb_deformation": {
+        "passed": false,
+        "peak_pct": 61.3501045062341,
+        "threshold_pct": 25.0,
+        "worst_pose": "limb_3_extend",
+        "worst_edge": [
+          5891,
+          5908
+        ],
+        "per_pose_p95_pct": [
+          0.00035840057609925986,
+          0.00035840057609925986,
+          0.00035840057609925986,
+          0.00035840057609925986,
+          0.00035840057609925986,
+          0.00035840057609925986,
+          0.00035840057609925986,
+          2.0829237296679297,
+          2.3690633623416018,
+          0.16446971600010793,
+          13.429448048147005,
+          13.051384381055865,
+          16.024537231805372,
+          16.887141649867658,
+          19.371928521832807,
+          11.40325825784216
+        ],
+        "scope": "Whole inferred limb including upper-leg/body blends; same absolute limit as final motion gate."
+      }
+    }
+  ],
+  "motion_refit": {
+    "status": "needs_review",
+    "seconds": 306.7919039580156,
+    "failed_checks": [
+      "ground_penetration",
+      "abrupt_acceleration_pct_diag_per_second2",
+      "playback",
+      "bone_14/edge_strain_pct",
+      "bone_14/added_edge_strain_pct",
+      "bone_14/contact_slip_pct_diag_per_second",
+      "bone_14/sole_spread_pct_diag",
+      "bone_19/edge_strain_pct",
+      "bone_19/added_edge_strain_pct",
+      "bone_19/contact_slip_pct_diag_per_second",
+      "bone_19/sole_spread_pct_diag",
+      "bone_28/edge_strain_pct",
+      "bone_28/added_edge_strain_pct",
+      "bone_28/contact_slip_pct_diag_per_second",
+      "bone_28/sole_spread_pct_diag",
+      "bone_33/edge_strain_pct",
+      "bone_33/added_edge_strain_pct",
+      "bone_33/contact_slip_pct_diag_per_second",
+      "bone_33/sole_spread_pct_diag"
+    ],
+    "checks": {
+      "finite_motion": {
+        "passed": true
+      },
+      "ground_penetration": {
+        "passed": false,
+        "peak": 2.030175946051419,
+        "threshold": 0.05,
+        "worst_frame": 82,
+        "worst_seconds": 3.4166666666666665
+      },
+      "abrupt_acceleration_pct_diag_per_second2": {
+        "passed": false,
+        "peak": 3361.122058776104,
+        "threshold": 2000.0,
+        "worst_frame": 104,
+        "worst_seconds": 4.333333333333333
+      },
+      "rig_correspondence": {
+        "passed": true
+      },
+      "paw_regions": {
+        "passed": true,
+        "count": 4
+      },
+      "baseline_correspondence": {
+        "passed": true
+      },
+      "playback": {
+        "passed": false,
+        "hold_seconds": 1.0,
+        "peak_vertex_speed_pct_diag_per_second": 41.8577805358865,
+        "threshold_pct_diag_per_second": 1.0
+      },
+      "export_roundtrip": {
+        "passed": true,
+        "peak": 6.96710922056809e-05,
+        "threshold": 0.01,
+        "worst_frame": 115,
+        "worst_seconds": 4.791666666666667
+      },
+      "animation_present": {
+        "passed": true
+      }
+    },
+    "continuity": {
+      "intended": {
+        "passed": true,
+        "groups": 1836,
+        "peak_growth_pct_diag": 1.8947082014958213e-05,
+        "worst": {
+          "frame": 35,
+          "vertices": [
+            1969,
+            1985
+          ]
+        }
+      },
+      "ambiguous": {
+        "passed": true,
+        "groups": 205,
+        "peak_growth_pct_diag": 1.1344783855422308e-06,
+        "worst": {
+          "frame": 190,
+          "vertices": [
+            2554,
+            2555
+          ]
+        }
+      }
+    },
+    "limbs": [
+      {
+        "bone": "bone_14",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 648.4463484658422,
+            "threshold": 25.0,
+            "worst_frame": 47,
+            "worst_seconds": 1.9583333333333333
+          },
+          "added_edge_strain_pct": {
+            "passed": false,
+            "peak": 101.11184506259067,
+            "threshold": 5.0,
+            "worst_frame": 93,
+            "worst_seconds": 3.875
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 124.74671244191906,
+            "threshold": 5.0,
+            "worst_frame": 98,
+            "worst_seconds": 4.083333333333333
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 5.390293191933035,
+            "threshold": 1.0,
+            "worst_frame": 129,
+            "worst_seconds": 5.375
+          }
+        }
+      },
+      {
+        "bone": "bone_19",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 364.4964335750665,
+            "threshold": 25.0,
+            "worst_frame": 118,
+            "worst_seconds": 4.916666666666667
+          },
+          "added_edge_strain_pct": {
+            "passed": false,
+            "peak": 62.075401993424265,
+            "threshold": 5.0,
+            "worst_frame": 89,
+            "worst_seconds": 3.7083333333333335
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 75.3738953216358,
+            "threshold": 5.0,
+            "worst_frame": 118,
+            "worst_seconds": 4.916666666666667
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 5.165050156579389,
+            "threshold": 1.0,
+            "worst_frame": 113,
+            "worst_seconds": 4.708333333333333
+          }
+        }
+      },
+      {
+        "bone": "bone_28",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 443.2291753795691,
+            "threshold": 25.0,
+            "worst_frame": 120,
+            "worst_seconds": 5.0
+          },
+          "added_edge_strain_pct": {
+            "passed": false,
+            "peak": 194.78135371546583,
+            "threshold": 5.0,
+            "worst_frame": 103,
+            "worst_seconds": 4.291666666666667
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 74.14816753302419,
+            "threshold": 5.0,
+            "worst_frame": 116,
+            "worst_seconds": 4.833333333333333
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 2.5684362197130155,
+            "threshold": 1.0,
+            "worst_frame": 112,
+            "worst_seconds": 4.666666666666667
+          }
+        }
+      },
+      {
+        "bone": "bone_33",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 46.283300500432055,
+            "threshold": 25.0,
+            "worst_frame": 14,
+            "worst_seconds": 0.5833333333333334
+          },
+          "added_edge_strain_pct": {
+            "passed": false,
+            "peak": 48.430969602811864,
+            "threshold": 5.0,
+            "worst_frame": 101,
+            "worst_seconds": 4.208333333333333
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 38.576330798717876,
+            "threshold": 5.0,
+            "worst_frame": 132,
+            "worst_seconds": 5.5
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 4.320716226750191,
+            "threshold": 1.0,
+            "worst_frame": 131,
+            "worst_seconds": 5.458333333333333
+          }
+        }
+      }
+    ]
+  },
+  "motion_guard": {
+    "status": "needs_review",
+    "seconds": 25.722299833025318,
+    "failed_checks": [
+      "ground_penetration",
+      "abrupt_acceleration_pct_diag_per_second2",
+      "bone_14/edge_strain_pct",
+      "bone_14/sole_spread_pct_diag",
+      "bone_19/edge_strain_pct",
+      "bone_28/edge_strain_pct",
+      "bone_33/edge_strain_pct"
+    ],
+    "checks": {
+      "finite_motion": {
+        "passed": true
+      },
+      "ground_penetration": {
+        "passed": false,
+        "peak": 0.07068120028870253,
+        "threshold": 0.05,
+        "worst_frame": 24,
+        "worst_seconds": 1.0
+      },
+      "abrupt_acceleration_pct_diag_per_second2": {
+        "passed": false,
+        "peak": 11605.848864480526,
+        "threshold": 2000.0,
+        "worst_frame": 66,
+        "worst_seconds": 2.75
+      },
+      "rig_correspondence": {
+        "passed": true
+      },
+      "paw_regions": {
+        "passed": true,
+        "count": 4
+      },
+      "playback": {
+        "passed": true,
+        "hold_seconds": 1.0,
+        "peak_vertex_speed_pct_diag_per_second": 0.0005039255876502315,
+        "threshold_pct_diag_per_second": 1.0
+      },
+      "export_roundtrip": {
+        "passed": true,
+        "peak": 7.935986650409177e-05,
+        "threshold": 0.01,
+        "worst_frame": 54,
+        "worst_seconds": 2.25
+      },
+      "animation_present": {
+        "passed": true
+      }
+    },
+    "continuity": {
+      "intended": {
+        "passed": true,
+        "groups": 1836,
+        "peak_growth_pct_diag": 1.7579562992546207e-05,
+        "worst": {
+          "frame": 67,
+          "vertices": [
+            1909,
+            3977
+          ]
+        }
+      },
+      "ambiguous": {
+        "passed": true,
+        "groups": 205,
+        "peak_growth_pct_diag": 6.925359404069769e-07,
+        "worst": {
+          "frame": 9,
+          "vertices": [
+            2554,
+            2555
+          ]
+        }
+      }
+    },
+    "limbs": [
+      {
+        "bone": "bone_14",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 37.98534348417586,
+            "threshold": 25.0,
+            "worst_frame": 110,
+            "worst_seconds": 4.583333333333333
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 3.227338305051424,
+            "threshold": 5.0,
+            "worst_frame": 126,
+            "worst_seconds": 5.25
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 1.120128404279626,
+            "threshold": 1.0,
+            "worst_frame": 23,
+            "worst_seconds": 0.9583333333333334
+          }
+        }
+      },
+      {
+        "bone": "bone_19",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 41.1806388107822,
+            "threshold": 25.0,
+            "worst_frame": 50,
+            "worst_seconds": 2.0833333333333335
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 3.5016030740888584,
+            "threshold": 5.0,
+            "worst_frame": 101,
+            "worst_seconds": 4.208333333333333
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.8341686521836644,
+            "threshold": 1.0,
+            "worst_frame": 83,
+            "worst_seconds": 3.4583333333333335
+          }
+        }
+      },
+      {
+        "bone": "bone_28",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 37.37321438973562,
+            "threshold": 25.0,
+            "worst_frame": 26,
+            "worst_seconds": 1.0833333333333333
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 2.9787817484163965,
+            "threshold": 5.0,
+            "worst_frame": 13,
+            "worst_seconds": 0.5416666666666666
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.5377543906568465,
+            "threshold": 1.0,
+            "worst_frame": 26,
+            "worst_seconds": 1.0833333333333333
+          }
+        }
+      },
+      {
+        "bone": "bone_33",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 42.206957281088805,
+            "threshold": 25.0,
+            "worst_frame": 22,
+            "worst_seconds": 0.9166666666666666
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 2.347981551864876,
+            "threshold": 5.0,
+            "worst_frame": 127,
+            "worst_seconds": 5.291666666666667
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.7933791021404599,
+            "threshold": 1.0,
+            "worst_frame": 25,
+            "worst_seconds": 1.0416666666666667
+          }
+        }
+      }
+    ]
+  },
+  "retained_candidate": {
+    "status": "needs_review",
+    "seconds": 24.235918458958622,
+    "failed_checks": [
+      "bone_14/edge_strain_pct",
+      "bone_14/contact_slip_pct_diag_per_second",
+      "bone_14/sole_spread_pct_diag",
+      "bone_19/edge_strain_pct",
+      "bone_28/edge_strain_pct",
+      "bone_33/edge_strain_pct"
+    ],
+    "checks": {
+      "finite_motion": {
+        "passed": true
+      },
+      "ground_penetration": {
+        "passed": true,
+        "peak": 0.0,
+        "threshold": 0.05,
+        "worst_frame": 0,
+        "worst_seconds": 0.0
+      },
+      "abrupt_acceleration_pct_diag_per_second2": {
+        "passed": true,
+        "peak": 1813.3408762884092,
+        "threshold": 2000.0,
+        "worst_frame": 80,
+        "worst_seconds": 3.3333333333333335
+      },
+      "rig_correspondence": {
+        "passed": true
+      },
+      "paw_regions": {
+        "passed": true,
+        "count": 4
+      },
+      "playback": {
+        "passed": true,
+        "hold_seconds": 1.0,
+        "peak_vertex_speed_pct_diag_per_second": 0.0003160241758871765,
+        "threshold_pct_diag_per_second": 1.0
+      },
+      "export_roundtrip": {
+        "passed": true,
+        "peak": 6.974503048695624e-05,
+        "threshold": 0.01,
+        "worst_frame": 48,
+        "worst_seconds": 2.0
+      },
+      "animation_present": {
+        "passed": true
+      }
+    },
+    "continuity": {
+      "intended": {
+        "passed": true,
+        "groups": 1836,
+        "peak_growth_pct_diag": 1.512558249256202e-05,
+        "worst": {
+          "frame": 60,
+          "vertices": [
+            1909,
+            3977
+          ]
+        }
+      },
+      "ambiguous": {
+        "passed": true,
+        "groups": 205,
+        "peak_growth_pct_diag": 1.2657753997611659e-06,
+        "worst": {
+          "frame": 21,
+          "vertices": [
+            2554,
+            2555
+          ]
+        }
+      }
+    },
+    "limbs": [
+      {
+        "bone": "bone_14",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 45.12766562061241,
+            "threshold": 25.0,
+            "worst_frame": 109,
+            "worst_seconds": 4.541666666666667
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": false,
+            "peak": 6.704652415370144,
+            "threshold": 5.0,
+            "worst_frame": 109,
+            "worst_seconds": 4.541666666666667
+          },
+          "sole_spread_pct_diag": {
+            "passed": false,
+            "peak": 1.1101749465127002,
+            "threshold": 1.0,
+            "worst_frame": 83,
+            "worst_seconds": 3.4583333333333335
+          }
+        }
+      },
+      {
+        "bone": "bone_19",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 37.83921315562699,
+            "threshold": 25.0,
+            "worst_frame": 65,
+            "worst_seconds": 2.7083333333333335
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 1.0865679342296337,
+            "threshold": 5.0,
+            "worst_frame": 19,
+            "worst_seconds": 0.7916666666666666
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.8776638514900355,
+            "threshold": 1.0,
+            "worst_frame": 83,
+            "worst_seconds": 3.4583333333333335
+          }
+        }
+      },
+      {
+        "bone": "bone_28",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 39.1597687604085,
+            "threshold": 25.0,
+            "worst_frame": 63,
+            "worst_seconds": 2.625
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 3.198724054190364,
+            "threshold": 5.0,
+            "worst_frame": 15,
+            "worst_seconds": 0.625
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.5791662483246405,
+            "threshold": 1.0,
+            "worst_frame": 114,
+            "worst_seconds": 4.75
+          }
+        }
+      },
+      {
+        "bone": "bone_33",
+        "checks": {
+          "deformation_coverage": {
+            "passed": true
+          },
+          "edge_strain_pct": {
+            "passed": false,
+            "peak": 40.69311571658357,
+            "threshold": 25.0,
+            "worst_frame": 83,
+            "worst_seconds": 3.4583333333333335
+          },
+          "contact_slip_pct_diag_per_second": {
+            "passed": true,
+            "peak": 1.8734276607116276,
+            "threshold": 5.0,
+            "worst_frame": 87,
+            "worst_seconds": 3.625
+          },
+          "sole_spread_pct_diag": {
+            "passed": true,
+            "peak": 0.895316660105217,
+            "threshold": 1.0,
+            "worst_frame": 25,
+            "worst_seconds": 1.0416666666666667
+          }
+        }
+      }
+    ]
+  },
+  "rejected_trials": [
+    "segment_trial",
+    "smooth_trial",
+    "motion_guard_final (not used; concurrent superseded attempt)"
+  ],
+  "artifacts": {
+    "experiments/out/goat_surface_repair/rigged.glb": "3f2f1b7793ac5cf471fc1e8782721e1c588408fc43ff76c2ada9493f7a4ec609",
+    "experiments/out/goat_surface_repair/motion_guard_polish/animated.glb": "a0c711f4ef533c34edde6d4a25adef09c798f817d93b1af72bc4e31e5d0b4eaa",
+    "experiments/out/goat_surface_repair/review/comparison.png": "1f904b739560c06307a73232c72c01806b352f6d012a2d2b9bad018e58af4206"
+  },
+  "tests_passed": 84,
+  "defaults_changed": "Rig and final-motion checks extended; no automatic postprocessor or motion repair enabled.",
+  "gpu_status": "EXITED"
+}

@@ -1,0 +1,10 @@
+{
+  "python": "/path/to/mocapanything-venv/bin/python",
+  "upstream": "/path/to/MoCapAnything",
+  "models": "/path/to/models",
+  "device": "auto",
+  "frames": 64,
+  "foreground": "rmbg",
+  "reference_view": "three_quarter",
+  "decoder": "geometric"
+}

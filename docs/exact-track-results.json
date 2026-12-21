@@ -1,0 +1,772 @@
+{
+  "experiment": "Exact-track fox solver diagnostic",
+  "purpose": "Separate observation error, solver penalties/convergence, and foot-lock cleanup using oracle 2D projections.",
+  "source_benchmark": "docs/sv4d-fox-benchmark.md",
+  "protocol": {
+    "frames": 21,
+    "fps": 12,
+    "scored_frames_zero_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "source_queries": 881,
+    "opposite_queries": 911,
+    "camera_weights": [
+      1,
+      0.5
+    ],
+    "masked": "Keep original tracker visibility, observation mask, and 0.3 occlusion floor; replace all coordinates with exact projections.",
+    "full": "Same vertex IDs, but all visibility and observation masks set to one, including occluded points.",
+    "initialization": "Rest pose; native pose parameters are never passed to a solve.",
+    "data_only": "Zero smoothness, rest-pose, twist, floor, depth and learned-hinge penalties. Retain Huber reprojection, original view weights, and shared pass-2 reweighting.",
+    "cleanup": "Shared foot-lock cleanup; inferred root travel removed for in-place scoring.",
+    "production_changes": false,
+    "cloud_calls": false
+  },
+  "cases": {
+    "single_masked": {
+      "seconds": 6.835501875029877,
+      "protocol": {
+        "views": [
+          "source"
+        ],
+        "all_queries_visible": false,
+        "solve_kwargs": {},
+        "counts": [
+          881
+        ],
+        "iterations": 300,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.3928571428571428,
+        "belt_speed_diag_per_s": 0.6878373052277023,
+        "travel_diag": 1.200737140741326,
+        "slide_before_pct_diag_per_frame": 6.218009319432309,
+        "slide_after_root_motion": 2.4526895636069876,
+        "slide_after_lock": 0.28069776109839056,
+        "lock_reproj_px_median": 1.2935257753453504,
+        "anchored_segments": 9
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 2.068342313357663,
+        "far_limb_error_pct_diag": 2.3334706147030695,
+        "near_limb_error_pct_diag": 2.0820662323087764,
+        "far_hind_error_pct_diag": 1.870351758699581,
+        "far_front_error_pct_diag": 2.673882765269737,
+        "paws_error_pct_diag": 2.522121149984857,
+        "views": [
+          {
+            "exact_track_median_px": 1.3137382059051752,
+            "exact_track_mean_px": 1.8351444316328824
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 2.080119767242444,
+        "far_limb_error_pct_diag": 2.29578661748807,
+        "near_limb_error_pct_diag": 2.0492819730996437,
+        "far_hind_error_pct_diag": 1.812373976264422,
+        "far_front_error_pct_diag": 2.651115567447333,
+        "paws_error_pct_diag": 2.4871212359965584,
+        "views": [
+          {
+            "exact_track_median_px": 1.332121058956244,
+            "exact_track_mean_px": 1.8705908274305276
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 2.135744355421011,
+        "far_limb_error_pct_diag": 2.4108462244284397,
+        "near_limb_error_pct_diag": 2.0965722318974276,
+        "far_hind_error_pct_diag": 2.308994982893093,
+        "far_front_error_pct_diag": 2.485711239574079,
+        "paws_error_pct_diag": 2.7423016897863635,
+        "views": [
+          {
+            "exact_track_median_px": 1.5200950763856702,
+            "exact_track_mean_px": 2.3136635823146783
+          }
+        ]
+      }
+    },
+    "two_masked": {
+      "seconds": 12.472013082995545,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": false,
+        "solve_kwargs": {},
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 300,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.38095238095238093,
+        "belt_speed_diag_per_s": 0.6894352339325025,
+        "travel_diag": 1.206365154326286,
+        "slide_before_pct_diag_per_frame": 6.155655233525749,
+        "slide_after_root_motion": 1.717758670632918,
+        "slide_after_lock": 0.2232512232973576,
+        "lock_reproj_px_median": 1.2089394210360709,
+        "anchored_segments": 9
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 1.2509436169498058,
+        "far_limb_error_pct_diag": 1.7280969863891191,
+        "near_limb_error_pct_diag": 1.3785192596546987,
+        "far_hind_error_pct_diag": 1.469218082009359,
+        "far_front_error_pct_diag": 1.9183840443092848,
+        "paws_error_pct_diag": 1.9267652873129053,
+        "views": [
+          {
+            "exact_track_median_px": 1.5937835456100633,
+            "exact_track_mean_px": 2.193928463962011
+          },
+          {
+            "exact_track_median_px": 3.1876379204989034,
+            "exact_track_mean_px": 4.508248460683181
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 1.2578962157168074,
+        "far_limb_error_pct_diag": 1.7523217347896582,
+        "near_limb_error_pct_diag": 1.2827767149546987,
+        "far_hind_error_pct_diag": 1.5226124157043228,
+        "far_front_error_pct_diag": 1.9211679009549476,
+        "paws_error_pct_diag": 1.888227332778685,
+        "views": [
+          {
+            "exact_track_median_px": 1.5215807527494052,
+            "exact_track_mean_px": 2.1915787703887877
+          },
+          {
+            "exact_track_median_px": 3.1273775278790934,
+            "exact_track_mean_px": 4.74721618824996
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 1.3137488074280053,
+        "far_limb_error_pct_diag": 1.8055775580751507,
+        "near_limb_error_pct_diag": 1.4586735887663171,
+        "far_hind_error_pct_diag": 1.6586651141209672,
+        "far_front_error_pct_diag": 1.9135644826910463,
+        "paws_error_pct_diag": 2.050839348598139,
+        "views": [
+          {
+            "exact_track_median_px": 1.7755693767008398,
+            "exact_track_mean_px": 2.5444878410379026
+          },
+          {
+            "exact_track_median_px": 3.2759525281205324,
+            "exact_track_mean_px": 4.903693414454213
+          }
+        ]
+      }
+    },
+    "two_full": {
+      "seconds": 11.857868790975772,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": true,
+        "solve_kwargs": {},
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 300,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.3928571428571428,
+        "belt_speed_diag_per_s": 0.6557019652802413,
+        "travel_diag": 1.1468870932311444,
+        "slide_before_pct_diag_per_frame": 5.9496050517826005,
+        "slide_after_root_motion": 1.7569580211192666,
+        "slide_after_lock": 0.24430332947996258,
+        "lock_reproj_px_median": 1.5263066862316783,
+        "anchored_segments": 9
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 1.2341583203267312,
+        "far_limb_error_pct_diag": 1.710349160857997,
+        "near_limb_error_pct_diag": 1.2413214742269165,
+        "far_hind_error_pct_diag": 1.409939939415555,
+        "far_front_error_pct_diag": 1.9311627766191075,
+        "paws_error_pct_diag": 1.7332147762065901,
+        "views": [
+          {
+            "exact_track_median_px": 2.092929952283105,
+            "exact_track_mean_px": 2.847171902370956
+          },
+          {
+            "exact_track_median_px": 3.8084628883203546,
+            "exact_track_mean_px": 5.457499844217078
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 1.2552406394477575,
+        "far_limb_error_pct_diag": 1.704541608262487,
+        "near_limb_error_pct_diag": 1.2128081575795087,
+        "far_hind_error_pct_diag": 1.4496925204697173,
+        "far_front_error_pct_diag": 1.8918665787768303,
+        "paws_error_pct_diag": 1.6828636175953318,
+        "views": [
+          {
+            "exact_track_median_px": 2.089973973118898,
+            "exact_track_mean_px": 2.9231956722925427
+          },
+          {
+            "exact_track_median_px": 3.8315062194101417,
+            "exact_track_mean_px": 5.64373661040944
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 1.3016917619484727,
+        "far_limb_error_pct_diag": 1.7766699961208638,
+        "near_limb_error_pct_diag": 1.3236955390240668,
+        "far_hind_error_pct_diag": 1.687743007555921,
+        "far_front_error_pct_diag": 1.8420351330147533,
+        "paws_error_pct_diag": 1.8510501101011032,
+        "views": [
+          {
+            "exact_track_median_px": 2.296380723669893,
+            "exact_track_mean_px": 3.3312980601757913
+          },
+          {
+            "exact_track_median_px": 4.070811835876582,
+            "exact_track_mean_px": 5.873884697238445
+          }
+        ]
+      }
+    },
+    "two_full_free_root": {
+      "seconds": 11.583382042008452,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": true,
+        "solve_kwargs": {
+          "w_root": 0.0
+        },
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 300,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.38095238095238093,
+        "belt_speed_diag_per_s": 0.6556622651266679,
+        "travel_diag": 1.1469458609813672,
+        "slide_before_pct_diag_per_frame": 5.935320594107961,
+        "slide_after_root_motion": 1.8054803553372492,
+        "slide_after_lock": 0.21415951365595925,
+        "lock_reproj_px_median": 1.2881334092255636,
+        "anchored_segments": 9
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 0.9553400845359873,
+        "far_limb_error_pct_diag": 1.5864283008554343,
+        "near_limb_error_pct_diag": 1.124820775499942,
+        "far_hind_error_pct_diag": 1.2058897501261139,
+        "far_front_error_pct_diag": 1.866140397972713,
+        "paws_error_pct_diag": 1.7000932554344903,
+        "views": [
+          {
+            "exact_track_median_px": 1.7363773349237872,
+            "exact_track_mean_px": 2.571991830264473
+          },
+          {
+            "exact_track_median_px": 2.6267249223036737,
+            "exact_track_mean_px": 4.293690597326667
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 0.9414488787582777,
+        "far_limb_error_pct_diag": 1.603342589837776,
+        "near_limb_error_pct_diag": 1.1370260828370402,
+        "far_hind_error_pct_diag": 1.1945760881116207,
+        "far_front_error_pct_diag": 1.9038034372604205,
+        "paws_error_pct_diag": 1.7248661186180068,
+        "views": [
+          {
+            "exact_track_median_px": 1.7107200182351443,
+            "exact_track_mean_px": 2.674788540741334
+          },
+          {
+            "exact_track_median_px": 2.621958326741093,
+            "exact_track_mean_px": 4.2898322639445166
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 0.9848023469771974,
+        "far_limb_error_pct_diag": 1.6407655709972566,
+        "near_limb_error_pct_diag": 1.2750888919817966,
+        "far_hind_error_pct_diag": 1.348400414988541,
+        "far_front_error_pct_diag": 1.8556664549010993,
+        "paws_error_pct_diag": 1.8627410042048147,
+        "views": [
+          {
+            "exact_track_median_px": 1.7989421416206781,
+            "exact_track_mean_px": 3.0376804653693124
+          },
+          {
+            "exact_track_median_px": 2.7807683560592737,
+            "exact_track_mean_px": 4.508659646784394
+          }
+        ]
+      }
+    },
+    "two_full_data_only": {
+      "seconds": 9.962200374982785,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": true,
+        "solve_kwargs": {
+          "w_smooth": 0.0,
+          "w_prior": 0.0,
+          "w_twist": 0.0,
+          "w_floor": 0.0,
+          "w_depth": 0.0
+        },
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 300,
+        "hinge_weight": 0.0,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.4880952380952381,
+        "belt_speed_diag_per_s": 0.6254127900507461,
+        "travel_diag": 1.0944702173713377,
+        "slide_before_pct_diag_per_frame": 5.517968272689756,
+        "slide_after_root_motion": 1.5959193902349438,
+        "slide_after_lock": 0.17892714224066475,
+        "lock_reproj_px_median": 0.4478472379549465,
+        "anchored_segments": 10
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 0.2743705850092685,
+        "far_limb_error_pct_diag": 0.2501288572915171,
+        "near_limb_error_pct_diag": 0.24563084886158457,
+        "far_hind_error_pct_diag": 0.24627387459948882,
+        "far_front_error_pct_diag": 0.252962434313008,
+        "paws_error_pct_diag": 0.22678001757286928,
+        "views": [
+          {
+            "exact_track_median_px": 0.32788222137612266,
+            "exact_track_mean_px": 0.5798265804846526
+          },
+          {
+            "exact_track_median_px": 0.43103304957547606,
+            "exact_track_mean_px": 0.8614969072334661
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 0.27840531685333253,
+        "far_limb_error_pct_diag": 0.2522729119820517,
+        "near_limb_error_pct_diag": 0.2461661796595947,
+        "far_hind_error_pct_diag": 0.25041145215988664,
+        "far_front_error_pct_diag": 0.25364116450090807,
+        "paws_error_pct_diag": 0.22775335244869535,
+        "views": [
+          {
+            "exact_track_median_px": 0.33473596402201494,
+            "exact_track_mean_px": 0.5834584433153142
+          },
+          {
+            "exact_track_median_px": 0.4407709378679694,
+            "exact_track_mean_px": 0.8857691156030335
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 0.3425952225673466,
+        "far_limb_error_pct_diag": 0.3774397804571139,
+        "near_limb_error_pct_diag": 0.4255011535189695,
+        "far_hind_error_pct_diag": 0.4957692805725031,
+        "far_front_error_pct_diag": 0.2904625410560585,
+        "paws_error_pct_diag": 0.5990639066602957,
+        "views": [
+          {
+            "exact_track_median_px": 0.4417393369994097,
+            "exact_track_mean_px": 0.9797173982090136
+          },
+          {
+            "exact_track_median_px": 0.5570278508353362,
+            "exact_track_mean_px": 1.2257474107153328
+          }
+        ]
+      }
+    },
+    "two_full_data_only_1000": {
+      "seconds": 24.956373291963246,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": true,
+        "solve_kwargs": {
+          "w_smooth": 0.0,
+          "w_prior": 0.0,
+          "w_twist": 0.0,
+          "w_floor": 0.0,
+          "w_depth": 0.0
+        },
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 1000,
+        "hinge_weight": 0.0,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.4880952380952381,
+        "belt_speed_diag_per_s": 0.6256717104909446,
+        "travel_diag": 1.094924002633063,
+        "slide_before_pct_diag_per_frame": 5.519001849218877,
+        "slide_after_root_motion": 1.5997971625468514,
+        "slide_after_lock": 0.1756461998092979,
+        "lock_reproj_px_median": 0.18272918197318988,
+        "anchored_segments": 10
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 0.011394544346743833,
+        "far_limb_error_pct_diag": 0.007527393787689896,
+        "near_limb_error_pct_diag": 0.004213243668242802,
+        "far_hind_error_pct_diag": 0.01569466847750076,
+        "far_front_error_pct_diag": 0.001524097861846017,
+        "paws_error_pct_diag": 0.00270652682652137,
+        "views": [
+          {
+            "exact_track_median_px": 0.00569014708554702,
+            "exact_track_mean_px": 0.015808235855404577
+          },
+          {
+            "exact_track_median_px": 0.0068396388178743085,
+            "exact_track_mean_px": 0.024313422695202872
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 0.011394544346743833,
+        "far_limb_error_pct_diag": 0.007527393787689896,
+        "near_limb_error_pct_diag": 0.004213243668242802,
+        "far_hind_error_pct_diag": 0.01569466847750076,
+        "far_front_error_pct_diag": 0.001524097861846017,
+        "paws_error_pct_diag": 0.00270652682652137,
+        "views": [
+          {
+            "exact_track_median_px": 0.00569014708554702,
+            "exact_track_mean_px": 0.015808235855404577
+          },
+          {
+            "exact_track_median_px": 0.0068396388178743085,
+            "exact_track_mean_px": 0.024313422695202872
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 0.20066828578874804,
+        "far_limb_error_pct_diag": 0.2666169208782187,
+        "near_limb_error_pct_diag": 0.32635122694099483,
+        "far_hind_error_pct_diag": 0.362980427616386,
+        "far_front_error_pct_diag": 0.1957856253270873,
+        "paws_error_pct_diag": 0.5035501303798123,
+        "views": [
+          {
+            "exact_track_median_px": 0.17846172491952617,
+            "exact_track_mean_px": 0.7014796833319755
+          },
+          {
+            "exact_track_median_px": 0.23488134266114025,
+            "exact_track_mean_px": 0.8378630611440074
+          }
+        ]
+      }
+    },
+    "two_full_1000": {
+      "seconds": 33.046057915955316,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": true,
+        "solve_kwargs": {},
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 1000,
+        "hinge_weight": 2.0,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.3928571428571428,
+        "belt_speed_diag_per_s": 0.6553137463190362,
+        "travel_diag": 1.1462019036497877,
+        "slide_before_pct_diag_per_frame": 5.921323959007573,
+        "slide_after_root_motion": 1.731895484162032,
+        "slide_after_lock": 0.2393193652839596,
+        "lock_reproj_px_median": 1.4907705970528176,
+        "anchored_segments": 9
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 1.1893827414651665,
+        "far_limb_error_pct_diag": 1.6688590727577208,
+        "near_limb_error_pct_diag": 1.208761231564534,
+        "far_hind_error_pct_diag": 1.3974903314062572,
+        "far_front_error_pct_diag": 1.8683266946058055,
+        "paws_error_pct_diag": 1.7000698230796616,
+        "views": [
+          {
+            "exact_track_median_px": 2.0579625372780335,
+            "exact_track_mean_px": 2.8335690423854536
+          },
+          {
+            "exact_track_median_px": 3.615009981471119,
+            "exact_track_mean_px": 5.25521335600048
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 1.2109893690343587,
+        "far_limb_error_pct_diag": 1.6659634301892359,
+        "near_limb_error_pct_diag": 1.1791810571483794,
+        "far_hind_error_pct_diag": 1.4401071063214277,
+        "far_front_error_pct_diag": 1.8319774802117272,
+        "paws_error_pct_diag": 1.6648777848693397,
+        "views": [
+          {
+            "exact_track_median_px": 2.112949898945919,
+            "exact_track_mean_px": 2.9415931969586184
+          },
+          {
+            "exact_track_median_px": 3.633659837772447,
+            "exact_track_mean_px": 5.37867529482563
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 1.267906569511195,
+        "far_limb_error_pct_diag": 1.7581615778862538,
+        "near_limb_error_pct_diag": 1.2966035881775744,
+        "far_hind_error_pct_diag": 1.6863109567538188,
+        "far_front_error_pct_diag": 1.810974854957958,
+        "paws_error_pct_diag": 1.8501925638654653,
+        "views": [
+          {
+            "exact_track_median_px": 2.315230991650621,
+            "exact_track_mean_px": 3.3553118819503998
+          },
+          {
+            "exact_track_median_px": 3.8805706542744147,
+            "exact_track_mean_px": 5.667005217412045
+          }
+        ]
+      }
+    },
+    "two_masked_data_only_1000": {
+      "seconds": 22.984277624986134,
+      "protocol": {
+        "views": [
+          "source",
+          "true180"
+        ],
+        "all_queries_visible": false,
+        "solve_kwargs": {
+          "w_smooth": 0.0,
+          "w_prior": 0.0,
+          "w_twist": 0.0,
+          "w_floor": 0.0,
+          "w_depth": 0.0
+        },
+        "counts": [
+          881,
+          911
+        ],
+        "iterations": 1000,
+        "hinge_weight": 0.0,
+        "initialization": "rest pose; no native motion initialization"
+      },
+      "cleanup": {
+        "feet": 4,
+        "mode": "lock",
+        "stance_fraction": 0.4880952380952381,
+        "belt_speed_diag_per_s": 0.6284735633325302,
+        "travel_diag": 1.0997953657711355,
+        "slide_before_pct_diag_per_frame": 5.553233538249936,
+        "slide_after_root_motion": 1.6223410559758462,
+        "slide_after_lock": 0.133912037665051,
+        "lock_reproj_px_median": 0.19134856574911543,
+        "anchored_segments": 10
+      },
+      "pass1": {
+        "vertex_error_pct_diag": 0.02101574852820431,
+        "far_limb_error_pct_diag": 0.03871637905863223,
+        "near_limb_error_pct_diag": 0.0045451036341954045,
+        "far_hind_error_pct_diag": 0.08417199695742035,
+        "far_front_error_pct_diag": 0.005304557355249522,
+        "paws_error_pct_diag": 0.04665670247071244,
+        "views": [
+          {
+            "exact_track_median_px": 0.005837434607007848,
+            "exact_track_mean_px": 0.020394139075413282
+          },
+          {
+            "exact_track_median_px": 0.008102705017998176,
+            "exact_track_mean_px": 0.03745616656205963
+          }
+        ]
+      },
+      "pass2": {
+        "vertex_error_pct_diag": 0.020743292807466642,
+        "far_limb_error_pct_diag": 0.03991682494358966,
+        "near_limb_error_pct_diag": 0.003982148169058445,
+        "far_hind_error_pct_diag": 0.08461250652617763,
+        "far_front_error_pct_diag": 0.007063588908524993,
+        "paws_error_pct_diag": 0.04808508995535529,
+        "views": [
+          {
+            "exact_track_median_px": 0.005665350351461053,
+            "exact_track_mean_px": 0.020313252443124534
+          },
+          {
+            "exact_track_median_px": 0.008435265952125072,
+            "exact_track_mean_px": 0.03754557719269415
+          }
+        ]
+      },
+      "cleaned": {
+        "vertex_error_pct_diag": 0.2184036690503991,
+        "far_limb_error_pct_diag": 0.3267035755999926,
+        "near_limb_error_pct_diag": 0.3375526271295036,
+        "far_hind_error_pct_diag": 0.4849096225330794,
+        "far_front_error_pct_diag": 0.2104153701619971,
+        "paws_error_pct_diag": 0.5726599780706823,
+        "views": [
+          {
+            "exact_track_median_px": 0.18744257657314464,
+            "exact_track_mean_px": 0.5491444150873146
+          },
+          {
+            "exact_track_median_px": 0.24329797577662896,
+            "exact_track_mean_px": 0.7107169036366943
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "representability": {
+      "mean_vertex_error_pct_diag": 7.929028414060663e-06,
+      "max_vertex_error_pct_diag": 2.5628252226386982e-05,
+      "native_hip_translation_mapped_to_root": true,
+      "note": "GT pose parameters used only for this check, never to initialize a reconstruction.",
+      "native_min_z": -1.9672108888626099,
+      "rest_floor_z": -0.12177858501672745
+    },
+    "bake": {
+      "default/v0": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.859718793647121e-05
+      },
+      "data_only/v0": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.6969593399060566e-05
+      },
+      "cleanup/v0": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.458198871728273e-05
+      },
+      "default/v180": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.859718793647121e-05
+      },
+      "data_only/v180": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.6969593399060566e-05
+      },
+      "cleanup/v180": {
+        "frames": 21,
+        "vertices": 1728,
+        "max_bake_error_pct_diag": 3.458198871728273e-05
+      }
+    },
+    "reimport": {
+      "frames": 21,
+      "vertices": 1728,
+      "bones": 24,
+      "materials": 1,
+      "animations": 1,
+      "max_vertex_difference_pct_diag": 4.456117676454596e-05,
+      "time_mapping": "GLB 1/12..21/12 seconds; Blender 24 fps frames 2,4,...42"
+    }
+  },
+  "comparison_video": "experiments/out/exact_tracks/review/comparison.mp4"
+}

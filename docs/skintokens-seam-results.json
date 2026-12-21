@@ -1,0 +1,304 @@
+{
+  "new_predictions": 0,
+  "direct_row_mapping": {
+    "max_world_error": 3.783537186621469e-07,
+    "same_triangle_vertex_sets": true
+  },
+  "topology": {
+    "render_vertices": 7977,
+    "rigging_vertices": 7177,
+    "triangles": 8133,
+    "joined_edge_pairs": 488,
+    "seam_groups": 735,
+    "vertices_in_seam_groups": 1535,
+    "components_before": 333,
+    "components_after": 115,
+    "max_input_weight_change": 1.1102230246251565e-16,
+    "triangle_positions_identical": true
+  },
+  "remote": {
+    "new_predictions": 0,
+    "voxel_resolution": 196,
+    "raw_sha256": "ac100291de53173dbc79efb4664e4c7e25662befcaae8e14a9b3b1c71f4bb937",
+    "surface_sha256": "301b40b94902d38ca6b714691ee3795c0c3876f768c6b155c056408a54f1328c",
+    "upstream_commit": "273b691d35989d71cd17ff2895fdc735097b92d1",
+    "upstream_status": "",
+    "source_hashes": {
+      "src/data/vertex_group.py": "380dea2c87bf2e4bc3882e86e46961facf57d727f161186eeb935d747c22ed10",
+      "src/rig_package/info/asset.py": "00c58a997c11334ecebb11fc6cd6bb3ba443737805cfa3ad97ef7259826a2814"
+    },
+    "variants": {
+      "control": {
+        "seconds": 1.6721407994627953,
+        "sha256": "93399f84c109b7f969fddfb8bbea7bfd3d687d70f5f061b75ce059f82faf0dc2"
+      },
+      "seam": {
+        "seconds": 1.4943352099508047,
+        "sha256": "5e5ad57c120bf4436cdd7fcce17de8e60f2ebc1b8c06bd661a21dfc04d39e6bc"
+      }
+    },
+    "control_vs_saved_post_max_weight_difference": 0.0,
+    "complete": true
+  },
+  "variants": {
+    "raw_direct": {
+      "status": "needs_review",
+      "failed_checks": [
+        "bone_11/cross_limb_weights",
+        "bone_11/pose_deformation",
+        "bone_16/cross_limb_weights",
+        "bone_16/pose_deformation"
+      ],
+      "fixed_raw_regions_and_poses": [
+        {
+          "root": "bone_11",
+          "distal_vertices": 358,
+          "cross_limb_weight_peak_pct": 15.497066080570221,
+          "edge_strain_peak_pct": 266.520207096026
+        },
+        {
+          "root": "bone_16",
+          "distal_vertices": 267,
+          "cross_limb_weight_peak_pct": 20.882636308670044,
+          "edge_strain_peak_pct": 211.36280460820674
+        },
+        {
+          "root": "bone_25",
+          "distal_vertices": 246,
+          "cross_limb_weight_peak_pct": 0.19877254962921143,
+          "edge_strain_peak_pct": 13.139105381440785
+        },
+        {
+          "root": "bone_30",
+          "distal_vertices": 332,
+          "cross_limb_weight_peak_pct": 0.08867671713232994,
+          "edge_strain_peak_pct": 12.262716129411743
+        }
+      ],
+      "surface_preservation": {
+        "geometry_normals_uv_color_identical": true,
+        "indices_identical": true,
+        "material_definitions_identical": true,
+        "embedded_image_bytes_identical": true,
+        "images": 1
+      },
+      "max_export_weight_error": 1.0119704019206921e-07,
+      "all_coincident_vertices": {
+        "groups": 1223,
+        "groups_weight_disagreement_over_1pct": 0,
+        "max_weight_disagreement": 0.0,
+        "max_probe_separation_pct_diag": 0.0
+      },
+      "authorized_seams": {
+        "groups": 735,
+        "groups_weight_disagreement_over_1pct": 0,
+        "max_weight_disagreement": 0.0,
+        "max_probe_separation_pct_diag": 0.0
+      },
+      "report": "experiments/out/skintokens_seam_test/raw_direct/quality/report.json",
+      "glb": "experiments/out/skintokens_seam_test/raw_direct/rigged.glb"
+    },
+    "post_direct": {
+      "status": "needs_review",
+      "failed_checks": [
+        "bone_16/cross_limb_weights",
+        "bone_16/pose_deformation"
+      ],
+      "fixed_raw_regions_and_poses": [
+        {
+          "root": "bone_11",
+          "distal_vertices": 358,
+          "cross_limb_weight_peak_pct": 0.01350411184830591,
+          "edge_strain_peak_pct": 0.12763869230814073
+        },
+        {
+          "root": "bone_16",
+          "distal_vertices": 267,
+          "cross_limb_weight_peak_pct": 6.97561576962471,
+          "edge_strain_peak_pct": 337.7370562834249
+        },
+        {
+          "root": "bone_25",
+          "distal_vertices": 246,
+          "cross_limb_weight_peak_pct": 0.04099201178178191,
+          "edge_strain_peak_pct": 0.5109239245010055
+        },
+        {
+          "root": "bone_30",
+          "distal_vertices": 332,
+          "cross_limb_weight_peak_pct": 0.0,
+          "edge_strain_peak_pct": 1.7673446580613872
+        }
+      ],
+      "surface_preservation": {
+        "geometry_normals_uv_color_identical": true,
+        "indices_identical": true,
+        "material_definitions_identical": true,
+        "embedded_image_bytes_identical": true,
+        "images": 1
+      },
+      "max_export_weight_error": 1.1418081435898841e-07,
+      "all_coincident_vertices": {
+        "groups": 1223,
+        "groups_weight_disagreement_over_1pct": 669,
+        "max_weight_disagreement": 1.0,
+        "max_probe_separation_pct_diag": 8.812942113634351
+      },
+      "authorized_seams": {
+        "groups": 735,
+        "groups_weight_disagreement_over_1pct": 420,
+        "max_weight_disagreement": 1.0,
+        "max_probe_separation_pct_diag": 8.812942113634351
+      },
+      "report": "experiments/out/skintokens_seam_test/post_direct/quality/report.json",
+      "glb": "experiments/out/skintokens_seam_test/post_direct/rigged.glb"
+    },
+    "average_direct": {
+      "status": "needs_review",
+      "failed_checks": [
+        "bone_16/cross_limb_weights",
+        "bone_16/pose_deformation"
+      ],
+      "fixed_raw_regions_and_poses": [
+        {
+          "root": "bone_11",
+          "distal_vertices": 358,
+          "cross_limb_weight_peak_pct": 0.01350411184830591,
+          "edge_strain_peak_pct": 0.12763869230814073
+        },
+        {
+          "root": "bone_16",
+          "distal_vertices": 267,
+          "cross_limb_weight_peak_pct": 6.97561576962471,
+          "edge_strain_peak_pct": 337.7370562834249
+        },
+        {
+          "root": "bone_25",
+          "distal_vertices": 246,
+          "cross_limb_weight_peak_pct": 0.04099201178178191,
+          "edge_strain_peak_pct": 0.5109223086199433
+        },
+        {
+          "root": "bone_30",
+          "distal_vertices": 332,
+          "cross_limb_weight_peak_pct": 0.0,
+          "edge_strain_peak_pct": 1.7673446580613872
+        }
+      ],
+      "surface_preservation": {
+        "geometry_normals_uv_color_identical": true,
+        "indices_identical": true,
+        "material_definitions_identical": true,
+        "embedded_image_bytes_identical": true,
+        "images": 1
+      },
+      "max_export_weight_error": 1.1418081435898841e-07,
+      "all_coincident_vertices": {
+        "groups": 1223,
+        "groups_weight_disagreement_over_1pct": 279,
+        "max_weight_disagreement": 1.0,
+        "max_probe_separation_pct_diag": 6.9313990616214864
+      },
+      "authorized_seams": {
+        "groups": 735,
+        "groups_weight_disagreement_over_1pct": 0,
+        "max_weight_disagreement": 0.0,
+        "max_probe_separation_pct_diag": 0.0
+      },
+      "report": "experiments/out/skintokens_seam_test/average_direct/quality/report.json",
+      "glb": "experiments/out/skintokens_seam_test/average_direct/rigged.glb"
+    },
+    "seam_direct": {
+      "status": "passed",
+      "failed_checks": [],
+      "fixed_raw_regions_and_poses": [
+        {
+          "root": "bone_11",
+          "distal_vertices": 358,
+          "cross_limb_weight_peak_pct": 0.014210469089448452,
+          "edge_strain_peak_pct": 0.3933264445396212
+        },
+        {
+          "root": "bone_16",
+          "distal_vertices": 267,
+          "cross_limb_weight_peak_pct": 0.22750368807464838,
+          "edge_strain_peak_pct": 7.7558958285132595
+        },
+        {
+          "root": "bone_25",
+          "distal_vertices": 246,
+          "cross_limb_weight_peak_pct": 0.014802122313994914,
+          "edge_strain_peak_pct": 10.045998461752292
+        },
+        {
+          "root": "bone_30",
+          "distal_vertices": 332,
+          "cross_limb_weight_peak_pct": 0.0,
+          "edge_strain_peak_pct": 1.6308560974360287
+        }
+      ],
+      "surface_preservation": {
+        "geometry_normals_uv_color_identical": true,
+        "indices_identical": true,
+        "material_definitions_identical": true,
+        "embedded_image_bytes_identical": true,
+        "images": 1
+      },
+      "max_export_weight_error": 1.0194936372887042e-07,
+      "all_coincident_vertices": {
+        "groups": 1223,
+        "groups_weight_disagreement_over_1pct": 397,
+        "max_weight_disagreement": 1.0,
+        "max_probe_separation_pct_diag": 4.38812395303089
+      },
+      "authorized_seams": {
+        "groups": 735,
+        "groups_weight_disagreement_over_1pct": 0,
+        "max_weight_disagreement": 0.0,
+        "max_probe_separation_pct_diag": 0.0
+      },
+      "report": "experiments/out/skintokens_seam_test/seam_direct/quality/report.json",
+      "glb": "experiments/out/skintokens_seam_test/seam_direct/rigged.glb"
+    }
+  },
+  "decision": {
+    "status": "needs_review",
+    "promoted": false,
+    "reason": "Seam candidate passes the existing limb gate, but other coincident copies still separate under the probes. Distal limb qualification does not certify surface continuity.",
+    "production_postprocessing_enabled": false,
+    "review": "Two-sided neutral, crouch and extension comparison saved; inspect surface attachment as well as distal limbs."
+  },
+  "provenance": {
+    "protocol": {
+      "new_predictions": 0,
+      "raw_sha256": "ac100291de53173dbc79efb4664e4c7e25662befcaae8e14a9b3b1c71f4bb937",
+      "surface_sha256": "301b40b94902d38ca6b714691ee3795c0c3876f768c6b155c056408a54f1328c",
+      "voxel_resolution": 196,
+      "remote_script_sha256": "bb3ea79dfcc29c14b013c678604537aabc6e2c140648c3d7e7e2b1700442f125",
+      "seam_script_sha256": "92013e1d8e5a45d900fc929acb3bccb8c04470d1718c306c687c0e23c9c210ba",
+      "policy": "Exact edge-supported seam joins on a rigging copy; original render mesh retained. Same saved prediction and frozen voxel coordinates."
+    },
+    "completion": {
+      "seconds": 77.11719312501373,
+      "job": "done",
+      "artifacts": {
+        "prediction_control.npz": "93399f84c109b7f969fddfb8bbea7bfd3d687d70f5f061b75ce059f82faf0dc2",
+        "prediction_seam.npz": "5e5ad57c120bf4436cdd7fcce17de8e60f2ebc1b8c06bd661a21dfc04d39e6bc",
+        "voxels.npz": "d69f72dbee700352bb246b563ea25dd350c9f3815bf2b61b660f31288498f247",
+        "result.json": "638c3fa3a6c2684ef020c2e1d13981411255b6cb28355c054ec4028497cf8df6"
+      }
+    },
+    "pod_final": {
+      "status": "EXITED"
+    }
+  },
+  "validation": {
+    "tests_passed": 77,
+    "visual_review": "Inspected comparison.png: substantial improvement in seam-aware crouch/extension, residual attachment distortion. Not approved.",
+    "known_limits": [
+      "One saved prediction on one goat.",
+      "Synthetic rig probes only; generated motion not rerun.",
+      "Conservative seam classification leaves ambiguous coincident groups unjoined."
+    ]
+  }
+}

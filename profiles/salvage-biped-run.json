@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "name": "salvage-biped-run-v1",
+  "provenance": "Explicit experimental Salvage anatomical mapping. Pose probes selected before replay; bounds are assumptions, not observed motion or universal defaults.",
+  "chains": [
+    {
+      "name": "L_leg",
+      "bones": [
+        "L_Thigh",
+        "L_Calf",
+        "L_Foot"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "R_leg",
+      "bones": [
+        "R_Thigh",
+        "R_Calf",
+        "R_Foot"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "required_regions": [
+    "L_Thigh",
+    "L_Calf",
+    "L_Foot",
+    "R_Thigh",
+    "R_Calf",
+    "R_Foot",
+    "L_Upperarm",
+    "L_ForearmRepair",
+    "L_HandRepair",
+    "R_Upperarm",
+    "R_ForearmRepair",
+    "R_HandRepair"
+  ],
+  "hinges": {
+    "L_Calf": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits_deg": [
+        0,
+        140
+      ]
+    },
+    "R_Calf": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits_deg": [
+        0,
+        140
+      ]
+    }
+  },
+  "helpers": [
+    "L_CalfTwist01",
+    "L_CalfTwist02",
+    "L_ThighTwist01",
+    "L_ThighTwist02",
+    "R_CalfTwist01",
+    "R_CalfTwist02",
+    "R_ThighTwist01",
+    "R_ThighTwist02",
+    "L_ForearmTwist01",
+    "L_ForearmTwist02",
+    "L_UpperarmTwist01",
+    "L_UpperarmTwist02",
+    "NeckTwist01",
+    "NeckTwist02",
+    "R_ForearmTwist01",
+    "R_ForearmTwist02",
+    "R_UpperarmTwist01",
+    "R_UpperarmTwist02"
+  ],
+  "posture": {
+    "heading": "Hip",
+    "core": [
+      "Hip",
+      "Waist",
+      "Spine01",
+      "Spine02",
+      "Head"
+    ],
+    "lateral_deg": 4,
+    "surface_lateral_deg": 3,
+    "regions": [
+      {
+        "name": "pelvis",
+        "min": [
+          -0.2,
+          -1,
+          0.28
+        ],
+        "max": [
+          0.2,
+          1,
+          0.38
+        ]
+      },
+      {
+        "name": "chest",
+        "min": [
+          -0.2,
+          -1,
+          0.5
+        ],
+        "max": [
+          0.2,
+          1,
+          0.61
+        ]
+      },
+      {
+        "name": "head",
+        "min": [
+          -0.2,
+          -1,
+          0.68
+        ],
+        "max": [
+          0.2,
+          1,
+          0.9
+        ]
+      }
+    ]
+  }
+}

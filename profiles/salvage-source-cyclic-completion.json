@@ -1,0 +1,16 @@
+{
+  "action": "alternating_cyclic",
+  "coordinates": "X-left Z-up",
+  "period_frames": 26.89887202094583,
+  "period_source": "Visible-track fit against independent Robot Running exemplar; source_completion/timing.json. Inferred cadence, not ground truth.",
+  "pairs": [
+    [
+      "L_Thigh",
+      "R_Thigh"
+    ],
+    [
+      "L_Upperarm",
+      "R_Upperarm"
+    ]
+  ]
+}

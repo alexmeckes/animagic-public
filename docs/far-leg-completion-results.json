@@ -1,0 +1,107 @@
+{
+  "period_frames": 29.165244666585522,
+  "stride_seconds": 1.215218624991879,
+  "assumption": "alternating walking gait, ending at five seconds; no independent evidence for fully hidden motion",
+  "chains": {
+    "hind": {
+      "near": [
+        "bone_26",
+        "bone_27",
+        "bone_28",
+        "bone_29",
+        "bone_30"
+      ],
+      "far": [
+        "bone_31",
+        "bone_32",
+        "bone_33",
+        "bone_34",
+        "bone_35"
+      ],
+      "near_visible_fraction": 0.7814991474151611,
+      "far_visible_fraction": 0.016969697549939156,
+      "before": {
+        "phase": -0.8891608919939206,
+        "near_swing": 0.36297625958694635,
+        "far_swing": 0.20296093745641208,
+        "far_lateral_swing": 0.040005113821786537,
+        "far_crosses_midline_fraction": 0.0,
+        "far_body_lateral_max": -0.10329743596114593,
+        "far_lowest_z": -0.01772677773171767
+      },
+      "candidate": {
+        "phase": -0.8704089289140055,
+        "near_swing": 0.36297625958694635,
+        "far_swing": 0.34419281499949506,
+        "far_lateral_swing": 0.08448483774885958,
+        "far_crosses_midline_fraction": 0.0,
+        "far_body_lateral_max": -0.04989478803742523,
+        "far_lowest_z": 8.481079080326813e-05
+      }
+    },
+    "front": {
+      "near": [
+        "bone_16",
+        "bone_17",
+        "bone_18",
+        "bone_19",
+        "bone_20"
+      ],
+      "far": [
+        "bone_21",
+        "bone_22",
+        "bone_23",
+        "bone_24",
+        "bone_25"
+      ],
+      "near_visible_fraction": 0.4920717477798462,
+      "far_visible_fraction": 0.09933510422706604,
+      "before": {
+        "phase": -0.6365349557036073,
+        "near_swing": 0.41553673004006275,
+        "far_swing": 0.2961415247086523,
+        "far_lateral_swing": 0.119323681712242,
+        "far_crosses_midline_fraction": 0.020833333333333332,
+        "far_body_lateral_max": 0.006596746661692906,
+        "far_lowest_z": -0.017312164252587338
+      },
+      "candidate": {
+        "phase": -0.664335557174856,
+        "near_swing": 0.41553673004006275,
+        "far_swing": 0.35227891581423443,
+        "far_lateral_swing": 0.10170214465075672,
+        "far_crosses_midline_fraction": 0.0,
+        "far_body_lateral_max": -0.050630143021135186,
+        "far_lowest_z": 0.00010566886600471768
+      }
+    }
+  },
+  "production_default_changed": false,
+  "contact_correction": "floor, body-side constraints and short foot-plant anchors; only the two far leg chains are optimized",
+  "max_unchanged_bone_rotation_difference": 9.992007221626409e-16,
+  "max_post_stop_position_difference": 0.0,
+  "reimport": {
+    "correspondence": {
+      "method": "identity",
+      "source_vertices": 7753,
+      "prepared_vertices": 7753
+    },
+    "frames": 192,
+    "bones": 36,
+    "vertices": 7753,
+    "triangles": 7986,
+    "materials": 1,
+    "embedded_images": 1,
+    "animations": 1,
+    "all_positions_finite": true,
+    "mean_position_error": 2.775701943846798e-07,
+    "max_position_error": 2.2023493784217862e-06
+  },
+  "source": "docs/fresh-raccoon-results.json",
+  "comparison": "experiments/out/far_legs/comparison.mp4",
+  "quality": {
+    "status": "partial, walking-specific candidate",
+    "review": "Rendered front and opposite-side comparisons; sampled frames at 0.5, 1, 2 and 3.5 seconds. Fuller hidden-leg steps; existing shoulder/neck distortion persists. No hidden-motion ground truth.",
+    "scope": "Only ten far-leg bones change; original body and near-leg rotations preserved. Entire motion unchanged after 5.4 seconds."
+  }
+}

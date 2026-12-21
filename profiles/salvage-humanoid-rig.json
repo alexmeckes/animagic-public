@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "coordinates": "X-left Z-up, forward -Y",
+  "landmark_source": "Symmetric experimental deckhand anatomy, based on original rest surface and prior knee/ankle diagnosis. No generic automatic landmark inference.",
+  "bones": [
+    {
+      "name": "Root",
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "tail": [
+        0,
+        0,
+        0.05
+      ],
+      "parent": null,
+      "deform": false
+    },
+    {
+      "name": "Hip",
+      "head": [
+        0,
+        0.007,
+        0.33
+      ],
+      "tail": [
+        0,
+        0.007,
+        0.4
+      ],
+      "parent": "Root",
+      "deform": true
+    },
+    {
+      "name": "Waist",
+      "head": [
+        0,
+        0.007,
+        0.4
+      ],
+      "tail": [
+        0,
+        0.003,
+        0.47
+      ],
+      "parent": "Hip",
+      "deform": true
+    },
+    {
+      "name": "Spine01",
+      "head": [
+        0,
+        0.003,
+        0.47
+      ],
+      "tail": [
+        0,
+        0,
+        0.55
+      ],
+      "parent": "Waist",
+      "deform": true
+    },
+    {
+      "name": "Spine02",
+      "head": [
+        0,
+        0,
+        0.55
+      ],
+      "tail": [
+        0,
+        0,
+        0.61
+      ],
+      "parent": "Spine01",
+      "deform": true
+    },
+    {
+      "name": "Neck",
+      "head": [
+        0,
+        0,
+        0.61
+      ],
+      "tail": [
+        0,
+        0,
+        0.66
+      ],
+      "parent": "Spine02",
+      "deform": true
+    },
+    {
+      "name": "Head",
+      "head": [
+        0,
+        0,
+        0.66
+      ],
+      "tail": [
+        0,
+        0,
+        0.83
+      ],
+      "parent": "Neck",
+      "deform": true
+    },
+    {
+      "name": "L_Clavicle",
+      "head": [
+        0.025,
+        0,
+        0.59
+      ],
+      "tail": [
+        0.17,
+        0.007,
+        0.59
+      ],
+      "parent": "Spine02",
+      "deform": true
+    },
+    {
+      "name": "L_Upperarm",
+      "head": [
+        0.17,
+        0.007,
+        0.59
+      ],
+      "tail": [
+        0.3,
+        0.025,
+        0.573
+      ],
+      "parent": "L_Clavicle",
+      "deform": true
+    },
+    {
+      "name": "L_Forearm",
+      "head": [
+        0.3,
+        0.025,
+        0.573
+      ],
+      "tail": [
+        0.416,
+        0.01,
+        0.569
+      ],
+      "parent": "L_Upperarm",
+      "deform": true
+    },
+    {
+      "name": "L_Hand",
+      "head": [
+        0.416,
+        0.01,
+        0.569
+      ],
+      "tail": [
+        0.495,
+        0.01,
+        0.57
+      ],
+      "parent": "L_Forearm",
+      "deform": true
+    },
+    {
+      "name": "L_Thigh",
+      "head": [
+        0.108,
+        0.007,
+        0.33
+      ],
+      "tail": [
+        0.108,
+        0.0,
+        0.195
+      ],
+      "parent": "Hip",
+      "deform": true
+    },
+    {
+      "name": "L_Calf",
+      "head": [
+        0.108,
+        0.0,
+        0.195
+      ],
+      "tail": [
+        0.108,
+        0.007,
+        0.075
+      ],
+      "parent": "L_Thigh",
+      "deform": true
+    },
+    {
+      "name": "L_Foot",
+      "head": [
+        0.108,
+        0.007,
+        0.075
+      ],
+      "tail": [
+        0.108,
+        -0.068,
+        0.035
+      ],
+      "parent": "L_Calf",
+      "deform": true
+    },
+    {
+      "name": "L_Toe",
+      "head": [
+        0.108,
+        -0.068,
+        0.035
+      ],
+      "tail": [
+        0.108,
+        -0.105,
+        0.025
+      ],
+      "parent": "L_Foot",
+      "deform": true
+    },
+    {
+      "name": "R_Clavicle",
+      "head": [
+        -0.025,
+        0,
+        0.59
+      ],
+      "tail": [
+        -0.17,
+        0.007,
+        0.59
+      ],
+      "parent": "Spine02",
+      "deform": true
+    },
+    {
+      "name": "R_Upperarm",
+      "head": [
+        -0.17,
+        0.007,
+        0.59
+      ],
+      "tail": [
+        -0.3,
+        0.025,
+        0.573
+      ],
+      "parent": "R_Clavicle",
+      "deform": true
+    },
+    {
+      "name": "R_Forearm",
+      "head": [
+        -0.3,
+        0.025,
+        0.573
+      ],
+      "tail": [
+        -0.416,
+        0.01,
+        0.569
+      ],
+      "parent": "R_Upperarm",
+      "deform": true
+    },
+    {
+      "name": "R_Hand",
+      "head": [
+        -0.416,
+        0.01,
+        0.569
+      ],
+      "tail": [
+        -0.495,
+        0.01,
+        0.57
+      ],
+      "parent": "R_Forearm",
+      "deform": true
+    },
+    {
+      "name": "R_Thigh",
+      "head": [
+        -0.108,
+        0.007,
+        0.33
+      ],
+      "tail": [
+        -0.108,
+        0.0,
+        0.195
+      ],
+      "parent": "Hip",
+      "deform": true
+    },
+    {
+      "name": "R_Calf",
+      "head": [
+        -0.108,
+        0.0,
+        0.195
+      ],
+      "tail": [
+        -0.108,
+        0.007,
+        0.075
+      ],
+      "parent": "R_Thigh",
+      "deform": true
+    },
+    {
+      "name": "R_Foot",
+      "head": [
+        -0.108,
+        0.007,
+        0.075
+      ],
+      "tail": [
+        -0.108,
+        -0.068,
+        0.035
+      ],
+      "parent": "R_Calf",
+      "deform": true
+    },
+    {
+      "name": "R_Toe",
+      "head": [
+        -0.108,
+        -0.068,
+        0.035
+      ],
+      "tail": [
+        -0.108,
+        -0.105,
+        0.025
+      ],
+      "parent": "R_Foot",
+      "deform": true
+    }
+  ]
+}

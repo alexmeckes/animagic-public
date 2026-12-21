@@ -1,0 +1,440 @@
+{
+  "character": "goat_fresh",
+  "baseline_commit": "4b19009fc10940fd6cdebe76526341bbd434c760",
+  "model": {
+    "bones": 35,
+    "vertices": 7977,
+    "triangles": 8133,
+    "unweighted": 0,
+    "paw_groups": 4,
+    "world_diagonal": 1.4492154368830228,
+    "facing": [
+      -0.9999999403953552,
+      -0.00025079248007386923,
+      0.0
+    ],
+    "paw_bones": [
+      "bone_16",
+      "bone_21",
+      "bone_28",
+      "bone_33"
+    ]
+  },
+  "source": {
+    "bytes": 12681184,
+    "meshes": 1,
+    "materials": 1,
+    "skins": 0,
+    "animations": 0,
+    "ok": true,
+    "images": {
+      "three_quarter": "experiments/out/fresh_goat/source_review/three_quarter.png",
+      "front": "experiments/out/fresh_goat/source_review/front.png",
+      "side_high": "experiments/out/fresh_goat/source_review/side_high.png"
+    },
+    "tracking_images": {},
+    "tracking_colours": null,
+    "texture_info": null,
+    "bbox": {
+      "min": [
+        -0.4514339864253998,
+        -0.20700617134571075,
+        -2.7813090497375015e-08
+      ],
+      "max": [
+        0.5135210156440735,
+        0.20501303672790527,
+        0.9993861317634583
+      ]
+    },
+    "size": 1.449023991991002,
+    "front": [
+      -0.999922513961792,
+      0.012448243796825409,
+      0.0
+    ],
+    "front_confidence": 0.787,
+    "cameras_json": "experiments/out/fresh_goat/source_review/cameras.json"
+  },
+  "source_video_assessment": {
+    "basis": "Sampled generated source frames at 0.3, 1.5, 2.5, 3.8, 5.3 and 7.5 seconds",
+    "rear_up_and_return": "visible",
+    "quarter_turn": "not clearly achieved in sampled frames",
+    "settled_final_two_seconds": "requires temporal verification, not established from still frames",
+    "generation_policy": "retain first successful video; no quality-based regeneration"
+  },
+  "status": "needs_review",
+  "route": {
+    "mean": 0.0025420513675425208,
+    "p95": null,
+    "max": null,
+    "threshold": 0.02,
+    "method": "reprojection",
+    "fk_error_mean": null,
+    "reproj_px_median": 1.4006246257156552
+  },
+  "mode": "skeletal",
+  "frames": 192,
+  "fps": 24,
+  "stage_seconds": {
+    "video": 38.9,
+    "track": 213.3,
+    "reshoot": 0.0,
+    "ik": 146.8,
+    "skeletal": 16.8,
+    "route": 0.0,
+    "export": 0.0,
+    "quality": null
+  },
+  "quality": {
+    "status": "needs_review",
+    "artifacts": {
+      "glb": {
+        "policy": {
+          "version": 1,
+          "penetration_pct_diag": 0.05,
+          "edge_strain_pct": 25.0,
+          "added_edge_strain_pct": 5.0,
+          "contact_height_pct_diag": 0.5,
+          "contact_seconds": 0.12,
+          "slip_pct_diag_per_second": 5.0,
+          "sole_spread_pct_diag": 1.0,
+          "stop_speed_pct_diag_per_second": 1.0,
+          "stop_seconds": 1.0,
+          "roundtrip_error_pct_diag": 0.01,
+          "acceleration_pct_diag_per_second2": 2000.0
+        },
+        "normalization": "rest mesh world diagonal",
+        "frame_indexing": "zero-based sampled frames",
+        "checks": {
+          "finite_motion": {
+            "passed": true
+          },
+          "ground_penetration": {
+            "passed": false,
+            "peak": 2.1384278836275064,
+            "threshold": 0.05,
+            "worst_frame": 44,
+            "worst_seconds": 1.8333333333333333,
+            "failed_frame_count": 192
+          },
+          "abrupt_acceleration_pct_diag_per_second2": {
+            "passed": false,
+            "peak": 2932.991673124005,
+            "threshold": 2000.0,
+            "worst_frame": 98,
+            "worst_seconds": 4.083333333333333,
+            "failed_frame_count": 6
+          },
+          "rig_correspondence": {
+            "passed": true
+          },
+          "paw_regions": {
+            "passed": true,
+            "count": 4
+          },
+          "baseline_correspondence": {
+            "passed": true
+          },
+          "playback": {
+            "passed": false,
+            "hold_seconds": 1.0,
+            "peak_vertex_speed_pct_diag_per_second": 40.93539856887883,
+            "threshold_pct_diag_per_second": 1.0
+          },
+          "export_roundtrip": {
+            "passed": true,
+            "peak": 6.748188752681017e-05,
+            "threshold": 0.01,
+            "worst_frame": 63,
+            "worst_seconds": 2.625,
+            "failed_frame_count": 0
+          },
+          "animation_present": {
+            "passed": true
+          }
+        },
+        "paws": [
+          {
+            "bone": "bone_16",
+            "checks": {
+              "deformation_coverage": {
+                "passed": true
+              },
+              "edge_strain_pct": {
+                "passed": false,
+                "peak": 425.2882939281755,
+                "threshold": 25.0,
+                "worst_frame": 54,
+                "worst_seconds": 2.25,
+                "failed_frame_count": 171
+              },
+              "added_edge_strain_pct": {
+                "passed": false,
+                "peak": 84.52526594814587,
+                "threshold": 5.0,
+                "worst_frame": 79,
+                "worst_seconds": 3.2916666666666665,
+                "failed_frame_count": 189
+              },
+              "contact_slip_pct_diag_per_second": {
+                "passed": false,
+                "peak": 115.43440544327919,
+                "threshold": 5.0,
+                "worst_frame": 98,
+                "worst_seconds": 4.083333333333333,
+                "failed_frame_count": 24
+              },
+              "sole_spread_pct_diag": {
+                "passed": false,
+                "peak": 5.3610539960645704,
+                "threshold": 1.0,
+                "worst_frame": 129,
+                "worst_seconds": 5.375,
+                "failed_frame_count": 55
+              }
+            }
+          },
+          {
+            "bone": "bone_21",
+            "checks": {
+              "deformation_coverage": {
+                "passed": true
+              },
+              "edge_strain_pct": {
+                "passed": false,
+                "peak": 253.13757246223568,
+                "threshold": 25.0,
+                "worst_frame": 121,
+                "worst_seconds": 5.041666666666667,
+                "failed_frame_count": 123
+              },
+              "added_edge_strain_pct": {
+                "passed": false,
+                "peak": 59.624717785999835,
+                "threshold": 5.0,
+                "worst_frame": 79,
+                "worst_seconds": 3.2916666666666665,
+                "failed_frame_count": 183
+              },
+              "contact_slip_pct_diag_per_second": {
+                "passed": false,
+                "peak": 70.64417762812725,
+                "threshold": 5.0,
+                "worst_frame": 109,
+                "worst_seconds": 4.541666666666667,
+                "failed_frame_count": 6
+              },
+              "sole_spread_pct_diag": {
+                "passed": false,
+                "peak": 4.627338774084891,
+                "threshold": 1.0,
+                "worst_frame": 112,
+                "worst_seconds": 4.666666666666667,
+                "failed_frame_count": 71
+              }
+            }
+          },
+          {
+            "bone": "bone_28",
+            "checks": {
+              "deformation_coverage": {
+                "passed": true
+              },
+              "edge_strain_pct": {
+                "passed": false,
+                "peak": 84.43446807638651,
+                "threshold": 25.0,
+                "worst_frame": 55,
+                "worst_seconds": 2.2916666666666665,
+                "failed_frame_count": 102
+              },
+              "added_edge_strain_pct": {
+                "passed": false,
+                "peak": 33.33090006316095,
+                "threshold": 5.0,
+                "worst_frame": 89,
+                "worst_seconds": 3.7083333333333335,
+                "failed_frame_count": 109
+              },
+              "contact_slip_pct_diag_per_second": {
+                "passed": false,
+                "peak": 108.15502625093218,
+                "threshold": 5.0,
+                "worst_frame": 106,
+                "worst_seconds": 4.416666666666667,
+                "failed_frame_count": 25
+              },
+              "sole_spread_pct_diag": {
+                "passed": false,
+                "peak": 2.604179796307064,
+                "threshold": 1.0,
+                "worst_frame": 111,
+                "worst_seconds": 4.625,
+                "failed_frame_count": 86
+              }
+            }
+          },
+          {
+            "bone": "bone_33",
+            "checks": {
+              "deformation_coverage": {
+                "passed": true
+              },
+              "edge_strain_pct": {
+                "passed": false,
+                "peak": 41.412400185252764,
+                "threshold": 25.0,
+                "worst_frame": 121,
+                "worst_seconds": 5.041666666666667,
+                "failed_frame_count": 71
+              },
+              "added_edge_strain_pct": {
+                "passed": false,
+                "peak": 12.742737646252023,
+                "threshold": 5.0,
+                "worst_frame": 103,
+                "worst_seconds": 4.291666666666667,
+                "failed_frame_count": 42
+              },
+              "contact_slip_pct_diag_per_second": {
+                "passed": false,
+                "peak": 39.58535749355777,
+                "threshold": 5.0,
+                "worst_frame": 102,
+                "worst_seconds": 4.25,
+                "failed_frame_count": 14
+              },
+              "sole_spread_pct_diag": {
+                "passed": false,
+                "peak": 2.579265222755935,
+                "threshold": 1.0,
+                "worst_frame": 43,
+                "worst_seconds": 1.7916666666666667,
+                "failed_frame_count": 110
+              }
+            }
+          }
+        ],
+        "assumptions": [
+          "Ground is the lowest rest vertex; paw regions are inferred from skin weights.",
+          "Near-ground sustained intervals are candidate contacts, not ground-truth labels."
+        ],
+        "not_checked": [
+          "anatomical joint limits",
+          "self-intersection",
+          "source-video fidelity",
+          "semantic correctness of the action"
+        ],
+        "frames": 192,
+        "fps": 24.0,
+        "world_diagonal": 1.4492154368830228,
+        "floor_z": 9.30033711483702e-05,
+        "playback_requested": "one-shot",
+        "status": "needs_review",
+        "failed_checks": [
+          "ground_penetration",
+          "abrupt_acceleration_pct_diag_per_second2",
+          "playback",
+          "bone_16/edge_strain_pct",
+          "bone_16/added_edge_strain_pct",
+          "bone_16/contact_slip_pct_diag_per_second",
+          "bone_16/sole_spread_pct_diag",
+          "bone_21/edge_strain_pct",
+          "bone_21/added_edge_strain_pct",
+          "bone_21/contact_slip_pct_diag_per_second",
+          "bone_21/sole_spread_pct_diag",
+          "bone_28/edge_strain_pct",
+          "bone_28/added_edge_strain_pct",
+          "bone_28/contact_slip_pct_diag_per_second",
+          "bone_28/sole_spread_pct_diag",
+          "bone_33/edge_strain_pct",
+          "bone_33/added_edge_strain_pct",
+          "bone_33/contact_slip_pct_diag_per_second",
+          "bone_33/sole_spread_pct_diag"
+        ],
+        "path": "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/export/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot_skeletal.glb",
+        "sha256": "ff852d90d5cae0cdaeecc39dd9ee80a6d1305932858084636364851c1c989070",
+        "bake": "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/quality/glb_reimport.npz",
+        "import_metadata": {
+          "ok": true,
+          "out": "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/quality/glb_reimport.npz",
+          "frames": 192,
+          "n_verts": 7977,
+          "n_faces": 8133,
+          "fps": 24.0,
+          "has_animation": true,
+          "key_frame_range": [
+            1.0,
+            192.0
+          ]
+        },
+        "expected_sha256": "ad2e87cb81944af22373d646188791b0f81c2fcd39ff918b1e97d22efbd129b0"
+      }
+    },
+    "approved_export": {},
+    "policy": {
+      "version": 1,
+      "penetration_pct_diag": 0.05,
+      "edge_strain_pct": 25.0,
+      "added_edge_strain_pct": 5.0,
+      "contact_height_pct_diag": 0.5,
+      "contact_seconds": 0.12,
+      "slip_pct_diag_per_second": 5.0,
+      "sole_spread_pct_diag": 1.0,
+      "stop_speed_pct_diag_per_second": 1.0,
+      "stop_seconds": 1.0,
+      "roundtrip_error_pct_diag": 0.01,
+      "acceleration_pct_diag_per_second2": 2000.0
+    },
+    "rig_sha256": "e6855b00b0510dfafe3fcad0d6c1652a4626301c1a8193c33ed0f44e192044bd",
+    "repair": {
+      "attempts": 0,
+      "reason": "No automatic repair is validated across the frozen regression suite."
+    },
+    "baseline_sha256": "653ec898b3612d7a06c3dd7d692ccf1b0b0b77ae220cfac739b77f636a6cc24a",
+    "implementation_sha256": "f88b7390f1e93e3a2e4df37838687775f8d80b7a68054577e04f4aba86eaec40",
+    "report": "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/quality/report.json",
+    "next_action": "Review failed paw/frame checks, verify the inferred floor and paw regions, then repair the responsible stage and rerun check-motion.",
+    "detailed_report": "runs/goat-fresh/concepts/the-mountain-goat-begins-standing-on-all-four-ho--side_high--tex--one-shot/quality/report.json"
+  },
+  "gpu_final": {
+    "status": "EXITED"
+  },
+  "candidates": {
+    "glb": {
+      "path": "experiments/out/fresh_goat/candidates/goat_rear.glb",
+      "sha256": "ff852d90d5cae0cdaeecc39dd9ee80a6d1305932858084636364851c1c989070"
+    },
+    "bvh": {
+      "path": "experiments/out/fresh_goat/candidates/goat_rear.bvh",
+      "sha256": "54ff842e784cba098d214c7c4f82b264d77804f6fa4aa3cae7e916a4014440f1"
+    }
+  },
+  "production_source_unchanged": {
+    "passed": true,
+    "files": 60
+  },
+  "visual_review": {
+    "basis": "Actual exported GLB rendered from three fixed cameras; key frames at 0.3, 2.2, 3.8, 5.2, and 7.5 seconds",
+    "rear_up": "Recognizable coarse motion recovered; front-leg silhouettes deform noticeably",
+    "quarter_turn": "No clear 90-degree turn in source or reconstruction; reference-generation failure",
+    "contacts": "Automated gate reports penetration, slip, and sole spread on all four leg regions",
+    "ending": "Does not pass the strict settled-ending check",
+    "comparison": "experiments/out/fresh_goat/review/comparison.mp4"
+  },
+  "review_video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1024,
+        "height": 648,
+        "avg_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "8.000000"
+    }
+  }
+}

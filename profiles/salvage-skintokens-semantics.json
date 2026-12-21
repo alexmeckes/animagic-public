@@ -1,0 +1,27 @@
+{
+  "provenance": "Codex inspection of predicted_skeleton.png and heads/hierarchy on the original prepared deckhand. Semantic labels only; no joint movement, reparenting or weight editing. Finger joints inherit hand motion in this test.",
+  "names": {
+    "bone_0": "Hip",
+    "bone_1": "Waist",
+    "bone_2": "Spine01",
+    "bone_3": "Spine02",
+    "bone_4": "Neck",
+    "bone_5": "Head",
+    "bone_6": "L_Clavicle",
+    "bone_7": "L_Upperarm",
+    "bone_8": "L_Forearm",
+    "bone_9": "L_Hand",
+    "bone_25": "R_Clavicle",
+    "bone_26": "R_Upperarm",
+    "bone_27": "R_Forearm",
+    "bone_28": "R_Hand",
+    "bone_44": "L_Thigh",
+    "bone_45": "L_Calf",
+    "bone_46": "L_Foot",
+    "bone_47": "L_Toe",
+    "bone_48": "R_Thigh",
+    "bone_49": "R_Calf",
+    "bone_50": "R_Foot",
+    "bone_51": "R_Toe"
+  }
+}

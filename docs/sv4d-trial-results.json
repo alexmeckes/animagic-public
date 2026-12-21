@@ -1,0 +1,107 @@
+{
+  "model": "stabilityai/sv4d2.0",
+  "checkpoint": "sv4d2.safetensors",
+  "provider": "existing RunPod A100 80GB; no SV4D endpoint found in fal catalog",
+  "source_video": "runs/raccoon-fresh/concepts/the-raccoon-walks-forward-at-a-relaxed-pace-on-a--side_high--tex/video/clip_00.mp4",
+  "input": "raccoon_input.mp4",
+  "preprocessing": {
+    "start_seconds": 0.5,
+    "sample_fps": 12,
+    "frames": 21,
+    "crop_xywh": [
+      240,
+      0,
+      800,
+      720
+    ],
+    "pad_xywh": [
+      0,
+      40,
+      800,
+      800
+    ],
+    "output_size": [
+      576,
+      576
+    ]
+  },
+  "input_sha256": "d7c9092ba036d2c9d26c52f5e0aad1dc5821ba6a6f001cfb70ae77928c525199",
+  "inference": {
+    "num_steps": 50,
+    "n_frames": 21,
+    "seed": 23,
+    "encoding_t": 1,
+    "decoding_t": 1,
+    "img_size": 576,
+    "azimuths_deg": [
+      0,
+      60,
+      120,
+      180,
+      240
+    ],
+    "elevations_deg": 0,
+    "remove_bg": false
+  },
+  "scope": "Novel-view consistency smoke test on the original generated tracking-texture video. Not a 3D reconstruction accuracy benchmark; no ground truth for hidden motion.",
+  "upstream_commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+  "inference_wall_seconds": 402.9490633010864,
+  "sampling_seconds": 333.96,
+  "videos": [
+    {
+      "file": "000000_process_input.mp4",
+      "frames": 21,
+      "fps": 10.0,
+      "width": 576,
+      "height": 576
+    },
+    {
+      "file": "000000_v001.mp4",
+      "frames": 21,
+      "fps": 10.0,
+      "width": 576,
+      "height": 576
+    },
+    {
+      "file": "000000_v002.mp4",
+      "frames": 21,
+      "fps": 10.0,
+      "width": 576,
+      "height": 576
+    },
+    {
+      "file": "000000_v003.mp4",
+      "frames": 21,
+      "fps": 10.0,
+      "width": 576,
+      "height": 576
+    },
+    {
+      "file": "000000_v004.mp4",
+      "frames": 21,
+      "fps": 10.0,
+      "width": 576,
+      "height": 576
+    }
+  ],
+  "pod_final_status": "EXITED",
+  "comparison": "experiments/out/sv4d/comparison.mp4",
+  "review": {
+    "status": "promising qualitative result; not validated for joint reconstruction",
+    "sampled_frames": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "observed": "Four distinct requested viewpoints expose additional limbs. Broad step and tail timing appears related to the input across sampled frames. Silhouette changes and background warping remain.",
+    "limits": [
+      "No quantitative cross-view synchronization measurement",
+      "No camera calibration or same-skeleton consistency fit",
+      "No ground-truth hidden motion for this generated clip",
+      "Not yet passed fox known-motion benchmark"
+    ],
+    "production_default_changed": false
+  }
+}
